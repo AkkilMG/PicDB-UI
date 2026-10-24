@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/language-context";
+import PikDBLogo from "@/components/icons/pikdb-logo";
 
 const Language = [
   { id: "en" as const, name: "English", icon: "/assets/images/english.webp" },
@@ -40,15 +41,8 @@ const Header = () => {
       <nav className="sticky top-0 bg-black z-20">
         <div className="container mx-auto flex justify-between items-center">
           <div className="ml-8">
-            <Link href="/">
-              <Image
-                draggable={false}
-                src="/assets/images/letter.webp"
-                alt="PikDB logo"
-                width={100}
-                height={40}
-                priority
-              />
+            <Link href="/" aria-label="PikDB home">
+              <PikDBLogo tone="dark" size={48} priority />
             </Link>
           </div>
           <div className="mr-8 flex items-center space-x-4">

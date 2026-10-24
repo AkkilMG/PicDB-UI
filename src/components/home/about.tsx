@@ -38,6 +38,7 @@ export default function AboutSection() {
                 height={600}
                 className="object-cover object-center w-full"
                 loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </div>
@@ -52,6 +53,7 @@ export default function AboutSection() {
                 height={392}
                 className="object-cover object-center w-full h-full"
                 loading="lazy"
+                sizes="192px"
               />
             </div>
           </div>

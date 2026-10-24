@@ -7,6 +7,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { X, Flag } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useLanguage } from "@/contexts/language-context"
+import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text"
+
+const langTextMap = { en: enPop.report, es: esPop.report, ru: ruPop.report, hi: hiPop.report } as const;
 
 interface ReportData {
   contact: string
@@ -22,6 +26,8 @@ interface ReportPopupProps {
 }
 
 export default function ReportPopup({ isOpen, onClose, data, closeReportById }: ReportPopupProps) {
+  const { lang } = useLanguage();
+  const t = langTextMap[lang] ?? enPop.report;
   const [id, setId] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
   useEffect(() => {
@@ -38,14 +44,14 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Flag className="w-5 h-5 text-red-500" />
-            Report Details
+            {t.title}
           </DialogTitle>
-          <DialogDescription>The below is the details on the report.</DialogDescription>
+          <DialogDescription>{t.description}</DialogDescription>
         </DialogHeader>
 
         <form className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="contact">Contact Information</Label>
+            <Label htmlFor="contact">{t.contact}</Label>
             <Input
               id="contact"
               type="email"
@@ -55,7 +61,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="report">Report Reason</Label>
+            <Label htmlFor="report">{t.reason}</Label>
             <Input
               id="report"
               type="text"
@@ -75,7 +81,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
                 setTimeout(() => setCopied(false), 1500);
               }
               }}
-              title="Click to copy ID"
+              title={t.clickToCopy}
             >
               ID: {id}
               {copied && (
@@ -88,12 +94,12 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
           </div>
 
           <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline" onClick={(e) => onClose()} className="flex bg-blue-50 border border-blue-500 text-blue-500  items-center gap-2">
-              Close Pop
+            <Button type="button" variant="outline"               onClick={(e) => onClose()} className="flex bg-blue-50 border border-blue-500 text-blue-500  items-center gap-2">
+              {t.closePop}
             </Button>
             <Button type="button" variant="outline" onClick={(e) => closeReportById(data._id)} className="flex bg-red-50 border border-red-500 text-red-500 items-center gap-2">
               <X className="w-4 h-4" />
-              Close Report
+              {t.closeReport}
             </Button>
           </div>
         </form>

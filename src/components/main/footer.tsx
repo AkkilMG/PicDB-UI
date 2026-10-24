@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/language-context";
+import CompanyLogo from "@/components/icons/company-logo";
 
 const langTextMap = { en: enFooter, es: esFooter, ru: ruFooter, hi: hiFooter } as const;
 
@@ -62,14 +63,8 @@ const Footer = () => {
           {/* Tweet Box */}
           <div className="bg-gray-800 rounded-xl p-4 shadow-lg max-w-full lg:w-[300px]">
             <div className="flex space-x-3 mb-2">
-              <div className="h-8 w-8 rounded-full overflow-hidden bg-white my-2">
-                <Image
-                  src="/assets/logo/company.webp"
-                  alt="Arkynox profile"
-                  width={32}
-                  height={32}
-                  className="w-full h-full p-1 object-cover"
-                />
+              <div className="h-8 w-8 rounded-xl overflow-hidden bg-white my-2 relative flex items-center justify-center">
+                <CompanyLogo tone="light" alt="Arkynox" />
               </div>
               <div>
                 <p className="font-medium">Arkynox</p>
@@ -86,13 +81,14 @@ const Footer = () => {
         <div className="border-t border-gray-700 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="text-gray-400 flex items-center">
             <Image
-              src="/assets/logo/PikDB.webp"
+              src="/assets/logo/pikdb-glyph-64.png"
               width={20}
               height={20}
-              alt="logo"
-              className="rounded-full overflow-hidden bg-white"
+              sizes="20px"
+              alt="PikDB logo"
+              className="shrink-0"
             />
-            <span className="ml-2 text-sm">PikDB, A product of Arkynox - 2024-25.</span>
+            <span className="ml-2 text-sm">PikDB, A product of Arkynox - 2024-26.</span>
           </div>
 
           <div className="flex space-x-4">

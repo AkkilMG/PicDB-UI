@@ -8,6 +8,10 @@ import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
 import { ImagePlus, Loader2, X, Send } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
+import { useLanguage } from "@/contexts/language-context"
+import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
+
+const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
 
 interface ImageUploaderProps {
   onUpload: (file: File) => Promise<void>
@@ -15,6 +19,8 @@ interface ImageUploaderProps {
 }
 
 export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
+  const { lang } = useLanguage();
+  const t = langTextMap[lang] ?? enGroup;
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [progress, setProgress] = useState(0)
@@ -28,8 +34,8 @@ export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
     // Check file size (60MB limit)
     if (file.size > 60 * 1024 * 1024) {
       toast({
-        title: "File too large",
-        description: "Please select an image under 60MB.",
+        title: t.extra.imageUploader.fileTooLarge,
+        description: t.extra.imageUploader.fileTooLargeDesc,
         variant: "destructive",
       })
       return

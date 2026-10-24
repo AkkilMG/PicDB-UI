@@ -9,6 +9,7 @@ import MainDashboardHeader from '../main/header';
 import MainTrashList from './list';
 import { useLanguage } from '@/contexts/language-context';
 import { useMediaQuery } from '@/hooks/use-media-query';
+import { useLibrary } from '@/contexts/library-context';
 
 const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
 
@@ -23,14 +24,12 @@ export default function Trash() {
   const { lang } = useLanguage();
   const data = useMemo(() => langTextMap[lang] ?? enDashboard, [lang]);
   const isMobile = useMediaQuery(720);
+  const { trash, purge, restore } = useLibrary();
 
   useEffect(() => {
-    try {
-      const trashLinks = JSON.parse(localStorage.getItem('trash') || '[]');
-      setResult(trashLinks);
-      setFullResult(trashLinks);
-    } catch { /* ignore */ }
-  }, []);
+    setResult(trash);
+    setFullResult(trash);
+  }, [trash]);
 
   useEffect(() => {
     if (!id || close) return;
@@ -52,13 +51,12 @@ export default function Trash() {
   }, []);
 
   const deleteList = useCallback((id: string) => {
-    setResult(prev => {
-      const updated = prev.filter(item => item.id !== id);
-      setFullResult(updated);
-      localStorage.setItem('trash', JSON.stringify(updated));
-      return updated;
-    });
-  }, []);
+    purge(id);
+  }, [purge]);
+
+  const restoreItem = useCallback((id: string) => {
+    restore(id);
+  }, [restore]);
 
   const searchForImage = useCallback((text: string) => {
     setResult(text ? fullResult.filter(item => item.title.toLowerCase().includes(text.toLowerCase())) : fullResult);
@@ -74,7 +72,7 @@ export default function Trash() {
       <Sidenav />
       <main className="flex-1 p-4 md:p-8">
         <MainDashboardHeader data={data} searchForImage={searchForImage} />
-        <MainTrashList text={data} data={result} setId={setId} deleteList={deleteList} />
+        <MainTrashList text={data} data={result} setId={setId} deleteList={deleteList} restoreItem={restoreItem} />
       </main>
     </div>
     </>

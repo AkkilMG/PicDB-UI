@@ -33,8 +33,8 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
     // Check file size (60MB limit)
     if (file.size > 60 * 1024 * 1024) {
       toast({
-        title: "File too large",
-        description: "Please select an image under 60MB.",
+        title: data.extra.groupUploader.fileTooLarge,
+        description: data.extra.groupUploader.fileTooLargeDesc,
         variant: "destructive",
       })
       return
@@ -75,7 +75,6 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
           title: "Image uploaded successfully!",
           description: `${selectedFile.name} has been shared with the group.`,
         })
-        // Reset after successful upload
         setTimeout(() => {
           setSelectedFile(null)
           setPreview(null)
@@ -84,6 +83,16 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
           onClose()
         }, 1000)
       } else {
+        if (result.code === "GROUP_QUOTA_EXCEEDED") {
+          toast({
+            title: data.status?.error || "Upload failed",
+            description: result.error,
+            variant: "destructive",
+          })
+          setIsUploading(false)
+          setProgress(0)
+          return
+        }
         console.log("Upload failed: ", result)
         throw new Error("Upload failed")
       }

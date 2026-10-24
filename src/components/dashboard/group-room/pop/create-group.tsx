@@ -18,6 +18,9 @@ import { Loader2, Eye, EyeOff, Copy, Check } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
 import { useRouter } from "next/navigation"
 import { useLanguage } from "@/contexts/language-context"
+import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
+
+const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
 
 interface CreateGroupModalProps {
   open: boolean
@@ -38,6 +41,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
 
   const router = useRouter()
   const { lang } = useLanguage();
+  const t = langTextMap[lang] ?? enGroup;
 
   
   const saveGroupToLocalStorage = (groupData: any) => {
@@ -61,8 +65,6 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
 
     setIsLoading(true)
     var groupData = {
-      username,
-      uid: localStorage.getItem("uid"),
       password,
       groupName: groupName.trim() || undefined,
     }
@@ -95,7 +97,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
       } else {
         toast({
           title: data.status.error,
-          description: result.error || "Please try again.",
+          description: result.error || t.extra.createGroup.tryAgain,
           variant: "destructive",
         })
       }
@@ -103,7 +105,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
       console.error("Failed to create group:", error)
       toast({
         title: data.status.error,
-        description: "Failed to create group. Please try again.",
+        description: t.extra.createGroup.failedDescription,
         variant: "destructive",
       })
     } finally {
@@ -134,7 +136,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
       }
       toast({
         title: `${type === "code" ? data.modals.createGroup.groupCode : data.modals.createGroup.password} ${data.modals.createGroup.copied}`,
-        description: `Group ${type} has been copied to clipboard.`,
+        description: t.extra.createGroup.copiedDescription.replace("{type}", type),
       })
     } catch (error) {
       console.error("Failed to copy:", error)

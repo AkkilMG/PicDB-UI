@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import type { ImageMessage, GroupDetails, Member } from "@/lib/types"
 import { GroupDashboard } from "./group-dashboard"
-import { fetchGroups, fetchUsername, updateGroupName } from "@/lib/group"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 import { useLanguage } from "@/contexts/language-context"
+import { useIdentity } from "@/components/identity/identity-provider"
 
 const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
 
@@ -24,6 +24,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const searchParams = useSearchParams()
   const groupCode = searchParams.get("code")
   const [id, setId] = useState("")
+  const { identity, loading: identityLoading } = useIdentity()
 
   
   useEffect(() => {
@@ -33,31 +34,15 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
     fetchId()
   }, [params])
 
-  // Get username from localStorage
   useEffect(() => {
-    initializeUser()
-  }, [router])
-
-  
-  const initializeUser = async () => {
-    try {
-      var temp = localStorage.getItem("uid");
-      if (!temp) {
-        router.push("/dashboard/group-room")
-        return
-      } 
-      setUid(temp)
-      const userData = await fetchUsername(temp)
-      if (!userData.success) {
-        router.push("/dashboard/group-room")
-        return
-      }
-      setUsername(userData.data.name)
-    } catch (error) {
-      console.error("Error initializing user:", error)
+    if (identityLoading) return
+    if (!identity || !identity.hasUsername) {
       router.push("/dashboard/group-room")
+      return
     }
-  }
+    setUid(identity.id)
+    setUsername(identity.username || "")
+  }, [identity, identityLoading, router])
 
   // Redirect if no group code is provided
   useEffect(() => {
@@ -72,7 +57,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       if (!groupCode || !username) return
 
       try {
-        const response = await fetch(`/api/groups?groupId=${id}&code=${groupCode}&uid=${uid}`)
+        const response = await fetch(`/api/groups?groupId=${id}&code=${groupCode}`)
         const data = await response.json()
         if (data.success) {
           // Check if we have a custom name in localStorage
@@ -116,7 +101,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       const response = await fetch('/api/groups/leave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ groupId: id, uid: uid }),
+        body: JSON.stringify({ groupId: id }),
       })
       const result = await response.json()
       if (result.success) {
@@ -136,8 +121,6 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       const formData = new FormData()
       formData.append("file", file)
       formData.append("code", groupCode!)
-      formData.append("username", username)
-      formData.append("uid", uid)
       formData.append("groupId", id)
       const response = await fetch(`/api/groups/messages`, {
         method: "POST",
@@ -147,7 +130,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       const result = await response.json()
       if (result.success) {
         // Refresh messages
-        const refreshResponse = await fetch(`/api/groups?groupId=${id}&code=${groupCode}&uid=${uid}`)
+        const refreshResponse = await fetch(`/api/groups?groupId=${id}&code=${groupCode}`)
         const refreshData = await refreshResponse.json()
         if (refreshData.success) {
           setMessages(refreshData.messages)

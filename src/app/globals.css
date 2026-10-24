@@ -113,7 +113,7 @@
     @apply border-border;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
     }
 }
 
@@ -162,6 +162,12 @@
   }
   75% {
     transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
 

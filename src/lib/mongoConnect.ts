@@ -36,3 +36,7 @@ export async function getMongoClient() {
   const client = await clientPromise;
   return client.db(dbName);
 }
+
+export function getMongoRawClient() {
+  return clientPromise;
+}

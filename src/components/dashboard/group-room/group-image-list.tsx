@@ -23,7 +23,7 @@ export function GroupImageList({ data, messages, username, onImageClick, onImage
     if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + " GB"
     else if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + " MB"
     else if (bytes >= 1024) return (bytes / 1024).toFixed(2) + " KB"
-    else return bytes + " bytes"
+    else return bytes + data.extra.groupImageList.bytes
   }
 
   const GridView = () => (
@@ -42,7 +42,7 @@ export function GroupImageList({ data, messages, username, onImageClick, onImage
             <div className="aspect-square bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center relative overflow-hidden">
               <img
                 src={message.imageUrl || "/placeholder.svg"}
-                alt={message.title || "Image"}
+                      alt={message.title || data.extra.groupImageList.image}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
               />
 
@@ -73,7 +73,7 @@ export function GroupImageList({ data, messages, username, onImageClick, onImage
               {/* User Badge */}
               <div className="absolute top-2 left-2">
                 <Badge variant={message.username === username ? "default" : "secondary"} className="text-xs">
-                  {message.username === username ? "You" : message.username}
+                  {message.username === username ? data.extra.groupImageList.you : message.username}
                 </Badge>
               </div>
             </div>
@@ -127,7 +127,7 @@ export function GroupImageList({ data, messages, username, onImageClick, onImage
                   <div className="flex items-center">
                     <img
                       src={message.imageUrl || "/placeholder.svg"}
-                      alt={message.title || "Image"}
+                alt={message.title || data.extra.groupImageList.image}
                       className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg object-cover mr-3 sm:mr-4 shrink-0"
                     />
                     <div className="min-w-0 flex-1">

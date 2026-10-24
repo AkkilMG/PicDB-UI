@@ -20,7 +20,14 @@ export async function verifyToken(token: string): Promise<string | null> {
 // UI components
 
 
-export async function verifyEmail(email: string, which: number): Promise<boolean> {
+export interface EmailMethods {
+  valid: boolean
+  message?: string
+  providers: string[]
+  hasPassword: boolean
+}
+
+export async function getEmailMethods(email: string, which: number): Promise<EmailMethods> {
   try {
     // Replace with your actual API endpoint
     const response = await fetch("/api/auth/verify-email", {
@@ -32,13 +39,26 @@ export async function verifyEmail(email: string, which: number): Promise<boolean
     })
 
     const data = await response.json()
-    return data.valid
+    return {
+      valid: !!data.valid,
+      message: data.message,
+      providers: Array.isArray(data.providers) ? data.providers : [],
+      hasPassword: !!data.hasPassword,
+    }
   } catch (error) {
     console.log("Error verifying email:", error)
-    // For demo purposes, we'll return true to simulate a successful verification
-    // In a real application, you would handle the error appropriately
-    return true
+    return {
+      valid: false,
+      message: "An error occurred while verifying your email",
+      providers: [],
+      hasPassword: false,
+    }
   }
+}
+
+export async function verifyEmail(email: string, which: number): Promise<boolean> {
+  const data = await getEmailMethods(email, which)
+  return data.valid
 }
 
 export async function signIn(email: string, password: string): Promise<any> {

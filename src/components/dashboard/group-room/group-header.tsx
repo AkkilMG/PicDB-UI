@@ -73,7 +73,7 @@ export function GroupHeader({
                 {isEditing ? (
                   <div className="flex items-center gap-1 w-full">
                     <Input value={groupName} onChange={(e) => setGroupName(e.target.value)}
-                      placeholder="Enter group name" className="h-7 sm:h-8 text-sm flex-1 min-w-0" />
+                      placeholder={data.extra.groupHeader.namePlaceholder} className="h-7 sm:h-8 text-sm flex-1 min-w-0" />
                     <Button size="icon" variant="ghost" onClick={handleSaveName} className="h-7 w-7 sm:h-8 sm:w-8 shrink-0">
                       <Check className="h-3 w-3" />
                     </Button>
@@ -113,7 +113,7 @@ export function GroupHeader({
             <Button onClick={onLeaveGroup} size="sm" variant="outline"
               className="flex items-center gap-1 text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200 h-8 sm:h-9 px-2 sm:px-3">
               <LogOut className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span className="hidden sm:inline text-sm">Leave</span>
+              <span className="hidden sm:inline text-sm">{data.extra.groupHeader.leave}</span>
             </Button>
           </div>
         </div>

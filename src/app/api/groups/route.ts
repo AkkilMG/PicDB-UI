@@ -1,9 +1,10 @@
-import { GroupDocument, GroupResponse, MemberResponse, MessageResponse } from "@/lib/models"
+import { GroupDocument, MemberResponse, MessageResponse } from "@/lib/models"
 import { getMongoClient } from "@/lib/mongoConnect"
 import { ObjectId } from "mongodb"
 import { type NextRequest, NextResponse } from "next/server"
-import { v4 as uuidv4 } from "uuid"
-
+import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identityServer"
+import { enforceIdentity } from "@/lib/enforcement"
+import { getIdentityUsage } from "@/lib/userServer"
 
 // Helper function to generate a 6-character group code
 function generateGroupCode(): string {
@@ -33,10 +34,25 @@ async function generateUniqueGroupCode(): Promise<string> {
 
 export async function POST(request: NextRequest) {
   try {
-    const { username, uid, password, groupName } = await request.json()
+    const identity = await resolveIdentity()
+    if (!identity) {
+      return NextResponse.json({ success: false, error: "Sign in or choose a username to create groups" }, { status: 401 })
+    }
+    if (!hasUsername(identity.user)) {
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
+    }
 
-    if (!username || !password || !uid) {
-      return NextResponse.json({ success: false, error: "Username, uid and password are required" }, { status: 400 })
+    const enforcement = await enforceIdentity(identity.user._id, "group")
+    if (!enforcement.allowed) {
+      return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
+    }
+
+    const { password, groupName } = await request.json()
+    const username = identity.user.username as string
+    const uid = identity.user._id.toString()
+
+    if (!password) {
+      return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
@@ -53,11 +69,13 @@ export async function POST(request: NextRequest) {
     }
 
     const saved = await groups.insertOne(newGroup)
+    const usage = await getIdentityUsage(identity.user._id)
     return NextResponse.json({
       success: true,
       groupId: saved.insertedId.toString(),
       groupCode,
       groupName: groupName || "Image Group",
+      identity: buildPublicIdentity(identity, usage),
     })
   } catch (error) {
     console.error("Error creating group:", error)
@@ -68,10 +86,25 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    const { username, uid, password, groupName } = await request.json()
+    const identity = await resolveIdentity()
+    if (!identity) {
+      return NextResponse.json({ success: false, error: "Sign in or choose a username to create groups" }, { status: 401 })
+    }
+    if (!hasUsername(identity.user)) {
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
+    }
 
-    if (!username || !password || !uid) {
-      return NextResponse.json({ success: false, error: "Username, uid and password are required" }, { status: 400 })
+    const enforcement = await enforceIdentity(identity.user._id, "group")
+    if (!enforcement.allowed) {
+      return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
+    }
+
+    const { password, groupName } = await request.json()
+    const username = identity.user.username as string
+    const uid = identity.user._id.toString()
+
+    if (!password) {
+      return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
@@ -88,12 +121,14 @@ export async function PUT(request: NextRequest) {
     }
 
     const saved = await groups.insertOne(newGroup)
+    const usage = await getIdentityUsage(identity.user._id)
 
     return NextResponse.json({
       success: true,
       groupId: saved.insertedId.toString(),
       groupCode,
       groupName: groupName || "Image Group",
+      identity: buildPublicIdentity(identity, usage),
     })
   } catch (error) {
     console.error("Error creating group:", error)
@@ -103,13 +138,21 @@ export async function PUT(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
+    const identity = await resolveIdentity()
+    if (!identity) {
+      return NextResponse.json({ success: false, error: "Sign in or choose a username to view groups" }, { status: 401 })
+    }
+    if (!hasUsername(identity.user)) {
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
+    }
+
     const { searchParams } = new URL(request.url)
     const groupId = searchParams.get("groupId")
     const code = searchParams.get("code")
-    const uid = searchParams.get("uid")
+    const uid = identity.user._id.toString()
 
-    if (!groupId || !code || !uid) {
-      return NextResponse.json({ success: false, error: "Group ID, UID and code are required" }, { status: 400 })
+    if (!groupId || !code) {
+      return NextResponse.json({ success: false, error: "Group ID and code are required" }, { status: 400 })
     }
 
     const db = await getMongoClient();

@@ -7,11 +7,12 @@ import {
   StarIcon,
   Squares2X2Icon,
   ListBulletIcon,
+  FolderArrowDownIcon,
 } from "@heroicons/react/24/outline"
 import { Dialog, Transition } from "@headlessui/react"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
-export default function MainDashboardList({ text, data, setId, deleteList, favoriteList, setStepIndex }: { text: any; data: any; setId: any; deleteList: any; favoriteList: any, setStepIndex?: any }) {
+export default function MainDashboardList({ text, data, setId, deleteList, favoriteList, moveList, setStepIndex, emptyText }: { text: any; data: any; setId: any; deleteList: any; favoriteList: any; moveList?: any; setStepIndex?: any; emptyText?: string }) {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<"list" | "grid">("list")
@@ -75,6 +76,11 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
                   <button onClick={(e) => { e.stopPropagation(); favoriteList(file["id"]); }} className="favorite p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" >
                     <StarIcon className="h-4 w-4" stroke={file.favorite ? "#f59e42" : "#6b7280"} fill={file.favorite ? "#f59e42" : "none"} />
                   </button>
+                  {moveList && (
+                    <button onClick={(e) => { e.stopPropagation(); moveList(file["id"]); }} className="move p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" title={text.list.moveToFolder}>
+                      <FolderArrowDownIcon className="h-4 w-4 text-gray-600" />
+                    </button>
+                  )}
                   <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="delete p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" >
                     <TrashIcon className="h-4 w-4 text-red-500" />
                   </button>
@@ -102,7 +108,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
       ) : (
         <div className="col-span-full flex flex-col items-center justify-center py-12 text-gray-500">
           <ImageIcon className="h-16 w-16 mb-4 text-gray-300" />
-          <p className="text-lg font-medium">{text.list.noImage}</p>
+          <p className="text-lg font-medium">{emptyText ?? text.list.noImage}</p>
         </div>
       )}
     </div>
@@ -127,6 +133,11 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
             <th scope="col" className="relative px-1 xl:px-6 py-3">
               <span className="sr-only">{text.list.edit}</span>
             </th>
+            {moveList && (
+              <th scope="col" className="relative px-1 xl:px-6 py-3">
+                <span className="sr-only">{text.list.move}</span>
+              </th>
+            )}
           </tr>
         </thead>
         <tbody className="cursor-pointer bg-white divide-y divide-gray-300">
@@ -135,8 +146,8 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
               <tr key={index} onClick={() => setId(file["id"])} className="collection-item hover:bg-gray-50 transition-colors">
                 <td className="px-1 xl:px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 h-8 w-8 mr-3"> {file.url ? (
-                        <img src={file.url || "/placeholder.svg"} alt={file.title} className="h-8 w-8 rounded object-cover" />
+                    <div className="flex-shrink-0 h-8 w-8 mr-3"> {file.link ? (
+                        <img src={file.link} alt={file.title} className="h-8 w-8 rounded object-cover" />
                       ) : (
                         <ImageIcon className="h-8 w-8 text-blue-500" />
                       )}
@@ -166,12 +177,19 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
                     <StarIcon className="h-5 w-5" stroke={file.favorite ? "#f59e42" : "#3b82f6"} fill={file.favorite ? "#f59e42" : "none"}/>
                   </button>
                 </td>
+                {moveList && (
+                  <td onClick={(e) => { e.stopPropagation(); moveList(file["id"]); }} className="pr-1 xl:pr-6 pl-1 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button className="move focus:outline-none p-1 rounded hover:bg-gray-100 transition-colors" title={text.list.moveToFolder}>
+                      <FolderArrowDownIcon className="h-5 w-5 text-gray-500" />
+                    </button>
+                  </td>
+                )}
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan={5} className="px-3 xl:px-6 py-4 text-center bg-gray-50 text-gray-600">
-                {text.list.noImage}
+              <td colSpan={moveList ? 6 : 5} className="px-3 xl:px-6 py-4 text-center bg-gray-50 text-gray-600">
+                {emptyText ?? text.list.noImage}
               </td>
             </tr>
           )}
@@ -191,14 +209,14 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
                 viewMode === "list" ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
               }`}>
               <ListBulletIcon className="h-4 w-4 mr-2" />
-              List
+              {text.list.listView}
             </button>
             <button onClick={() => setViewMode("grid")}
               className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
                 viewMode === "grid" ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
               }`}>
               <Squares2X2Icon className="h-4 w-4 mr-2" />
-              Grid
+              {text.list.gridView}
             </button>
           </div>
         </div>
@@ -223,22 +241,22 @@ export default function MainDashboardList({ text, data, setId, deleteList, favor
                 leave="ease-in duration-200" leaveFrom="opacity-100 scale-100" leaveTo="opacity-0 scale-95">
                 <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
                   <Dialog.Title as="h3" className="text-lg font-semibold leading-6 text-gray-900">
-                    Confirm Deletion
+                    {text.list.confirmDeleteTitle}
                   </Dialog.Title>
                   <div className="mt-2">
                     <p className="text-sm text-gray-500">
-                      Are you sure you want to delete this image from your dashboard? This action cannot be undone.
+                      {text.list.confirmDeleteBody}
                     </p>
                   </div>
 
                   <div className="delete-confirm mt-6 flex justify-end space-x-3">
                     <button type="button" onClick={closeModal}
                       className="delete-cancel-button inline-flex justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                      Cancel
+                      {text.list.cancel}
                     </button>
                     <button type="button" onClick={confirmDelete} 
                       className="delete-confirm-button inline-flex justify-center rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 transition-colors shadow-sm">
-                      Delete
+                      {text.list.delete}
                     </button>
                   </div>
                 </Dialog.Panel>

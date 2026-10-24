@@ -11,9 +11,12 @@ import Statistics from './statistics';
 import Joyride, { CallBackProps, STATUS } from "react-joyride";
 import { FaLightbulb } from "react-icons/fa6";
 import { dashboardSteps } from '@/config/steps.tutorial';
-import MainDashboardFolders from './folders';
+import FoldersSection from './folders-section';
+import QuotaBanner from '../quota-banner';
 import { useLanguage } from '@/contexts/language-context';
 import { useMediaQuery } from '@/hooks/use-media-query';
+import { useLibrary } from '@/contexts/library-context';
+import { ImageEntry } from '@/lib/types';
 
 const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
 
@@ -23,12 +26,12 @@ export default function Dashboard() {
   const [view, setView] = useState('');
   const [id, setId] = useState('');
   const [close, setClose] = useState(true);
-  const [result, setResult] = useState<any[]>([]);
-  const [fullResult, setFullResult] = useState<any[]>([]);
-  const [policy, setPolicy] = useState(true);
+  const [result, setResult] = useState<ImageEntry[]>([]);
+  const [fullResult, setFullResult] = useState<ImageEntry[]>([]);
   const { lang } = useLanguage();
   const data = useMemo(() => langTextMap[lang] ?? enDashboard, [lang]);
   const isMobile = useMediaQuery(720);
+  const { images, loading, softDelete, toggleFavorite } = useLibrary();
 
   const [runTutorial, setRunTutorial] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -36,13 +39,6 @@ export default function Dashboard() {
   const [drawerOpen, setDrawerOpen] = useState(true);
 
   useEffect(() => {
-    const policyAccepted = localStorage.getItem("policyAccepted") === "true";
-    setPolicy(policyAccepted);
-    try {
-      const storedLinks = JSON.parse(localStorage.getItem('links') || '[]');
-      setResult(storedLinks);
-      setFullResult(storedLinks);
-    } catch { /* ignore */ }
     setIsClient(true);
     const tutorial = localStorage.getItem("tutorial");
     if (tutorial) {
@@ -60,15 +56,20 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
+    setFullResult(images);
+    setResult(images);
+  }, [images]);
+
+  useEffect(() => {
     if (!id || close) return;
-    const found = result.find((item: any) => item.id === id);
+    const found = images.find((item) => item.id === id);
     if (found) {
       setLink(found.link);
       setTitle(found.title);
       setView(found.view);
       setClose(false);
     }
-  }, [id, result, close]);
+  }, [id, images, close]);
 
   const handleClose = useCallback(() => {
     setClose(true);
@@ -79,26 +80,12 @@ export default function Dashboard() {
   }, []);
 
   const deleteList = useCallback((id: string) => {
-    setResult(prev => {
-      const updated = prev.filter(item => item.id !== id);
-      setFullResult(updated);
-      const trash = localStorage.getItem('trash');
-      const trashedItems = prev.filter(item => item.id === id);
-      const updatedTrash = trash ? [...JSON.parse(trash), ...trashedItems] : trashedItems;
-      localStorage.setItem('trash', JSON.stringify(updatedTrash));
-      localStorage.setItem('links', JSON.stringify(updated));
-      return updated;
-    });
-  }, []);
+    softDelete(id);
+  }, [softDelete]);
 
   const favoriteList = useCallback((id: string) => {
-    setResult(prev => {
-      const updated = prev.map(item => item.id === id ? { ...item, favorite: !item.favorite } : item);
-      setFullResult(updated);
-      localStorage.setItem('links', JSON.stringify(updated));
-      return updated;
-    });
-  }, []);
+    toggleFavorite(id);
+  }, [toggleFavorite]);
 
   const searchForImage = useCallback((text: string) => {
     setResult(text ? fullResult.filter(item => item.title.toLowerCase().includes(text.toLowerCase())) : fullResult);
@@ -121,10 +108,10 @@ export default function Dashboard() {
     }
   }, [drawerOpen]);
 
-  return ( 
+  return (
     <>
       {isClient && (
-        <Joyride steps={dashboardSteps} continuous showSkipButton scrollToFirstStep showProgress run={runTutorial} 
+        <Joyride steps={dashboardSteps} continuous showSkipButton scrollToFirstStep showProgress run={runTutorial}
           stepIndex={stepIndex} callback={handleJoyrideCallback} styles={{ options: { primaryColor: "#3b82f6", zIndex: 10000 } }} />
       )}
 
@@ -140,22 +127,32 @@ export default function Dashboard() {
         <button className="bg-yellow-500 border-yellow-500 text-white px-4 py-4 rounded-full shadow-xl shadow-yellow-400/60 flex items-center group" onClick={() => setRunTutorial(true)}>
           <FaLightbulb className="w-5 h-5 inline-block" />
           <span className="hidden sm:block ml-2 transition-opacity duration-200 font-semibold whitespace-nowrap">
-            Tutorial
+            {data.main.tutorial}
           </span>
         </button>
       </div>
 
-      {(id && !close) && (isMobile 
+      {(id && !close) && (isMobile
         ? <UploadMobileResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
         : <UploadResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
       )}
 
       <div className="flex flex-col md:flex-row h-screen bg-gray-50">
         <Sidenav />
-        <main className="flex-1 p-4 md:p-8">
+        <main className="flex-1 p-4 md:p-8 overflow-y-auto">
+          <QuotaBanner text={data} />
           <MainDashboardHeader data={data} searchForImage={searchForImage} />
-          <MainDashboardList setStepIndex={setStepIndex} text={data} data={result} 
-            setId={setId} deleteList={deleteList} favoriteList={favoriteList}/>
+          <div className="mt-6">
+            <FoldersSection text={data.folders} />
+          </div>
+          {loading ? (
+            <div className="flex items-center justify-center py-16 text-gray-500">
+              {data.main.loadingLibrary}
+            </div>
+          ) : (
+            <MainDashboardList setStepIndex={setStepIndex} text={data} data={result}
+              setId={setId} deleteList={deleteList} favoriteList={favoriteList}/>
+          )}
         </main>
         <Statistics text={data} />
       </div>

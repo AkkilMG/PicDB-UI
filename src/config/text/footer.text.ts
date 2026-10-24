@@ -155,7 +155,11 @@ export const enFooter = {
         available: [
             { title: "Terms of Service", link: "/policy/terms-of-service" },
             { title: "Privacy Policy", link: "/policy/privacy" },
-            { title: "Cookies Policy", link: "/policy/cookies" }
+            { title: "Cookies Policy", link: "/policy/cookies" },
+            { title: "Acceptable Use", link: "/policy/acceptable-use" },
+            { title: "Data Security", link: "/policy/data-security" },
+            { title: "Copyright & Takedown", link: "/policy/copyright-takedown" },
+            { title: "Enforcement", link: "/policy/enforcement" }
         ]
     }
 }

@@ -7,7 +7,8 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { verifyEmail, signUp } from "@/lib/auth"
+import { getEmailMethods, signUp } from "@/lib/auth"
+import { providerHint } from "@/lib/identity"
 import { CheckCircle, Loader2, Mail } from "lucide-react"
 
 export default function SignupForm() {
@@ -30,13 +31,13 @@ export default function SignupForm() {
     setIsVerifying(true)
 
     try {
-      const isValid = await verifyEmail(email, which)
+      const methods = await getEmailMethods(email, which)
 
-      if (isValid) {
+      if (methods.valid) {
         setIsEmailValid(true)
         setStep("password")
       } else {
-        setError("This email address is not valid")
+        setError(methods.providers.length ? providerHint(methods.providers) : (methods.message || "This email address is not valid"))
       }
     } catch (err) {
       setError("An error occurred while verifying your email")
@@ -62,7 +63,12 @@ export default function SignupForm() {
           setIsSubmitting(false)
           return
         }
-        await signUp(email, password, name)
+        const result = await signUp(email, password, name)
+        if (!result.success) {
+          const providers = Array.isArray(result.providers) ? result.providers : []
+          setError(providers.length ? providerHint(providers) : (result.message || "Failed to create account"))
+          return
+        }
         window.location.href = "/admin/analysis"
     } catch (err) {
       setError("Failed to create account")

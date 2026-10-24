@@ -37,11 +37,11 @@ export default function Policy() {
                             {data.message}
                             <a draggable={false} href="policy/privacy" className="text-teal-400 font-medium hover:underline">
                                 {" "}
-                                Privacy Policy
+                                {data.privacyLink}
                             </a>
                             <a draggable={false} href="policy/terms-of-service" className="text-teal-400 font-medium hover:underline">
                                 {" "} <span className="text-white">|</span> {" "}
-                                Terms of Service
+                                {data.termsLink}
                             </a>
                         </p>
                     </div>

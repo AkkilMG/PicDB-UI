@@ -18,7 +18,7 @@ export default function HeroSection({
   const isMobile = useMediaQuery(600);
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enHome;
-  const device = isMobile ? "/assets/images/computer.webp" : "/assets/images/mobile.webp";
+  const device = isMobile ? "/assets/images/mobile.webp" : "/assets/images/computer.webp";
 
   return (
     <section className="relative bg-black text-white min-h-screen overflow-hidden">
@@ -173,6 +173,7 @@ export default function HeroSection({
             height={278}
             src={device}
             priority
+            sizes="(max-width: 600px) 400px, (max-width: 1024px) 350px, 380px"
           />
         </div>
       </div>

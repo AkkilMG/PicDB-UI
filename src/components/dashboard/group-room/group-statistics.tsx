@@ -56,7 +56,7 @@ export function GroupInfo({ data, groupDetails, members = [], onUpdateGroupName 
               <Input
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
-                placeholder="Enter group name"
+                placeholder={data.extra.groupStats.namePlaceholder}
                 className="flex-1"
               />
               <Button size="icon" onClick={handleSaveName}>
@@ -67,10 +67,10 @@ export function GroupInfo({ data, groupDetails, members = [], onUpdateGroupName 
             <div>
               <p className="text-xl font-semibold text-gray-900">{groupDetails?.name || groupName}</p>
               <p className="text-xs text-gray-500">
-                Created{" "}
+                {data.extra.groupStats.created}{" "}
                 {groupDetails?.createdAt
                   ? formatDistanceToNow(new Date(groupDetails.createdAt), { addSuffix: true })
-                  : "recently"}
+                  : data.extra.groupStats.recently}
               </p>
             </div>
           )}

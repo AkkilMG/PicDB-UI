@@ -71,7 +71,7 @@ export function ImageModal({ data, image, onClose }: ImageModalProps) {
                 {image.size && (
                   <div className="flex items-center gap-1">
                     <FileImage className="h-3 w-3 sm:h-4 sm:w-4" />
-                    <span>{formatFileSize(image.size)}</span>
+                    <span>{formatFileSize(image.size, data.extra.imageModal)}</span>
                   </div>
                 )}
               </div>
@@ -87,10 +87,10 @@ export function ImageModal({ data, image, onClose }: ImageModalProps) {
   )
 }
 
-function formatFileSize(bytes: number): string {
-  if (bytes === 0) return "0 Bytes"
+function formatFileSize(bytes: number, unitsData: { units: string[]; zeroBytes: string }): string {
+  if (bytes === 0) return unitsData.zeroBytes
   const k = 1024
-  const sizes = ["Bytes", "KB", "MB", "GB"]
+  const sizes = unitsData.units
   const i = Math.floor(Math.log(bytes) / Math.log(k))
   return Number.parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
 }

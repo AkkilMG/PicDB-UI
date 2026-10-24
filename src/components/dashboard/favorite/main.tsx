@@ -1,18 +1,19 @@
 "use client";
 
-
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Sidenav from '../sidenav';
 import UploadMobileResult from '../../upload/upload_result_mobile';
 import UploadResult from '../../upload/upload_result';
 import { enDashboard, esDashboard, hiDashboard, ruDashboard } from '@/config/text/dashboard.text';
 import MainDashboardHeader from '../main/header';
 import MainDashboardList from '../main/list';
+import MoveImageDialog from '../folder/move-dialog';
 import { useLanguage } from '@/contexts/language-context';
+import { useMediaQuery } from '@/hooks/use-media-query';
+import { useLibrary } from '@/contexts/library-context';
+import { ImageEntry } from '@/lib/types';
 
 const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
-
-
 
 export default function Favorite() {
   const [link, setLink] = useState<string>('');
@@ -20,118 +21,70 @@ export default function Favorite() {
   const [view, setView] = useState<string>('');
   const [id, setId] = useState<string>('');
   const [close, setClose] = useState<boolean>(true);
-  const [uploadComponent, setUploadComponent] = useState<any>(<div></div>);
-  const [result, setResult] = useState<any[]>([]);
-  const [fullResult, setFullResult] = useState<any[]>([]);
-  const [policy, setPolicy] = useState<boolean>(true);
+  const [result, setResult] = useState<ImageEntry[]>([]);
+  const [fullResult, setFullResult] = useState<ImageEntry[]>([]);
+  const [moveTarget, setMoveTarget] = useState<string | null>(null);
 
   const { lang } = useLanguage();
-  const data = langTextMap[lang] ?? enDashboard;
+  const data = useMemo(() => langTextMap[lang] ?? enDashboard, [lang]);
+  const isMobile = useMediaQuery(720);
+  const { images, softDelete, toggleFavorite, moveImage } = useLibrary();
+
+  const favorites = useMemo(() => images.filter((item) => item.favorite && !item.deleted), [images]);
 
   useEffect(() => {
-      const policyAccepted = localStorage.getItem("policyAccepted") === "true";
-      if (!policyAccepted) {
-          setPolicy(false);
-      } else setPolicy(true)
-  }, []);
-  
-  const searchById = (id: String) => {
-      const found = result.find((item: any) => item.id === id.toString());
-      if (found) {
-          setLink(found.link);
-          setTitle(found.title);
-          setView(found.view);
-          setClose(false);
-      }
-  };
+    setResult(favorites);
+    setFullResult(favorites);
+  }, [favorites]);
 
   useEffect(() => {
-      const storedLinks = (typeof window !== 'undefined') ? JSON.parse(localStorage.getItem('links') || '[]') : [];
-      const favoriteLinks = storedLinks.filter((item: any) => item.favorite === true);
-      setResult(favoriteLinks);
-      setFullResult(favoriteLinks);
-  }, [])
-
-  useEffect(() => {
-      if (id) {
-          searchById(id);
-      }
-  }, [id]);
-
-  useEffect(() => {
-      if (close) {
-          setId('');
-          setLink('');
-          setTitle('');
-          setView('');
-      }
-  }, [close, view, link, title]);
-  
-  useEffect(() => {
-      const handleResize = () => {
-          if (window.innerWidth <= 720) {
-              setUploadComponent(<UploadMobileResult view={view} link={link} title={title} close={{ close: close, setClose }} />);
-          } else {
-              setUploadComponent(<UploadResult view={view} link={link} title={title} close={{ close: close, setClose }} />);
-          }
-      };
-  
-      handleResize();
-      window.addEventListener('resize', handleResize);
-  
-      return () => {
-          window.removeEventListener('resize', handleResize);
-      };
-  }, [view, link, title, close]);
-
-  const deleteList = (id: string) => {
-    const updatedResult = result.filter(item => item.id !== id);
-    setResult(updatedResult);
-    const updatedFullResult = fullResult.filter(item => item.id !== id);
-    setFullResult(updatedFullResult);
-    const trash = localStorage.getItem('trash')
-    const updatedTrash = trash ? [...JSON.parse(trash), ...fullResult.filter(item => item.id === id)] : fullResult.filter(item => item.id === id);
-    localStorage.setItem('trash', JSON.stringify(updatedTrash));
-    localStorage.setItem('links', JSON.stringify(updatedFullResult));
-  };
-
-  const favoriteList = (id: string) => {
-    const updatedResult = result.map(item => {
-      if (item.id === id) {
-        return { ...item, favorite: !item.favorite };
-      }
-      return item;
-    });
-    setResult(updatedResult);
-    const updatedFullResult = fullResult.map(item => {
-      if (item.id === id) {
-        return { ...item, favorite: !item.favorite };
-      }
-      return item;
-    });
-    setFullResult(updatedFullResult);
-    localStorage.setItem('links', JSON.stringify(updatedFullResult));
-  }
-
-  const searchForImage = (text: string) => {
-    if (text) {
-      const filteredResult = fullResult.filter(item => item.title.toLowerCase().includes(text.toLowerCase()));
-      setResult(filteredResult);
-    } else {
-      setResult(fullResult);
+    if (!id || close) return;
+    const found = favorites.find((item) => item.id === id);
+    if (found) {
+      setLink(found.link);
+      setTitle(found.title);
+      setView(found.view);
+      setClose(false);
     }
-  }
+  }, [id, favorites, close]);
+
+  useEffect(() => {
+    if (close) {
+      setId('');
+      setLink('');
+      setTitle('');
+      setView('');
+    }
+  }, [close]);
+
+  const deleteList = useCallback((id: string) => {
+    softDelete(id);
+  }, [softDelete]);
+
+  const favoriteList = useCallback((id: string) => {
+    toggleFavorite(id);
+  }, [toggleFavorite]);
+
+  const searchForImage = useCallback((text: string) => {
+    setResult(text ? fullResult.filter(item => item.title.toLowerCase().includes(text.toLowerCase())) : fullResult);
+  }, [fullResult]);
 
   return (
     <>
-    { (id && !close) && (uploadComponent)}
+    { (id && !close) && (isMobile
+      ? <UploadMobileResult view={view} link={link} title={title} close={{ close, setClose }} />
+      : <UploadResult view={view} link={link} title={title} close={{ close, setClose }} />
+    )}
     <div className="flex flex-col md:flex-row h-screen bg-gray-50">
       <Sidenav />
       <main className="flex-1 p-4 md:p-8">
         <MainDashboardHeader data={data} searchForImage={searchForImage} />
-        <MainDashboardList text={data} data={result} setId={setId} deleteList={deleteList} favoriteList={favoriteList} />
+        <MainDashboardList text={data} data={result} setId={setId} deleteList={deleteList}
+          favoriteList={favoriteList} moveList={(id: string) => setMoveTarget(id)} />
       </main>
     </div>
+    <MoveImageDialog imageId={moveTarget} onClose={() => setMoveTarget(null)}
+      onMove={async (id, folder) => { await moveImage(id, folder); setMoveTarget(null); }} />
     </>
   );
 }

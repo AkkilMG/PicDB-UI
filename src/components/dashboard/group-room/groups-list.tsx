@@ -50,8 +50,8 @@ export function GroupsList({ data, groups, onRemoveGroup }: GroupsListProps) {
       setCopiedCode(code)
       setTimeout(() => setCopiedCode(null), 2000)
       toast({
-        title: "Code copied!",
-        description: "Group code has been copied to clipboard.",
+        title: data.extra.groupsList.codeCopied,
+        description: data.extra.groupsList.codeCopiedDesc,
       })
     } catch (error) {
       console.error("Failed to copy:", error)
@@ -123,7 +123,7 @@ export function GroupsList({ data, groups, onRemoveGroup }: GroupsListProps) {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-gray-500 uppercase tracking-wide">Group Code</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wide">{data.extra.groupsList.groupCode}</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Badge variant="secondary" className="font-mono text-xs sm:text-sm truncate max-w-[120px] sm:max-w-none">
                       {group.code}

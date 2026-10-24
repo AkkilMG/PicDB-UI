@@ -10,6 +10,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { sendNotification } from "@/lib/notification"
 import { Textarea } from "@/components/ui/textarea"
+import { useLanguage } from "@/contexts/language-context"
+import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text"
+
+const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const
 
 interface FormData {
   title: string
@@ -23,6 +27,8 @@ export default function EmailForm() {
   })
   const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { lang } = useLanguage()
+  const t = langTextMap[lang] ?? enAdmin
 
 
   // Handle input changes
@@ -37,12 +43,12 @@ export default function EmailForm() {
 
     // Validate form before submission
     if (!formData.title) {
-      alert("Please enter the title")
+      alert(t.notificationForm.enterTitle)
       return
     }
 
     if (!formData.body) {
-      alert("Please enter the body")
+      alert(t.notificationForm.enterBody)
       return
     }
 
@@ -59,15 +65,15 @@ export default function EmailForm() {
 
       var send = await sendNotification(formData)
       if (send.success) {
-        alert("Notification sent successfully!")
+        alert(t.notificationForm.sentSuccess)
         window.location.href = "/admin/notification";
       } else {
-        alert("Failed to send notification. Please try again.")
+        alert(t.notificationForm.sendFailed)
       }
 
     } catch (error) {
       console.log("Error sending notification:", error)
-      alert("Failed to send notification. Please try again due to error.")
+      alert(t.notificationForm.sendFailedError)
     } finally {
       setIsSubmitting(false)
     }
@@ -77,34 +83,34 @@ export default function EmailForm() {
     <Card className="shadow-lg bg-white border-slate-200 m-6">
       <form onSubmit={handleSubmit}>
         <CardHeader className="border-b rounded-t-lg">
-          <h2 className="text-xl font-semibold text-slate-800">Send Notification!</h2>
+          <h2 className="text-xl font-semibold text-slate-800">{t.notificationForm.formTitle}</h2>
         </CardHeader>
 
         <CardContent className="space-y-6 pt-6">
           {/* title */}
           <div className="space-y-2">
             <Label htmlFor="title" className="text-sm font-medium">
-              Title
+              {t.notificationForm.titleLabel}
             </Label>
             <Input
               id="title"
               name="title"
               value={formData.title}
               onChange={handleChange}
-              placeholder="Enter message title"
+              placeholder={t.notificationForm.titlePlaceholder}
             />
           </div>
           {/* link */}
           <div className="space-y-2">
             <Label htmlFor="body" className="text-sm font-medium">
-              Body
+              {t.notificationForm.bodyLabel}
             </Label>
             <Textarea
               id="body"
               name="body"
               value={formData.body}
               onChange={handleChange}
-              placeholder="Enter message body"
+              placeholder={t.notificationForm.bodyPlaceholder}
             />
           </div>
         </CardContent>
@@ -126,12 +132,12 @@ export default function EmailForm() {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                   ></path>
                 </svg>
-                Notifying...
+                {t.notificationForm.notifying}
               </>
             ) : (
               <>
                 <Send className="mr-2 h-4 w-4" />
-                Send Notification
+                {t.notificationForm.sendButton}
               </>
             )}
           </Button>

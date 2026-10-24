@@ -1,6 +1,7 @@
 
 
 export const enNotification = {
+    button: "Notification",
     pop: {},
     list: {
         title: "All Notification",
@@ -12,6 +13,7 @@ export const enNotification = {
 
 
 export const esNotification = {
+    button: "Notificación",
     pop: {},
     list: {
         title: "Todas las Notificaciones",
@@ -22,6 +24,7 @@ export const esNotification = {
 }
 
 export const ruNotification = {
+    button: "Уведомление",
     pop: {},
     list: {
         title: "Все Уведомления",
@@ -32,6 +35,7 @@ export const ruNotification = {
 }
 
 export const hiNotification = {
+    button: "सूचना",
     pop: {},
     list: {
         title: "सभी सूचनाएँ",

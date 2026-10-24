@@ -9,6 +9,10 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/hooks/use-toast"
 import { Check, Eye, EyeOff, Loader2, RefreshCw, Search, Star, Trash2, X } from "lucide-react"
+import { useLanguage } from "@/contexts/language-context"
+import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text"
+
+const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const
 
 interface Testimonial {
   _id: string
@@ -32,6 +36,8 @@ export default function AdminTestimonials() {
   const [activeTab, setActiveTab] = useState("all")
   const [updatingIds, setUpdatingIds] = useState<Set<string>>(new Set())
   const { toast } = useToast()
+  const { lang } = useLanguage()
+  const t = langTextMap[lang] ?? enAdmin
 
   const fetchTestimonials = async () => {
     try {
@@ -43,15 +49,15 @@ export default function AdminTestimonials() {
         setTestimonials(result.data)
       } else {
         toast({
-          title: "Error",
-          description: "Failed to fetch testimonials",
+          title: t.testimonials.error,
+          description: t.testimonials.failedToFetch,
           variant: "destructive",
         })
       }
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to fetch testimonials",
+        title: t.testimonials.error,
+        description: t.testimonials.failedToFetch,
         variant: "destructive",
       })
     } finally {
@@ -82,20 +88,20 @@ export default function AdminTestimonials() {
           prev.map((testimonial) => (testimonial._id === id ? { ...testimonial, ...updates } : testimonial)),
         )
         toast({
-          title: "Success",
-          description: "Testimonial updated successfully",
+          title: t.testimonials.success,
+          description: t.testimonials.updatedSuccess,
         })
       } else {
         toast({
-          title: "Error",
-          description: result.error || "Failed to update testimonial",
+          title: t.testimonials.error,
+          description: result.error || t.testimonials.updateFailed,
           variant: "destructive",
         })
       }
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to update testimonial",
+        title: t.testimonials.error,
+        description: t.testimonials.updateFailed,
         variant: "destructive",
       })
     } finally {
@@ -108,7 +114,7 @@ export default function AdminTestimonials() {
   }
 
   const deleteTestimonial = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this testimonial? This action cannot be undone.")) {
+    if (!confirm(t.testimonials.confirmDelete)) {
       return
     }
 
@@ -126,20 +132,20 @@ export default function AdminTestimonials() {
       if (result.success) {
         setTestimonials((prev) => prev.filter((testimonial) => testimonial._id !== id))
         toast({
-          title: "Success",
-          description: "Testimonial deleted successfully",
+          title: t.testimonials.success,
+          description: t.testimonials.deletedSuccess,
         })
       } else {
         toast({
-          title: "Error",
-          description: result.error || "Failed to delete testimonial",
+          title: t.testimonials.error,
+          description: result.error || t.testimonials.deleteFailed,
           variant: "destructive",
         })
       }
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to delete testimonial",
+        title: t.testimonials.error,
+        description: t.testimonials.deleteFailed,
         variant: "destructive",
       })
     } finally {
@@ -195,16 +201,16 @@ export default function AdminTestimonials() {
     if (!testimonial.reviewed) {
       return (
         <Badge variant="outline" className="text-orange-600 border-orange-200">
-          Pending Review
+          {t.testimonials.pendingReview}
         </Badge>
       )
     }
     if (testimonial.hidden) {
-      return <Badge variant="destructive">Hidden</Badge>
+      return <Badge variant="destructive">{t.testimonials.hidden}</Badge>
     }
     return (
       <Badge variant="default" className="bg-green-600">
-        Approved
+        {t.testimonials.approved}
       </Badge>
     )
   }
@@ -214,7 +220,7 @@ export default function AdminTestimonials() {
       <div className="container mx-auto p-6 max-w-7xl">
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin" />
-          <span className="ml-2">Loading testimonials...</span>
+          <span className="ml-2">{t.testimonials.loading}</span>
         </div>
       </div>
     )
@@ -225,12 +231,12 @@ export default function AdminTestimonials() {
       <div className="mb-3">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Testimonials Management</h1>
-            <p className="text-muted-foreground mt-2">Manage and moderate customer testimonials</p>
+            <h1 className="text-3xl font-bold tracking-tight">{t.testimonials.title}</h1>
+            <p className="text-muted-foreground mt-2">{t.testimonials.subtitle}</p>
           </div>
           <Button onClick={fetchTestimonials} variant="outline" size="sm">
             <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
+            {t.testimonials.refresh}
           </Button>
         </div>
       </div>
@@ -238,25 +244,29 @@ export default function AdminTestimonials() {
       <div className="mb-2">
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-          <Input placeholder="Search testimonials..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+          <Input placeholder={t.testimonials.searchPlaceholder} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
         </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-1">
         <TabsList className="grid w-full grid-cols-4 max-w-md">
-          <TabsTrigger value="all">All ({testimonials.length})</TabsTrigger>
-          <TabsTrigger value="pending">Pending ({testimonials.filter((t) => !t.reviewed).length})</TabsTrigger>
-          <TabsTrigger value="approved">
-            Approved ({testimonials.filter((t) => t.reviewed && !t.hidden).length})
+          <TabsTrigger value="all">{t.testimonials.tabAll.replace("{count}", String(testimonials.length))}</TabsTrigger>
+          <TabsTrigger value="pending">
+            {t.testimonials.tabPending.replace("{count}", String(testimonials.filter((t) => !t.reviewed).length))}
           </TabsTrigger>
-          <TabsTrigger value="hidden">Hidden ({testimonials.filter((t) => t.hidden).length})</TabsTrigger>
+          <TabsTrigger value="approved">
+            {t.testimonials.tabApproved.replace("{count}", String(testimonials.filter((t) => t.reviewed && !t.hidden).length))}
+          </TabsTrigger>
+          <TabsTrigger value="hidden">
+            {t.testimonials.tabHidden.replace("{count}", String(testimonials.filter((t) => t.hidden).length))}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="space-y-2">
           {filteredTestimonials.length === 0 ? (
             <Card>
               <CardContent className="flex items-center justify-center py-12">
-                <p className="text-muted-foreground">No testimonials found</p>
+                <p className="text-muted-foreground">{t.testimonials.noTestimonials}</p>
               </CardContent>
             </Card>
           ) : (
@@ -303,12 +313,12 @@ export default function AdminTestimonials() {
                               {testimonial.hidden ? (
                                 <>
                                   <EyeOff className="h-4 w-4" />
-                                  Hidden
+                                  {t.testimonials.hidden}
                                 </>
                               ) : (
                                 <>
                                   <Eye className="h-4 w-4" />
-                                  Visible
+                                  {t.testimonials.visible}
                                 </>
                               )}
                             </label>
@@ -330,7 +340,7 @@ export default function AdminTestimonials() {
                                 ) : (
                                   <X className="h-4 w-4 mr-1" />
                                 )}
-                                Reject
+                                {t.testimonials.reject}
                               </Button>
                               <Button size="sm" onClick={() => handleReviewAction(testimonial._id, "accept")} 
                                 disabled={isUpdating} className="bg-green-600 hover:bg-green-700">
@@ -339,7 +349,7 @@ export default function AdminTestimonials() {
                                 ) : (
                                   <Check className="h-4 w-4 mr-1" />
                                 )}
-                                Accept
+                                {t.testimonials.accept}
                               </Button>
                             </>
                           )}

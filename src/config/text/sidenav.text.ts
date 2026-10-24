@@ -3,6 +3,7 @@ export const enSideNav = {
     upload: "Upload",
     dashboard: "Dashboard",
     favorite: "Favorites",
+    folders: "Folders",
     notification: "Notifications",
     groupRoom: "Group Room",
     report: "Report",
@@ -11,12 +12,17 @@ export const enSideNav = {
     termsOfService: "Terms of Service",
     privacyPolicy: "Privacy Policy",
     cookiesPolicy: "Cookies Policy",
+    giveTestimonial: "Give Testimonial",
+    accountLabel: "Account",
+    signIn: "Sign in",
+    signOut: "Sign out",
 }
 
 export const esSideNav = {
     upload: "Subir",
     dashboard: "Tablero",
     favorite: "Favoritos",
+    folders: "Carpetas",
     notification: "Notificaciones",
     groupRoom: "Sala de Grupo",
     report: "Informe",
@@ -25,11 +31,16 @@ export const esSideNav = {
     termsOfService: "Términos de Servicio",
     privacyPolicy: "Política de Privacidad",
     cookiesPolicy: "Política de Cookies",
+    giveTestimonial: "Dar Testimonio",
+    accountLabel: "Cuenta",
+    signIn: "Iniciar sesión",
+    signOut: "Cerrar sesión",
 }
 export const hiSideNav = {
     upload: "अपलोड",
     dashboard: "डैशबोर्ड",
     favorite: "पसंदीदा",
+    folders: "फ़ोल्डर",
     notification: "सूचनाएँ",
     groupRoom: "समूह कक्ष",
     report: "रिपोर्ट",
@@ -38,12 +49,17 @@ export const hiSideNav = {
     termsOfService: "सेवा की शर्तें",
     privacyPolicy: "गोपनीयता नीति",
     cookiesPolicy: "कुकीज़ नीति",
+    giveTestimonial: "प्रशंसापत्र दें",
+    accountLabel: "खाता",
+    signIn: "साइन इन करें",
+    signOut: "साइन आउट करें",
 }
 
 export const ruSideNav = {
     upload: "Загрузить",
     dashboard: "Панель",
     favorite: "Избранное",
+    folders: "Папки",
     notification: "Уведомл.",
     groupRoom: "Групп. комната",
     report: "Отчет",
@@ -52,4 +68,8 @@ export const ruSideNav = {
     termsOfService: "Усл. сервиса",
     privacyPolicy: "Конфиденц.",
     cookiesPolicy: "Куки",
+    giveTestimonial: "Оставить отзыв",
+    accountLabel: "Аккаунт",
+    signIn: "Войти",
+    signOut: "Выйти",
 }

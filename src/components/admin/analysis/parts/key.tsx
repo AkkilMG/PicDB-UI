@@ -1,4 +1,4 @@
-
+"use client";
 
 
 import { Badge } from "@/components/ui/badge";
@@ -8,33 +8,39 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Activity, AlertTriangle, Bell, ChevronDown, Filter, Info, MoreHorizontal } from "lucide-react";
 import { ReportsList } from "../../report/list";
+import { useLanguage } from "@/contexts/language-context";
+import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text";
+
+const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
 
 
 
 export default function Key() {
+    const { lang } = useLanguage();
+    const t = langTextMap[lang] ?? enAdmin;
     return (
         
         <div className="flex flex-col">
           <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
             <div className="flex items-center gap-4">
-              <h1 className="flex-1 text-2xl font-semibold">Analysis Dashboard</h1>
+              <h1 className="flex-1 text-2xl font-semibold">{t.analysisKey.analysisDashboard}</h1>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" className="h-8 gap-1">
                   <Filter className="h-3.5 w-3.5" />
-                  <span>Filter</span>
+                  <span>{t.analysisKey.filter}</span>
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="h-8 gap-1">
-                      <span>Last 30 days</span>
+                      <span>{t.analysisKey.last30Days}</span>
                       <ChevronDown className="h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>Last 7 days</DropdownMenuItem>
-                    <DropdownMenuItem>Last 30 days</DropdownMenuItem>
-                    <DropdownMenuItem>Last 3 months</DropdownMenuItem>
-                    <DropdownMenuItem>Custom range</DropdownMenuItem>
+                    <DropdownMenuItem>{t.analysisKey.last7Days}</DropdownMenuItem>
+                    <DropdownMenuItem>{t.analysisKey.last30Days}</DropdownMenuItem>
+                    <DropdownMenuItem>{t.analysisKey.last3Months}</DropdownMenuItem>
+                    <DropdownMenuItem>{t.analysisKey.customRange}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -42,42 +48,42 @@ export default function Key() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Resources</CardTitle>
+                  <CardTitle className="text-sm font-medium">{t.analysisKey.totalResources}</CardTitle>
                   <Activity className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">142</div>
-                  <p className="text-xs text-muted-foreground">+6 from last month</p>
+                  <p className="text-xs text-muted-foreground">{t.analysisKey.resourcesDelta}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Active Alerts</CardTitle>
+                  <CardTitle className="text-sm font-medium">{t.analysisKey.activeAlerts}</CardTitle>
                   <AlertTriangle className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">4</div>
-                  <p className="text-xs text-muted-foreground">-2 from last week</p>
+                  <p className="text-xs text-muted-foreground">{t.analysisKey.alertsDelta}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Usage</CardTitle>
+                  <CardTitle className="text-sm font-medium">{t.analysisKey.usage}</CardTitle>
                   <Activity className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">78%</div>
-                  <p className="text-xs text-muted-foreground">+12% from last month</p>
+                  <p className="text-xs text-muted-foreground">{t.analysisKey.usageDelta}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Unread Notifications</CardTitle>
+                  <CardTitle className="text-sm font-medium">{t.analysisKey.unreadNotifications}</CardTitle>
                   <Bell className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">7</div>
-                  <p className="text-xs text-muted-foreground">+3 since yesterday</p>
+                  <p className="text-xs text-muted-foreground">{t.analysisKey.unreadDelta}</p>
                 </CardContent>
               </Card>
             </div>

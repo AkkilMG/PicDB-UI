@@ -1,5 +1,4 @@
 "use client"
-"use client"
 
 import type React from "react"
 
@@ -7,8 +6,11 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { verifyEmail, signIn } from "@/lib/auth"
+import { getEmailMethods } from "@/lib/auth"
+import { providerHint } from "@/lib/identity"
+import { signIn as nextAuthSignIn } from "next-auth/react"
 import { CheckCircle, Loader2, Mail } from "lucide-react"
+import { FcGoogle } from "react-icons/fc"
 
 export default function SigninForm() {
   const [email, setEmail] = useState("")
@@ -29,13 +31,17 @@ export default function SigninForm() {
     setIsVerifying(true)
 
     try {
-      const isValid = await verifyEmail(email, which)
+      const methods = await getEmailMethods(email, which)
 
-      if (isValid) {
+      if (methods.valid) {
+        if (methods.providers.length && !methods.hasPassword) {
+          setError(providerHint(methods.providers))
+          return
+        }
         setIsEmailValid(true)
         setStep("password")
       } else {
-        setError("This email address is not valid")
+        setError(methods.providers.length ? providerHint(methods.providers) : "This email address is not valid")
       }
     } catch (err) {
       setError("An error occurred while verifying your email")
@@ -56,12 +62,18 @@ export default function SigninForm() {
     setIsSubmitting(true)
 
     try {
-      var data = await signIn(email, password)
-      if (data.success) {
-        window.location.href = "/admin/analysis"
-      } else {
+      const result = await nextAuthSignIn("credentials", { email, password, redirect: false })
+      if (result?.error) {
         setError("Invalid email or password")
+        return
       }
+      const sessionRes = await fetch("/api/auth/session")
+      const session = await sessionRes.json()
+      if (session?.user?.role !== "admin") {
+        setError("This account does not have admin access")
+        return
+      }
+      window.location.href = "/admin/analysis"
     } catch (err) {
       setError("Invalid email or password")
     } finally {
@@ -101,6 +113,23 @@ export default function SigninForm() {
                 ) : (
                   "Continue"
                 )}
+              </Button>
+              <div className="relative py-2">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-gray-200" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-white px-2 text-gray-400">Or</span>
+                </div>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => nextAuthSignIn("google", { callbackUrl: "/admin/analysis" })}
+              >
+                <FcGoogle className="h-5 w-5 mr-2" />
+                Continue with Google
               </Button>
             </div>
           ) : (

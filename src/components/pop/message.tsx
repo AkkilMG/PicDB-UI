@@ -1,8 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "@/contexts/language-context";
+import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text";
+
+const langTextMap = { en: enPop.message, es: esPop.message, ru: ruPop.message, hi: hiPop.message } as const;
 
 export default function Message({ message, color }: { message: string; color: 1 | 2 | 3 }) {
+    const { lang } = useLanguage();
+    const t = langTextMap[lang] ?? enPop.message;
     const type = {
         1: "bg-green-500", // success
         2: "bg-red-500",   // error
@@ -32,7 +38,7 @@ export default function Message({ message, color }: { message: string; color: 1 
                         alt="Checkmark"
                         className="h-4 w-4 mr-1"
                     />
-                    Okay
+                    {t.okay}
                 </button>
             </div>
         </div>

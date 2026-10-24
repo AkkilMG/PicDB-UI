@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://www.pikdb.com/assets/seo/website.png",
-        width: 1200,
-        height: 630,
+        width: 1895,
+        height: 907,
       },
     ],
   },
@@ -69,12 +69,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/assets/logo/PikDB-favicon.png" />
-        <link rel="apple-touch-icon" href="/assets/logo/PikDB-apple.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16x16.png" />
+        <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+        <link rel="manifest" href="/assets/logo/site.webmanifest" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="apple-mobile-web-app-title" content="PikDB" />
         <meta
           name="google-adsense-account"
           content="ca-pub-3201703650411352"
         />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -83,7 +90,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Arkynox",
               url: "https://www.pikdb.com",
-              logo: "https://www.pikdb.com/assets/logo/PikDB.webp",
+              logo: "https://www.pikdb.com/assets/logo/pikdb-logo-512.png",
             }),
           }}
         />
@@ -94,9 +101,9 @@ export default function RootLayout({
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-3V7FC6JL7R"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -104,12 +111,11 @@ gtag('config', 'G-3V7FC6JL7R');`}
         </Script>
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3201703650411352"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
         <LanguageProvider>
-          <RootClient />
-          {children}
+          <RootClient>{children}</RootClient>
         </LanguageProvider>
         <SpeedInsights />
       </body>

@@ -37,7 +37,6 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
     if (!groupCode.trim() || !password.trim()) return
 
     setIsLoading(true)
-    var uid = localStorage.getItem("uid")
     try {
       const response = await fetch("/api/groups/join", {
         method: "POST",
@@ -46,9 +45,7 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
         },
         body: JSON.stringify({
           code: groupCode,
-          uid: uid,
           password,
-          username,
         }),
       })
 
@@ -56,22 +53,22 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
 
       if (result.success) {
         toast({
-          title: "Successfully joined group!",
-          description: "Welcome to the group room.",
+          title: data.extra.joinGroup.successTitle,
+          description: data.extra.joinGroup.successDescription,
         })
         onSuccess(result.groupId, groupCode, password, undefined)
       } else {
         toast({
-          title: "Failed to join group",
-          description: result.error || "Invalid credentials or group not found.",
+          title: data.extra.joinGroup.failedTitle,
+          description: result.error || data.extra.joinGroup.failedDescription,
           variant: "destructive",
         })
       }
     } catch (error) {
       console.error("Failed to join group:", error)
       toast({
-        title: "Error",
-        description: "Failed to join group. Please try again.",
+        title: data.extra.joinGroup.errorTitle,
+        description: data.extra.joinGroup.errorDescription,
         variant: "destructive",
       })
     } finally {

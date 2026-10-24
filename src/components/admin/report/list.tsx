@@ -8,9 +8,15 @@ import { MdClose, MdReportProblem } from "react-icons/md"
 import { useEffect, useState } from "react";
 import { closeReport, getReport } from "@/lib/report";
 import ReportPopup from "@/components/pop/report";
+import { useLanguage } from "@/contexts/language-context";
+import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text";
+
+const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
 
 export function ReportsList() {
   const [reports, setReports] = useState<any[]>([])
+  const { lang } = useLanguage();
+  const t = langTextMap[lang] ?? enAdmin;
   const fetchReport = async () => {
     try {
       var report = await getReport();
@@ -21,7 +27,7 @@ export function ReportsList() {
       }
     } catch (error) {
       console.log("Error fetch report:", error)
-      alert("Failed to fetch report. Please try again in error.")
+      alert(t.reportList.fetchFailed)
     }
   }
   
@@ -33,16 +39,16 @@ export function ReportsList() {
       try {
           var close = await closeReport(reportId)
           if (close.success) {
-              alert("Report closed successfully")
+              alert(t.reportList.closedSuccess)
               setReports(reports.filter(report => report._id !== reportId))
               setReportData({});
               setReportOpen(false)
           } else {
-              alert("Failed to close report. Please try again.")
+              alert(t.reportList.closeFailed)
           }
       } catch (error) {
           console.log("Error closing report:", error)
-          alert("Failed to close report. Please try again in error.")
+          alert(t.reportList.closeFailedError)
       }
   }
 
@@ -69,10 +75,10 @@ export function ReportsList() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Contact</TableHead>
-          <TableHead>Report Reason</TableHead>
-          <TableHead className="text-right pr-5">Link</TableHead>
-          <TableHead className="text-right pr-5">Action</TableHead>
+          <TableHead>{t.reportList.contact}</TableHead>
+          <TableHead>{t.reportList.reportReason}</TableHead>
+          <TableHead className="text-right pr-5">{t.reportList.link}</TableHead>
+          <TableHead className="text-right pr-5">{t.reportList.action}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody className="pb-4">
@@ -86,19 +92,19 @@ export function ReportsList() {
               </div>
             </TableCell>
             <TableCell>
-            <a draggable={false}href={report.link} className="flex items-center gap-2 justify-end"><ExternalLink className="h-4 w-4 text-muted-foreground" />Link</a>
+            <a draggable={false}href={report.link} className="flex items-center gap-2 justify-end"><ExternalLink className="h-4 w-4 text-muted-foreground" />{t.reportList.link}</a>
             </TableCell>
             <TableCell className="text-right">
               <Button onClick={(e) => closeReportById(report._id)} variant="ghost" size="sm" className="border border-red-500 bg-red-50 text-red-500 hover:bg-red-100">
                 <MdClose className="h-4 w-4" />
-                Close
+                {t.reportList.close}
               </Button>
             </TableCell>
           </TableRow>
         )) : (
             <TableRow>
               <TableCell colSpan={4} className="text-center text-base pt-10">
-                No reports found.
+                {t.reportList.noReports}
               </TableCell>
             </TableRow>
         )}

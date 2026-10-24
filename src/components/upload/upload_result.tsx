@@ -32,13 +32,13 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
     const handleShare = async (url: string) => {
         const shareData = {
           title: "PikDB",
-          text: `Hey, check out this image my friend.`,
+          text: data.share.message,
           url: url,
         };
         if (navigator.share) {
           try { await navigator.share(shareData); } catch (error) { console.log("Error sharing content:", error); }
         } else {
-          alert("Sharing is not supported in this browser.");
+          alert(data.share.notSupported);
         }
     };
 
@@ -127,7 +127,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
                                         </div>
                                     </div>
                                     <div className="mb-4">
-                                        <label className="text-gray-600 text-sm block mb-1">View link</label>
+                                        <label className="text-gray-600 text-sm block mb-1">{data.views.link}</label>
                                         <div className="flex border rounded-md border-gray-300">
                                             <input type="text" value={view} className="flex-1 px-3 py-2 focus:outline-none text-gray-700" readOnly/>
                                             <button onClick={() => handleCopyToClipboard(view, true)} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 focus:outline-none">

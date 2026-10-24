@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import PikDBLogo from "@/components/icons/pikdb-logo";
 import {
   ChartBarSquareIcon as DashboardIcon,
   CloudArrowUpIcon,
@@ -24,6 +25,7 @@ import { ChevronLeft, ChevronRight, FolderIcon } from "lucide-react";
 import { RiChatSmileAiLine } from "react-icons/ri";
 import { FaUserGroup } from "react-icons/fa6";
 import { useLanguage } from "@/contexts/language-context";
+import SidenavAccount from "./sidenav-account";
 
 const langTextMap = { en: enSideNav, es: esSideNav, ru: ruSideNav, hi: hiSideNav } as const;
 
@@ -57,7 +59,7 @@ export default function Sidenav() {
       {/* Hamburger for mobile */}
       <div className="md:hidden p-3 sm:p-4 sticky flex justify-between items-center bg-white border-b shadow-sm">
         <Link href="/">
-          <Image draggable={false} src="/assets/images/letter-dark.webp" alt="Logo" width={80} height={32} className="sm:w-[100px] sm:h-[40px]" />
+          <PikDBLogo tone="light" size={32} />
         </Link>
         <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700 focus:outline-none p-1">
           {isOpen ? (
@@ -78,7 +80,7 @@ export default function Sidenav() {
           ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 md:static md:block`}>
         {/* Logo */}
         <Link href="/" className="ml-2 sm:ml-3 flex items-center">
-          <Image draggable={false} src="/assets/images/letter-dark.webp" alt="Logo" width={80} height={32} className="sm:w-[100px] sm:h-[40px]" />
+          <PikDBLogo tone="light" size={36} />
         </Link>
 
         {/* Navigation */}
@@ -121,12 +123,12 @@ export default function Sidenav() {
                 <span className="truncate">{data.favorite}</span>
               </Link>
             </li>
-            {/* <li>
-              <a draggable={false} href="/dashboard/folders" className="flex items-center rounded-lg px-4 py-2 text-base font-medium hover:bg-[#7DAE78] text-gray-700 hover:text-white">
-                <FolderIcon className="h-5 w-5 mr-2" />
-                Folder
-              </a>
-            </li> */}
+            <li>
+              <Link href="/dashboard/folder" className="flex items-center rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base font-medium hover:bg-[#7DAE78] text-gray-700 hover:text-white transition-colors duration-200">
+                <FolderIcon className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 sm:mr-2 flex-shrink-0" />
+                <span className="truncate">{data.folders}</span>
+              </Link>
+            </li>
             <li>
               <Link href="/dashboard/group-room" className="flex items-center rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base font-medium hover:bg-[#7DAE78] text-gray-700 hover:text-white transition-colors duration-200">
                 <FaUserGroup  className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 sm:mr-2 flex-shrink-0" />
@@ -148,7 +150,7 @@ export default function Sidenav() {
           </ul>
         </nav>
 
-        <hr className="my-2 sm:my-3 border-gray-300" />
+{/*     <hr className="my-2 sm:my-3 border-gray-300" />
         
         <h1 className="ml-3 sm:ml-4 text-base sm:text-lg font-semibold text-gray-800 mb-2 sm:mb-4">Policies</h1>
         <nav>
@@ -172,7 +174,7 @@ export default function Sidenav() {
               </Link>
             </li>
           </ul>
-        </nav>
+        </nav> */}
         
         <hr className="my-2 sm:my-3 border-gray-300" />
         
@@ -182,11 +184,15 @@ export default function Sidenav() {
               <Link href="/testimonials"
                 className="flex items-center rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base font-medium hover:bg-[#7DAE78] text-gray-700 hover:text-white transition-colors duration-200">
                 <RiChatSmileAiLine className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 sm:mr-2 flex-shrink-0" />
-                <span className="truncate">Give Testimonial</span>
+                <span className="truncate">{data.giveTestimonial}</span>
               </Link>
             </li>
           </ul>
         </nav>
+        <hr className="my-2 sm:my-3 border-gray-300" />
+
+        <h1 className="ml-3 sm:ml-4 text-base sm:text-lg font-semibold text-gray-800 mb-2 sm:mb-4">{data.accountLabel}</h1>
+        <SidenavAccount text={data} />
       </aside>
     </>
   );

@@ -20,7 +20,7 @@ const TestimonialsSection = dynamic(
 const Footer = dynamic(() => import("@/components/main/footer"), {
   loading: () => <div className="h-64 bg-black" />,
 });
-const ChatBot = dynamic(() => import("@/components/pop/chatbot"), { ssr: false });
+const ChatBot = dynamic(() => import("@/components/pop/chatbot-icon"), { ssr: false });
 
 const testimonialsData = [
   {

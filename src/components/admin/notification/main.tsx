@@ -2,21 +2,21 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { enDashboard, esDashboard, hiDashboard, ruDashboard } from '@/config/text/dashboard.text';
 import MainNotifyList from './notify';
 import AdminSidenav from '../sidenav';
 import { deleteNotification, getNotification } from '@/lib/notification';
 import NotificationPopup from '@/components/pop/notification';
 import { useLanguage } from '@/contexts/language-context';
+import { enAdmin, esAdmin, ruAdmin, hiAdmin } from '@/config/text/admin.text';
 
-const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
+const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
 
 
 
 export default function Notification() {
   const [policy, setPolicy] = useState<boolean>(true);
   const { lang } = useLanguage();
-  const data = langTextMap[lang] ?? enDashboard;
+  const t = langTextMap[lang] ?? enAdmin;
 
   useEffect(() => {
       const policyAccepted = localStorage.getItem("policyAccepted") === "true";
@@ -49,7 +49,7 @@ export default function Notification() {
     try {
       var data = await deleteNotification(id);
       if (data.success) {
-        alert("Notification deleted successfully");
+        alert(t.notificationMain.deletedSuccess)
       }else {
         console.log("Failed to fetch notifications:", data.message);
       }

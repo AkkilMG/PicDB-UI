@@ -193,6 +193,63 @@ export const enGroup = {
             copied: "Copied!",
             shareInstructions: "Send these details to friends so they can join your group."
         }
+    },
+
+    // Extra strings for group-room components
+    extra: {
+        groupsList: {
+            codeCopied: "Code copied!",
+            codeCopiedDesc: "Group code has been copied to clipboard.",
+            groupCode: "Group Code"
+        },
+        groupUploader: {
+            fileTooLarge: "File too large",
+            fileTooLargeDesc: "Please select an image under 60MB."
+        },
+        imageUploader: {
+            fileTooLarge: "File too large",
+            fileTooLargeDesc: "Please select an image under 60MB."
+        },
+        imageModal: {
+            units: ["Bytes", "KB", "MB", "GB"],
+            zeroBytes: "0 Bytes"
+        },
+        groupImageList: {
+            bytes: " bytes",
+            you: "You",
+            image: "Image"
+        },
+        groupHeader: {
+            namePlaceholder: "Enter group name",
+            leave: "Leave"
+        },
+        groupStats: {
+            namePlaceholder: "Enter group name",
+            created: "Created",
+            recently: "recently"
+        },
+        shareCode: {
+            shareAccess: "Share Access",
+            title: "Share Group Access",
+            description: "Share the group code with others to let them join your group.",
+            groupCode: "Group Code",
+            copied: "Copied to clipboard!",
+            tip: "Tip:",
+            tipText: "Share this code with friends so they can join and start sharing images together!"
+        },
+        joinGroup: {
+            successTitle: "Successfully joined group!",
+            successDescription: "Welcome to the group room.",
+            failedTitle: "Failed to join group",
+            failedDescription: "Invalid credentials or group not found.",
+            errorTitle: "Error",
+            errorDescription: "Failed to join group. Please try again."
+        },
+        createGroup: {
+            tryAgain: "Please try again.",
+            failedDescription: "Failed to create group. Please try again.",
+            copiedDescription: "Group {type} has been copied to clipboard."
+        }
     }
 }
 
@@ -390,6 +447,63 @@ export const esGroup = {
             copyPassword: "Copiar Contraseña",
             copied: "¡Copiado!",
             shareInstructions: "Envía estos detalles a tus amigos para que puedan unirse a tu grupo."
+        }
+    },
+
+    // Cadenas adicionales para los componentes de la sala de grupo
+    extra: {
+        groupsList: {
+            codeCopied: "¡Código copiado!",
+            codeCopiedDesc: "El código del grupo se ha copiado al portapapeles.",
+            groupCode: "Código del Grupo"
+        },
+        groupUploader: {
+            fileTooLarge: "Archivo demasiado grande",
+            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB."
+        },
+        imageUploader: {
+            fileTooLarge: "Archivo demasiado grande",
+            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB."
+        },
+        imageModal: {
+            units: ["Bytes", "KB", "MB", "GB"],
+            zeroBytes: "0 Bytes"
+        },
+        groupImageList: {
+            bytes: " bytes",
+            you: "Tú",
+            image: "Imagen"
+        },
+        groupHeader: {
+            namePlaceholder: "Ingresa el nombre del grupo",
+            leave: "Salir"
+        },
+        groupStats: {
+            namePlaceholder: "Ingresa el nombre del grupo",
+            created: "Creado",
+            recently: "recientemente"
+        },
+        shareCode: {
+            shareAccess: "Compartir Acceso",
+            title: "Compartir Acceso al Grupo",
+            description: "Comparte el código del grupo con otros para permitirles unirse a tu grupo.",
+            groupCode: "Código del Grupo",
+            copied: "¡Copiado al portapapeles!",
+            tip: "Consejo:",
+            tipText: "¡Comparte este código con amigos para que puedan unirse y empezar a compartir imágenes juntos!"
+        },
+        joinGroup: {
+            successTitle: "¡Te uniste al grupo exitosamente!",
+            successDescription: "Bienvenido a la sala del grupo.",
+            failedTitle: "Error al unirse al grupo",
+            failedDescription: "Credenciales inválidas o grupo no encontrado.",
+            errorTitle: "Error",
+            errorDescription: "Error al unirse al grupo. Por favor intenta de nuevo."
+        },
+        createGroup: {
+            tryAgain: "Por favor intenta de nuevo.",
+            failedDescription: "Error al crear el grupo. Por favor intenta de nuevo.",
+            copiedDescription: "El grupo {type} se ha copiado al portapapeles."
         }
     }
 }
@@ -589,6 +703,63 @@ export const ruGroup = {
             copied: "Скопировано!",
             shareInstructions: "Отправьте эти детали друзьям, чтобы они могли присоединиться к вашей группе."
         }
+    },
+
+    // Дополнительные строки для компонентов комнаты группы
+    extra: {
+        groupsList: {
+            codeCopied: "Код скопирован!",
+            codeCopiedDesc: "Код группы был скопирован в буфер обмена.",
+            groupCode: "Код Группы"
+        },
+        groupUploader: {
+            fileTooLarge: "Файл слишком большой",
+            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ."
+        },
+        imageUploader: {
+            fileTooLarge: "Файл слишком большой",
+            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ."
+        },
+        imageModal: {
+            units: ["Байт", "КБ", "МБ", "ГБ"],
+            zeroBytes: "0 Байт"
+        },
+        groupImageList: {
+            bytes: " байт",
+            you: "Вы",
+            image: "Изображение"
+        },
+        groupHeader: {
+            namePlaceholder: "Введите название группы",
+            leave: "Выйти"
+        },
+        groupStats: {
+            namePlaceholder: "Введите название группы",
+            created: "Создан",
+            recently: "недавно"
+        },
+        shareCode: {
+            shareAccess: "Поделиться Доступом",
+            title: "Поделиться Доступом к Группе",
+            description: "Поделитесь кодом группы с другими, чтобы позволить им присоединиться к вашей группе.",
+            groupCode: "Код Группы",
+            copied: "Скопировано в буфер обмена!",
+            tip: "Совет:",
+            tipText: "Поделитесь этим кодом с друзьями, чтобы они могли присоединиться и начать вместе делиться изображениями!"
+        },
+        joinGroup: {
+            successTitle: "Вы успешно присоединились к группе!",
+            successDescription: "Добро пожаловать в комнату группы.",
+            failedTitle: "Не удалось присоединиться к группе",
+            failedDescription: "Неверные учетные данные или группа не найдена.",
+            errorTitle: "Ошибка",
+            errorDescription: "Не удалось присоединиться к группе. Пожалуйста, попробуйте еще раз."
+        },
+        createGroup: {
+            tryAgain: "Пожалуйста, попробуйте еще раз.",
+            failedDescription: "Не удалось создать группу. Пожалуйста, попробуйте еще раз.",
+            copiedDescription: "Группа {type} скопирована в буфер обмена."
+        }
     }
 }
 
@@ -786,6 +957,63 @@ export const hiGroup = {
             copyPassword: "पासवर्ड कॉपी करें",
             copied: "कॉपी किया गया!",
             shareInstructions: "इन विवरणों को दोस्तों को भेजें ताकि वे आपके ग्रुप में शामिल हो सकें।"
+        }
+    },
+
+    // ग्रुप रूम के कंपोनेंट्स के लिए अतिरिक्त स्ट्रिंग्स
+    extra: {
+        groupsList: {
+            codeCopied: "कोड कॉपी हो गया!",
+            codeCopiedDesc: "ग्रुप कोड क्लिपबोर्ड पर कॉपी कर दिया गया है।",
+            groupCode: "ग्रुप कोड"
+        },
+        groupUploader: {
+            fileTooLarge: "फाइल बहुत बड़ी है",
+            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।"
+        },
+        imageUploader: {
+            fileTooLarge: "फाइल बहुत बड़ी है",
+            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।"
+        },
+        imageModal: {
+            units: ["बाइट्स", "KB", "MB", "GB"],
+            zeroBytes: "0 बाइट्स"
+        },
+        groupImageList: {
+            bytes: " बाइट्स",
+            you: "आप",
+            image: "छवि"
+        },
+        groupHeader: {
+            namePlaceholder: "ग्रुप का नाम दर्ज करें",
+            leave: "छोड़ें"
+        },
+        groupStats: {
+            namePlaceholder: "ग्रुप का नाम दर्ज करें",
+            created: "बनाया गया",
+            recently: "हाल ही में"
+        },
+        shareCode: {
+            shareAccess: "एक्सेस साझा करें",
+            title: "ग्रुप एक्सेस साझा करें",
+            description: "दूसरों को आपके ग्रुप में शामिल होने देने के लिए ग्रुप कोड साझा करें।",
+            groupCode: "ग्रुप कोड",
+            copied: "क्लिपबोर्ड पर कॉपी हो गया!",
+            tip: "सुझाव:",
+            tipText: "दोस्तों के साथ यह कोड साझा करें ताकि वे शामिल हो सकें और साथ में छवियाँ साझा करना शुरू कर सकें!"
+        },
+        joinGroup: {
+            successTitle: "ग्रुप में सफलतापूर्वक शामिल हो गए!",
+            successDescription: "ग्रुप रूम में आपका स्वागत है।",
+            failedTitle: "ग्रुप में शामिल होने में असफल",
+            failedDescription: "अमान्य क्रेडेंशियल या ग्रुप नहीं मिला।",
+            errorTitle: "त्रुटि",
+            errorDescription: "ग्रुप में शामिल होने में असफल। कृपया पुनः प्रयास करें।"
+        },
+        createGroup: {
+            tryAgain: "कृपया पुनः प्रयास करें।",
+            failedDescription: "ग्रुप बनाने में असफल। कृपया पुनः प्रयास करें।",
+            copiedDescription: "ग्रुप {type} क्लिपबोर्ड पर कॉपी कर दिया गया है।"
         }
     }
 }

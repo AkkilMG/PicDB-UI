@@ -7,11 +7,12 @@ import {
   StarIcon,
   Squares2X2Icon,
   ListBulletIcon,
+  ArrowPathIcon,
 } from "@heroicons/react/24/outline"
 import { Dialog, Transition } from "@headlessui/react"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
-export default function MainDashboardList({ text, data, setId, deleteList}: { text: any; data: any; setId: any; deleteList: any; }) {
+export default function MainDashboardList({ text, data, setId, deleteList, restoreItem}: { text: any; data: any; setId: any; deleteList: any; restoreItem?: any; }) {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const isMobile = useMediaQuery(640)
@@ -70,6 +71,11 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
               {/* Overlay Actions */}
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200 flex items-center justify-center opacity-0 group-hover:opacity-100">
                 <div className="flex space-x-2">
+                  {restoreItem && (
+                    <button onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" title={text.trash.restore}>
+                      <ArrowPathIcon className="h-4 w-4 text-green-600" />
+                    </button>
+                  )}
                   <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" >
                     <TrashIcon className="h-4 w-4 text-red-500" />
                   </button>
@@ -119,6 +125,11 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
             </th>
             <th scope="col" className="relative px-1 xl:px-6 py-3"> <span className="sr-only">{text.list.edit}</span>
             </th>
+            {restoreItem && (
+              <th scope="col" className="relative px-1 xl:px-6 py-3">
+                <span className="sr-only">{text.trash.restore}</span>
+              </th>
+            )}
           </tr>
         </thead>
         <tbody className="cursor-pointer bg-white divide-y divide-gray-300">
@@ -127,8 +138,8 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
               <tr key={index} onClick={() => setId(file["id"])} className="hover:bg-gray-50 transition-colors">
                 <td className="px-1 xl:px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 h-8 w-8 mr-3"> {file.url ? (
-                        <img src={file.url || "/placeholder.svg"} alt={file.title} className="h-8 w-8 rounded object-cover" />
+                    <div className="flex-shrink-0 h-8 w-8 mr-3"> {file.link ? (
+                        <img src={file.link} alt={file.title} className="h-8 w-8 rounded object-cover" />
                       ) : (
                         <ImageIcon className="h-8 w-8 text-blue-500" />
                       )}
@@ -153,11 +164,18 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
                     <TrashIcon className="h-5 w-5" />
                   </button>
                 </td>
+                {restoreItem && (
+                  <td onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="pr-1 xl:pr-6 pl-1 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button className="text-green-600 hover:text-green-700 p-1 rounded hover:bg-green-50 transition-colors" title={text.trash.restore}>
+                      <ArrowPathIcon className="h-5 w-5" />
+                    </button>
+                  </td>
+                )}
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan={5} className="px-3 xl:px-6 py-4 text-center bg-gray-50 text-gray-600">
+              <td colSpan={restoreItem ? 5 : 4} className="px-3 xl:px-6 py-4 text-center bg-gray-50 text-gray-600">
                 {text.list.noImage}
               </td>
             </tr>
@@ -183,7 +201,7 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
               }`}
             >
               <ListBulletIcon className="h-4 w-4 mr-2" />
-              List
+              {text.list.listView}
             </button>
             <button
               onClick={() => setViewMode("grid")}
@@ -192,7 +210,7 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
               }`}
             >
               <Squares2X2Icon className="h-4 w-4 mr-2" />
-              Grid
+              {text.list.gridView}
             </button>
           </div>
         </div>
@@ -214,20 +232,20 @@ export default function MainDashboardList({ text, data, setId, deleteList}: { te
             <Transition.Child as={Fragment} enter="ease-out duration-300" enterFrom="opacity-0 scale-95" enterTo="opacity-100 scale-100" leave="ease-in duration-200" leaveFrom="opacity-100 scale-100" leaveTo="opacity-0 scale-95" >
               <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
                 <Dialog.Title as="h3" className="text-lg font-semibold leading-6 text-gray-900">
-                  Confirm Permanent Deletion
+                  {text.trash.confirmDeleteTitle}
                 </Dialog.Title>
                 <div className="mt-2">
                   <p className="text-sm text-gray-500">
-                    Are you sure you want to delete this image permanently for managing? This action cannot be undone.
+                    {text.trash.confirmDeleteBody}
                   </p>
                 </div>
 
                 <div className="mt-4 flex justify-end space-x-3">
                   <button type="button" className="inline-flex justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100" onClick={closeModal}>
-                    Cancel
+                    {text.trash.cancel}
                   </button>
                   <button type="button" className="inline-flex justify-center rounded-md bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 transition" onClick={confirmDelete}>
-                    Delete
+                    {text.trash.delete}
                   </button>
                 </div>
               </Dialog.Panel>

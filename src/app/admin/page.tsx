@@ -2,9 +2,9 @@
 "use client";
 import dynamic from "next/dynamic";
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
-import Image from 'next/image';
 import uploadAniData from "@/assets/upload.json";
 import SigninForm from "@/components/auth/signin-form";
+import PikDBLogo from "@/components/icons/pikdb-logo";
 
 
 export default function AdminSignInPage() {
@@ -16,7 +16,7 @@ export default function AdminSignInPage() {
             <div className="absolute top-5 left-5">
               <div className="flex items-center gap-2">
                 <a draggable={false} href="/" className="-mt-4 ml-3 flex items-center">
-                  <Image draggable={false} src="/assets/images/letter-dark.webp" alt="Logo" width={100} height={40} />
+                  <PikDBLogo tone="light" size={36} />
                 </a>
               </div>
             </div>

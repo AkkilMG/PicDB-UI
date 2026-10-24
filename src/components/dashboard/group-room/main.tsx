@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -9,12 +9,14 @@ import { GroupsList } from "./groups-list"
 import { UsernameModal } from "./username-modal"
 import { CreateGroupModal } from "./pop/create-group"
 import { JoinGroupModal } from "./pop/join-group"
-import lottie from "lottie-web"
+import Lottie from "lottie-react"
 import createGroupData from "@/assets/create.json"
 import joinGroupData from "@/assets/join.json"
-import { fetchGroups, fetchUsername } from "@/lib/group"
+import { fetchGroups } from "@/lib/group"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 import { useLanguage } from "@/contexts/language-context"
+import { useIdentity } from "@/components/identity/identity-provider"
+import { toast } from "@/hooks/use-toast"
 
 const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
 
@@ -38,70 +40,20 @@ export default function GroupRoomPage() {
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enGroup;
   const router = useRouter()
+  const { identity, loading: identityLoading, refresh: refreshIdentity } = useIdentity()
 
-  const createGroupRef = useRef(null);
-  const joinGroupRef = useRef(null);
-
-  // Helper to repeatedly check for ref and run animation when available
   useEffect(() => {
-    let animation: any = null;
-    let intervalId: NodeJS.Timeout | null = null;
-
-    const tryLoad = () => {
-      if (createGroupRef.current && !animation) {
-        animation = lottie.loadAnimation({
-          container: createGroupRef.current,
-          renderer: 'svg',
-          loop: true,
-          autoplay: true,
-          animationData: createGroupData,
-        });
-        if (intervalId) clearInterval(intervalId);
-      }
-    };
-
-    tryLoad();
-    if (!animation) {
-      intervalId = setInterval(tryLoad, 100);
+    if (identityLoading) return
+    if (!identity || !identity.hasUsername) {
+      setShowUsernameModal(true)
+      setLoading(false)
+      return
     }
-
-    return () => {
-      if (animation) animation.destroy();
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, []);
-
-  useEffect(() => {
-    let animation: any = null;
-    let intervalId: NodeJS.Timeout | null = null;
-
-    const tryLoad = () => {
-      if (joinGroupRef.current && !animation) {
-        animation = lottie.loadAnimation({
-          container: joinGroupRef.current,
-          renderer: 'svg',
-          loop: true,
-          autoplay: true,
-          animationData: joinGroupData,
-        });
-        if (intervalId) clearInterval(intervalId);
-      }
-    };
-
-    tryLoad();
-    if (!animation) {
-      intervalId = setInterval(tryLoad, 100);
-    }
-
-    return () => {
-      if (animation) animation.destroy();
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, []);
-
-  useEffect(() => {
-    initializeUser()
-  }, [])
+    setUsername(identity.username || "")
+    setUid(identity.id)
+    setShowUsernameModal(false)
+    setLoading(false)
+  }, [identity, identityLoading])
 
   useEffect(() => {
     if (uid) {
@@ -112,28 +64,6 @@ export default function GroupRoomPage() {
       return () => clearInterval(interval)
     }
   }, [uid])
-
-  const initializeUser = async () => {
-    try {
-      var temp = localStorage.getItem("uid");
-      if (!temp) {
-        setShowUsernameModal(true)
-        return
-      } 
-      setUid(temp)
-      const userData = await fetchUsername(temp)
-      if (!userData.success) {
-        setShowUsernameModal(true)
-        return
-      }
-      setUsername(userData.data.name)
-    } catch (error) {
-      console.error("Error initializing user:", error)
-      setShowUsernameModal(true)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const fetchUserGroups = async () => {
     try {
@@ -146,35 +76,39 @@ export default function GroupRoomPage() {
     }
   }
 
-  async function setUsernameAPI(username: string) {
-    const response = await fetch("/api/auth/user", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({name: username}),
-    })
-    if (!response.ok) {
-      const error = await response.json()
-      console.log(error.error)
-      return null
-    }
-    var data = await response.json()
-    if (data && data.success) {
-      return data.id
-    }
-    return null
-  }
-  
   const handleUsernameSet = async (newUsername: string) => {
-    setUsername(newUsername)
-    const id = await setUsernameAPI(newUsername)
-    if (!id) {
-      console.error("Failed to set username")
-      return
+    const endpoint = identity ? "/api/identity/username" : "/api/identity/guest"
+    const method = identity ? "PATCH" : "POST"
+
+    try {
+      const response = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: newUsername }),
+      })
+      const result = await response.json()
+      if (!response.ok || !result.identity) {
+        toast({
+          title: data.status.error,
+          description: result.error || "Failed to set username.",
+          variant: "destructive",
+        })
+        return
+      }
+
+      setUsername(result.identity.username || newUsername)
+      setUid(result.identity.id)
+      setShowUsernameModal(false)
+      await refreshIdentity()
+      await fetchUserGroups()
+    } catch (error) {
+      console.error("Failed to set username:", error)
+      toast({
+        title: data.status.error,
+        description: "Failed to set username.",
+        variant: "destructive",
+      })
     }
-    setUid(id)
-    localStorage.setItem("uid", id)
-    setShowUsernameModal(false)
-    await fetchUserGroups()
   }
 
   const handleGroupJoined = async (groupId: string, groupCode: string, password: string, groupName?: string) => {
@@ -202,7 +136,7 @@ export default function GroupRoomPage() {
     if (referrer && referrer.includes("pikdb.com")) {
       router.back()
     } else {
-      window.location.href = "https://pikdb.com/dashboard"
+      window.location.href = "/dashboard"
     }
   }
  
@@ -293,7 +227,7 @@ export default function GroupRoomPage() {
                   <CardDescription className="text-sm sm:text-base">{data.cards.create.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex justify-center py-4">
-                  <div ref={createGroupRef} className="h-24 w-24 sm:h-32 sm:w-32" />
+                  <div className="h-24 w-24 sm:h-32 sm:w-32"><Lottie animationData={createGroupData} loop autoplay /></div>
                 </CardContent>
                 <CardFooter className="flex justify-center pt-4">
                   <Button 
@@ -313,7 +247,7 @@ export default function GroupRoomPage() {
                   <CardDescription className="text-sm sm:text-base">{data.cards.join.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex justify-center py-4">
-                  <div ref={joinGroupRef} className="h-24 w-24 sm:h-32 sm:w-32" />
+                  <div className="h-24 w-24 sm:h-32 sm:w-32"><Lottie animationData={joinGroupData} loop autoplay /></div>
                 </CardContent>
                 <CardFooter className="flex justify-center pt-4">
                   <Button 

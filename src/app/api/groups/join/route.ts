@@ -1,20 +1,36 @@
 import { GroupDocument } from "@/lib/models"
 import { getMongoClient } from "@/lib/mongoConnect"
 import { type NextRequest, NextResponse } from "next/server"
-import { v4 as uuidv4 } from "uuid"
+import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identityServer"
+import { enforceIdentity } from "@/lib/enforcement"
+import { getIdentityUsage } from "@/lib/userServer"
 
 export async function POST(request: NextRequest) {
   try {
-    const { code, password, username, uid } = await request.json()
+    const identity = await resolveIdentity()
+    if (!identity) {
+      return NextResponse.json({ success: false, error: "Sign in or choose a username to join groups" }, { status: 401 })
+    }
+    if (!hasUsername(identity.user)) {
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
+    }
 
-    if (!code || !password || !username || !uid) {
-      return NextResponse.json({ success: false, error: "Code, password, and username are required" }, { status: 400 })
+    const enforcement = await enforceIdentity(identity.user._id, "group")
+    if (!enforcement.allowed) {
+      return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
+    }
+
+    const { code, password } = await request.json()
+    const username = identity.user.username as string
+    const uid = identity.user._id.toString()
+
+    if (!code || !password) {
+      return NextResponse.json({ success: false, error: "Code and password are required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
     const groups = db.collection<GroupDocument>("groups")
 
-    // Find group by code
     const group = await groups.findOne({ code })
 
     if (!group) {
@@ -32,11 +48,18 @@ export async function POST(request: NextRequest) {
         { code },
         { $push: { members: { id: uid, username, joinedAt: new Date(), } } as any },
       )
+    } else {
+      await groups.updateOne(
+        { code, "members.id": uid },
+        { $set: { "members.$.username": username } as any }
+      )
     }
 
+    const usage = await getIdentityUsage(identity.user._id)
     return NextResponse.json({
       success: true,
       groupId: group._id,
+      identity: buildPublicIdentity(identity, usage),
     })
   } catch (error) {
     console.error("Error joining group:", error)
