@@ -75,10 +75,7 @@ export default function Insights() {
 
   const fetchAnalytics = async () => {
     try {
-      // Get userId from localStorage or auth context
-      const userId = localStorage.getItem("userId") || "demo-user";
-
-      const response = await fetch(`/api/analysis?userId=${userId}`);
+      const response = await fetch(`/api/analysis`, { credentials: "include" });
       const data = await response.json();
 
       if (data.success) {

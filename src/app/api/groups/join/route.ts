@@ -4,6 +4,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identityServer"
 import { enforceIdentity } from "@/lib/enforcement"
 import { getIdentityUsage } from "@/lib/userServer"
+import bcrypt from "bcrypt";
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,7 +25,7 @@ export async function POST(request: NextRequest) {
     const username = identity.user.username as string
     const uid = identity.user._id.toString()
 
-    if (!code || !password) {
+    if (!code || !password || typeof password !== "string") {
       return NextResponse.json({ success: false, error: "Code and password are required" }, { status: 400 })
     }
     
@@ -37,7 +38,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Group not found" }, { status: 404 })
     }
 
-    if (group.password !== password) {
+    const storedPassword = group.password as string;
+    const validPassword = await bcrypt.compare(password, storedPassword).catch(() => storedPassword === password);
+    if (!validPassword) {
       return NextResponse.json({ success: false, error: "Invalid password" }, { status: 401 })
     }
 

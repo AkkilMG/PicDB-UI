@@ -1,5 +1,6 @@
 
 
+import DOMPurify from "isomorphic-dompurify";
 
 export function PolicyBody({no, title, body, points, details}: any) {
     return (
@@ -26,11 +27,8 @@ function PolicyPoints({points}: any) {
     return (
         <ul className="ml-5 list-disc list-inside text-gray-700 mb-10">
             {points.map((point: any, index: number) => (
-                <li key={index} dangerouslySetInnerHTML={{ __html: point }}></li>
+                <li key={index} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(point) }}></li>
             ))}
         </ul>
-            // <li>
-            //     <span className="font-semibold">Dribbble</span> - Dribbble Holdings Ltd.
-            // </li>
     );
 }

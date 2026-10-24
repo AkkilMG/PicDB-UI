@@ -5,6 +5,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identityServer"
 import { enforceIdentity } from "@/lib/enforcement"
 import { getIdentityUsage } from "@/lib/userServer"
+import bcrypt from "bcrypt";
 
 // Helper function to generate a 6-character group code
 function generateGroupCode(): string {
@@ -51,17 +52,18 @@ export async function POST(request: NextRequest) {
     const username = identity.user.username as string
     const uid = identity.user._id.toString()
 
-    if (!password) {
+    if (!password || typeof password !== "string") {
       return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
     const groups = db.collection<GroupDocument>("groups")
     const groupCode = await generateUniqueGroupCode()
+    const hashedPassword = await bcrypt.hash(password, 10)
     const newGroup: GroupDocument = {
       name: groupName || "Image Group",
       code: groupCode,
-      password: password,
+      password: hashedPassword,
       createdAt: new Date(),
       createdBy: username,
       members: [{ id: uid, username, joinedAt: new Date() }],
@@ -103,17 +105,18 @@ export async function PUT(request: NextRequest) {
     const username = identity.user.username as string
     const uid = identity.user._id.toString()
 
-    if (!password) {
+    if (!password || typeof password !== "string") {
       return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
     const groups = db.collection<GroupDocument>("groups")
     const groupCode = await generateUniqueGroupCode()
+    const hashedPassword = await bcrypt.hash(password, 10)
     const newGroup: GroupDocument = {
       name: groupName || "Image Group",
       code: groupCode,
-      password: password,
+      password: hashedPassword,
       createdAt: new Date(),
       createdBy: username,
       members: [{ id: uid, username, joinedAt: new Date() }],

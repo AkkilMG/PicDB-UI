@@ -1,16 +1,19 @@
-import { getMongoClient } from "@/lib/mongoConnect"
-import { type NextRequest, NextResponse } from "next/server"
+import { auth } from "@/auth";
+import { getMongoClient } from "@/lib/mongoConnect";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const userId = searchParams.get("userId")
-
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = (session.user as any).id || (session.user as any).userId;
     if (!userId) {
-      return NextResponse.json({ success: false, error: "User ID is required" }, { status: 400 })
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
 
-    const db = await getMongoClient()
+    const db = await getMongoClient();
 
     // Get user's groups
     const groupsCollection = db.collection("groups")
