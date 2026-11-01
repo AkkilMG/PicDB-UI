@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import PikDBLogo from "@/components/icons/pikdb-logo";
 import {
   ChartBarSquareIcon as DashboardIcon,
@@ -38,6 +39,7 @@ const Language = [
 
 export default function Sidenav() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const { lang, setLanguage } = useLanguage();
   const data = langTextMap[lang] ?? enSideNav;
 
@@ -54,14 +56,40 @@ export default function Sidenav() {
     setLanguage(Language[newLang].id);
   };
 
+  // Close the mobile drawer whenever the route changes.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // While the mobile drawer is open: lock body scroll and allow Escape to close.
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
   return (
     <>
       {/* Hamburger for mobile */}
-      <div className="md:hidden p-3 sm:p-4 sticky flex justify-between items-center bg-white border-b shadow-sm">
+      <div className="md:hidden p-3 sm:p-4 sticky top-0 z-40 flex justify-between items-center bg-white border-b shadow-sm">
         <Link href="/">
           <PikDBLogo tone="light" size={32} />
         </Link>
-        <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700 focus:outline-none p-1">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="text-gray-700 focus:outline-none p-1"
+          aria-expanded={isOpen}
+          aria-controls="dashboard-sidenav"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        >
           {isOpen ? (
             <XMarkIcon className="h-5 w-5 sm:h-6 sm:w-6" />
           ) : (
@@ -72,12 +100,14 @@ export default function Sidenav() {
 
       {/* Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 z-30 md:hidden" onClick={() => setIsOpen(false)} />
+        <div aria-hidden="true" className="fixed inset-0 bg-black bg-opacity-30 z-30 md:hidden" onClick={() => setIsOpen(false)} />
       )}
 
       {/* Sidenav */}
-      <aside className={`fixed top-0 left-0 z-40 h-full w-56 sm:w-64 bg-gray-50 p-3 sm:p-4 border-r-2 border-gray-200 shadow-md transform transition-transform duration-300 ease-in-out
-          ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 md:static md:block`}>
+      <aside
+        id="dashboard-sidenav"
+        className={`fixed top-0 left-0 z-40 h-full h-dvh w-56 sm:w-64 bg-gray-50 p-3 sm:p-4 border-r-2 border-gray-200 shadow-md transform transition-transform duration-300 ease-in-out flex flex-col overflow-y-auto scrollbar-hide
+          ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 md:static`}>
         {/* Logo */}
         <Link href="/" className="ml-2 sm:ml-3 flex items-center">
           <PikDBLogo tone="light" size={36} />
@@ -175,9 +205,10 @@ export default function Sidenav() {
             </li>
           </ul>
         </nav> */}
-        
-        <hr className="my-2 sm:my-3 border-gray-300" />
-        
+
+        {/* mt-auto pins everything below to the bottom, stretching the nav full height */}
+        <hr className="my-2 sm:my-3 mt-auto border-gray-300" />
+
         <nav>
           <ul className="space-y-1 sm:space-y-2">
             <li>

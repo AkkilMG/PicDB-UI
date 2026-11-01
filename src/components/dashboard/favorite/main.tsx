@@ -77,7 +77,7 @@ export default function Favorite() {
     )}
     <div className="flex flex-col md:flex-row h-screen bg-gray-50">
       <Sidenav />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <MainDashboardHeader data={data} searchForImage={searchForImage} />
         <MainDashboardList text={data} data={result} setId={setId} deleteList={deleteList}
           favoriteList={favoriteList} moveList={(id: string) => setMoveTarget(id)} />

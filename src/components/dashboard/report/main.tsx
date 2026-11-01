@@ -26,7 +26,7 @@ export default function Report() {
     <>
     <div className="flex flex-col md:flex-row h-screen bg-gray-50">
       <Sidenav />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <ReportForm data={data} />
       </main>
     </div>

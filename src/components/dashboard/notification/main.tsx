@@ -63,7 +63,7 @@ export default function Notification() {
     {notificationData && notificationOpen && <NotificationPopup isOpen={notificationOpen} onClose={handleNotificationClose} data={notificationData} /> }
     <div className="flex flex-col md:flex-row h-screen bg-gray-50">
       <Sidenav />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <MainNotifyList text={data} data={result} handleNotificationClick={handleNotificationClick} />
       </main>
     </div>
