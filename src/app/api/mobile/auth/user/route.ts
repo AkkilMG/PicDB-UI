@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getMongoClient } from "@/lib/mongoConnect";
 import { resolveIdentity } from "@/lib/identityServer";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { resolveRequestMeta } from "@/lib/requestContext";
+import { getRequestMeta } from "@/lib/requestContext";
 import { recordSecurityEvent } from "@/lib/securityEvents";
 
 // H3 hotfix: require auth + rate-limit + strict schema.
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: "Sign in first" }, { status: 401 });
     }
 
-    const meta = await resolveRequestMeta(req);
+    const meta = await getRequestMeta(req);
     const uid = identity.user._id.toString();
     const rl = await checkRateLimit(`mobile:auth:user:${uid}`, 5, 60 * 1000, { failOpen: false });
     if (!rl.allowed) {

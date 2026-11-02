@@ -31,6 +31,8 @@ export default function NotificationBell({ variant = "user" }: { variant?: "user
     refresh,
     requestPermission,
     markAllRead,
+    markOneRead,
+    readIds,
   } = useNotifications();
 
   return (
@@ -79,21 +81,42 @@ export default function NotificationBell({ variant = "user" }: { variant?: "user
               No notifications yet.
             </p>
           ) : (
-            notifications.slice(0, 5).map((item) => (
-              <div
-                key={item._id}
-                className={cn(
-                  "border-b border-line/70 px-4 py-3 last:border-0",
-                  unreadCount > 0 ? "bg-white" : "bg-white"
-                )}
-              >
-                <p className="text-sm font-semibold text-ink">{item.title}</p>
-                <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{item.body}</p>
-                <p className="mt-1 text-[10px] text-mutedInk">
-                  {formatNotificationTime(item.createdAt)}
-                </p>
-              </div>
-            ))
+            notifications.slice(0, 5).map((item) => {
+              const isRead = readIds.has(item._id);
+              return (
+                <div
+                  key={item._id}
+                  className={cn(
+                    "group flex items-start gap-2 border-b border-line/70 px-4 py-3 last:border-0",
+                    isRead ? "bg-white" : "bg-cream/50"
+                  )}
+                >
+                  {!isRead && (
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-leaf" aria-label="Unread" />
+                  )}
+                  <div className={cn("flex-1", isRead && "opacity-70")}>
+                    <p className={cn("text-sm font-semibold text-ink", isRead && "font-medium")}>
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{item.body}</p>
+                    <p className="mt-1 text-[10px] text-mutedInk">
+                      {formatNotificationTime(item.createdAt)}
+                    </p>
+                  </div>
+                  {!isRead && (
+                    <button
+                      type="button"
+                      onClick={() => void markOneRead(item._id)}
+                      className="shrink-0 rounded-lg p-1 text-mutedInk opacity-0 transition-opacity hover:bg-white hover:text-ink group-hover:opacity-100"
+                      aria-label="Mark as read"
+                      title="Mark as read"
+                    >
+                      <CheckCheck className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              );
+            })
           )}
         </div>
 

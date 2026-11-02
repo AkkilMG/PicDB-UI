@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CloudUpload, Menu, Search, Send, Settings } from "lucide-react";
+import { CloudUpload, Globe, Languages, Menu, Search, Send, Settings } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import {
   enSideNav,
@@ -17,9 +17,32 @@ import {
 } from "@/components/layout/nav-config";
 import NotificationBell from "@/components/notifications/notification-bell";
 import ProfileMenu from "@/components/layout/profile-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 const userTextMap = { en: enSideNav, es: esSideNav, ru: ruSideNav, hi: hiSideNav } as const;
 const adminTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
+
+interface LanguageOption {
+  code: "en" | "es" | "hi" | "ru";
+  label: string;
+  native: string;
+}
+
+const LANGUAGES: LanguageOption[] = [
+  { code: "en", label: "English", native: "English" },
+  { code: "es", label: "Spanish", native: "Español" },
+  { code: "hi", label: "Hindi", native: "हिन्दी" },
+  { code: "ru", label: "Russian", native: "Русский" },
+];
+
+// Keys that should render as icon-only in the quick links nav.
+const ICON_ONLY_KEYS: NavKey[] = ["report", "testimonial"];
 
 interface TopbarProps {
   variant: "user" | "admin";
@@ -32,7 +55,7 @@ interface TopbarProps {
 }
 
 export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
-  const { lang } = useLanguage();
+  const { lang, setLanguage } = useLanguage();
   const userText = userTextMap[lang] ?? enSideNav;
   const adminText = (adminTextMap[lang] ?? enAdmin).sidenav;
 
@@ -92,21 +115,52 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
         <nav className="ml-auto hidden items-center gap-1 md:flex">
           {quickLinks.map((item) => {
             const Icon = item.icon;
+            const isIconOnly = ICON_ONLY_KEYS.includes(item.key);
             return (
               <Link
                 key={item.key}
                 href={item.href}
                 title={labels[item.key]}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 text-[11px] font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink xl:px-3"
+                className={cn(
+                  "inline-flex h-9 items-center rounded-full border border-line bg-white text-[11px] font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink",
+                  isIconOnly ? "w-9 justify-center px-0" : "gap-1.5 px-2.5 xl:px-3"
+                )}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">{labels[item.key]}</span>
+                {!isIconOnly && <span className="hidden xl:inline">{labels[item.key]}</span>}
               </Link>
             );
           })}
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-1">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+                aria-label="Change language"
+              >
+                <Languages className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-40">
+              {LANGUAGES.map((opt) => (
+                <DropdownMenuItem
+                  key={opt.code}
+                  onClick={() => setLanguage(opt.code)}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between text-sm",
+                    lang === opt.code && "bg-cream font-semibold text-ink"
+                  )}
+                >
+                  <span>{opt.native}</span>
+                  {lang === opt.code && <span className="text-leaf">✓</span>}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <NotificationBell variant={variant} />
           <Link
             href={settingsHref}

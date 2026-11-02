@@ -6,7 +6,7 @@ import { enforceIdentity } from "@/lib/enforcement";
 import { getIdentityUsage } from "@/lib/userServer";
 import bcrypt from "bcrypt";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { resolveRequestMeta } from "@/lib/requestContext";
+import { getRequestMeta } from "@/lib/requestContext";
 import { recordSecurityEvent } from "@/lib/securityEvents";
 import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
 
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Rate-limit join attempts per user to defeat password + code brute force.
-    const meta = await resolveRequestMeta(request);
+    const meta = await getRequestMeta(request);
     const uid = identity.user._id.toString();
     const rl = await checkRateLimit(`group:join:user:${uid}`, 10, 60 * 1000, { failOpen: false });
     if (!rl.allowed) {

@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 import type { NextRequest, NextResponse } from "next/server";
 import { TURNSTILE_SECRET_KEY, TURNSTILE_TICKET_SECRET } from "@/config/env.config";
-import { resolveRequestMeta } from "@/lib/requestContext";
+import { getRequestMeta } from "@/lib/requestContext";
 
 const COOKIE_NAME = "turnstile_ok";
 const TICKET_TTL_MS = 30 * 60 * 1000; // 30 minutes
@@ -116,7 +116,7 @@ export async function hasValidTurnstileTicket(
   if (!ticket) return false;
   const payload = verifyTicket(ticket);
   if (!payload || payload.action !== action) return false;
-  const meta = await resolveRequestMeta(req);
+  const meta = await getRequestMeta(req);
   const ipHash = await hashIp(meta.ip);
   if (payload.ipHash !== ipHash) return false;
   return true;
@@ -155,7 +155,7 @@ export async function requireHuman(
   if (!token) {
     return { ok: false, error: "Human verification required" };
   }
-  const meta = await resolveRequestMeta(req);
+  const meta = await getRequestMeta(req);
   const valid = await verifyTurnstileToken(token, action, meta.ip);
   if (!valid) {
     return { ok: false, error: "Human verification failed" };

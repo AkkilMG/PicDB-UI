@@ -25,14 +25,17 @@ interface NotificationContextValue {
   unreadCount: number;
   loading: boolean;
   permission: PermissionValue;
+  readIds: Set<string>;
   refresh: () => Promise<void>;
   requestPermission: () => Promise<PermissionValue>;
   markAllRead: () => Promise<void>;
+  markOneRead: (id: string) => Promise<void>;
 }
 
 const NotificationContext = createContext<NotificationContextValue | undefined>(undefined);
 
 const SEEN_KEY = "pikdb_seen_notifications";
+const READ_KEY = "pikdb_read_notifications";
 const POLL_INTERVAL_MS = 60_000;
 
 function notificationTime(notification: AppNotification): number {
@@ -65,6 +68,25 @@ function writeSeenIds(ids: Set<string>) {
   }
 }
 
+function readReadIds(): Set<string> {
+  if (typeof window === "undefined") return new Set();
+  try {
+    const raw = window.localStorage.getItem(READ_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function writeReadIds(ids: Set<string>) {
+  try {
+    window.localStorage.setItem(READ_KEY, JSON.stringify([...ids].slice(-500)));
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
 function toPermissionValue(value: NotificationPermission | PermissionState): PermissionValue {
   if (value === "granted" || value === "denied" || value === "prompt") return value;
   return "unknown";
@@ -75,6 +97,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     useSettings();
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);
+  const [readIds, setReadIds] = useState<Set<string>>(() => readReadIds());
   const [permission, setPermission] = useState<PermissionValue>(() => {
     if (typeof window === "undefined" || !("Notification" in window)) return "unsupported";
     return toPermissionValue(Notification.permission);
@@ -228,15 +251,28 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
   const markAllRead = useCallback(async () => {
     await markNotificationsRead();
-  }, [markNotificationsRead]);
+    // Mark all current notifications as read in local state.
+    const allIds = new Set(notifications.map((n) => n._id));
+    setReadIds((prev) => {
+      const next = new Set([...prev, ...allIds]);
+      writeReadIds(next);
+      return next;
+    });
+  }, [markNotificationsRead, notifications]);
+
+  const markOneRead = useCallback(async (id: string) => {
+    setReadIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set([...prev, id]);
+      writeReadIds(next);
+      return next;
+    });
+  }, []);
 
   const unreadCount = useMemo(() => {
-    const lastReadAt = preferences.notifications.lastReadAt;
-    if (!lastReadAt) return notifications.length;
-    const lastRead = new Date(lastReadAt).getTime();
-    if (Number.isNaN(lastRead)) return notifications.length;
-    return notifications.filter((item) => notificationTime(item) > lastRead).length;
-  }, [notifications, preferences.notifications.lastReadAt]);
+    // Count notifications that haven't been marked as read (per-item).
+    return notifications.filter((item) => !readIds.has(item._id)).length;
+  }, [notifications, readIds]);
 
   const value = useMemo(
     () => ({
@@ -244,11 +280,13 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       unreadCount,
       loading,
       permission,
+      readIds,
       refresh,
       requestPermission,
       markAllRead,
+      markOneRead,
     }),
-    [notifications, unreadCount, loading, permission, refresh, requestPermission, markAllRead]
+    [notifications, unreadCount, loading, permission, readIds, refresh, requestPermission, markAllRead, markOneRead]
   );
 
   return (

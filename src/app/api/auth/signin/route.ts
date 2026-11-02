@@ -5,7 +5,7 @@ import { getMongoClient } from '@/lib/mongoConnect';
 import { normalizeEmail, providerListLabel } from '@/lib/identity';
 import { cookies } from 'next/headers';
 import { checkRateLimit } from '@/lib/rateLimit';
-import { resolveRequestMeta } from '@/lib/requestContext';
+import { getRequestMeta } from '@/lib/requestContext';
 import { recordSecurityEvent } from '@/lib/securityEvents';
 import { requireHuman, issueTurnstileTicket } from '@/lib/turnstile';
 
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   }
 
   // H6/H7 hotfix: rate-limit login attempts per IP to defeat credential stuffing.
-  const meta = await resolveRequestMeta(request as any);
+  const meta = await getRequestMeta(request as any);
   const ipRl = await checkRateLimit(`auth:signin:ip:${meta.ip}`, 10, 60 * 1000, { failOpen: true });
   if (!ipRl.allowed) {
     await recordSecurityEvent({

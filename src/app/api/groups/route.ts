@@ -8,7 +8,7 @@ import { getIdentityUsage } from "@/lib/userServer"
 import bcrypt from "bcrypt";
 import { randomInt } from "node:crypto";
 import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
-import { resolveRequestMeta } from "@/lib/requestContext";
+import { getRequestMeta } from "@/lib/requestContext";
 
 // Helper function to generate a 6-character group code using crypto-secure randomness.
 function generateGroupCode(): string {
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       groupName: groupName || "Image Group",
       identity: buildPublicIdentity(identity, usage),
     })
-    const meta = await resolveRequestMeta(request)
+    const meta = await getRequestMeta(request)
     await issueTurnstileTicket(res, "group-create", meta.ip)
     return res
   } catch (error) {

@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { normalizeEmail } from "@/lib/identity";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { resolveRequestMeta } from "@/lib/requestContext";
+import { getRequestMeta } from "@/lib/requestContext";
 import { recordSecurityEvent } from "@/lib/securityEvents";
 import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
 
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ valid: false, message: human.error }, { status: 403 });
     }
 
-    const meta = await resolveRequestMeta(request);
+    const meta = await getRequestMeta(request);
     const rl = await checkRateLimit(`auth:verify:ip:${meta.ip}`, 10, 60 * 1000, { failOpen: true });
     if (!rl.allowed) {
       await recordSecurityEvent({
