@@ -366,9 +366,27 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="app-label">{t.label}</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t.title}</h1>
-        <p className="mt-1 text-sm text-ink-soft">{t.subtitle}</p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="app-label">{t.label}</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t.title}</h1>
+            <p className="mt-1 text-sm text-ink-soft">{t.subtitle}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 pt-1 text-[11px] text-mutedInk">
+            <span>{persisted ? t.synced : t.deviceOnly}</span>
+            {saving || loading ? (
+              <span className="inline-flex items-center gap-1">
+                <Loader2 className="h-3 w-3 animate-spin" />
+                {t.saving}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-leaf">
+                <Check className="h-3 w-3" />
+                {t.upToDate}
+              </span>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Top Tab Navigation */}
@@ -396,9 +414,15 @@ export default function SettingsPage() {
         })}
       </nav>
 
+      {/* Message toast */}
+      {message && (
+        <div className="rounded-lg border border-line bg-cream px-3 py-2 text-[11px] text-ink-soft">
+          {message}
+        </div>
+      )}
+
       {/* Tab Content */}
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-6">
+      <div className="space-y-6">
 
           {/* ────── PROFILE TAB ────── */}
           {activeTab === "profile" && (
@@ -719,28 +743,6 @@ export default function SettingsPage() {
             </section>
           )}
         </div>
-
-        {/* Right sidebar */}
-        <div className="space-y-6">
-          <div className="app-card p-4">
-            <div className="flex items-center justify-between text-[11px] text-mutedInk">
-              <span>{persisted ? t.synced : t.deviceOnly}</span>
-              {saving || loading ? (
-                <span className="inline-flex items-center gap-1">
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                  {t.saving}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 text-leaf">
-                  <Check className="h-3 w-3" />
-                  {t.upToDate}
-                </span>
-              )}
-            </div>
-            {message && <p className="mt-2 text-[11px] text-ink-soft">{message}</p>}
-          </div>
-        </div>
-      </div>
 
       {/* One-time token dialog */}
       <Dialog open={showTokenDialog} onOpenChange={(open) => { if (!open) handleTokenDialogClose() }}>
