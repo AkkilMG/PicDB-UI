@@ -115,11 +115,31 @@ export const enGroup = {
     modals: {
         username: {
             title: "Welcome to Group Room",
-            description: "Please enter your name to get started. This will be displayed when you share images in groups.",
+            description: "Choose how you want to get started. This will be your identity in group rooms.",
             nameLabel: "Your Name",
             namePlaceholder: "Enter your display name",
             continue: "Continue",
-            wait: "wait..."
+            wait: "wait...",
+            tabs: {
+                username: "Username",
+                token: "Token",
+                google: "Google",
+            },
+            tokenTab: {
+                title: "Sign in with Token",
+                description: "Enter the one-time pairing token generated from your account on another device.",
+                label: "Pairing Token",
+                placeholder: "Paste your pairing token",
+                submit: "Sign in",
+                submitting: "Verifying...",
+                error: "Invalid or expired token.",
+            },
+            googleTab: {
+                title: "Sign in with Google",
+                description: "Use your Google account to instantly access your groups across all devices.",
+                button: "Sign in with Google",
+                submitting: "Redirecting...",
+            },
         },
         createGroup: {
             title: "Create New Group",
@@ -381,11 +401,31 @@ export const esGroup = {
     modals: {
         username: {
             title: "Bienvenido a la Sala de Grupo",
-            description: "Por favor ingresa tu nombre para empezar. Esto se mostrará cuando compartas imágenes en grupos.",
+            description: "Elige cómo quieres empezar. Esta será tu identidad en las salas de grupo.",
             nameLabel: "Tu Nombre",
             namePlaceholder: "Ingresa tu nombre de usuario",
             continue: "Continuar",
-            wait: "espera..."
+            wait: "espera...",
+            tabs: {
+                username: "Usuario",
+                token: "Token",
+                google: "Google",
+            },
+            tokenTab: {
+                title: "Iniciar sesión con Token",
+                description: "Ingresa el token de emparejamiento de un solo uso generado desde tu cuenta en otro dispositivo.",
+                label: "Token de Emparejamiento",
+                placeholder: "Pega tu token de emparejamiento",
+                submit: "Iniciar sesión",
+                submitting: "Verificando...",
+                error: "Token inválido o expirado.",
+            },
+            googleTab: {
+                title: "Iniciar sesión con Google",
+                description: "Usa tu cuenta de Google para acceder instantáneamente a tus grupos en todos los dispositivos.",
+                button: "Iniciar sesión con Google",
+                submitting: "Redirigiendo...",
+            },
         },
         createGroup: {
             title: "Crear Nuevo Grupo",
@@ -647,11 +687,31 @@ export const ruGroup = {
     modals: {
         username: {
             title: "Добро пожаловать в Комнату Группы",
-            description: "Пожалуйста, введите ваше имя для начала. Оно будет отображаться, когда вы делитесь изображениями в группах.",
+            description: "Выберите, как вы хотите начать. Это будет ваша идентичность в групповых комнатах.",
             nameLabel: "Ваше Имя",
             namePlaceholder: "Введите ваше отображаемое имя",
             continue: "Продолжить",
-            wait: "подождите..."
+            wait: "подождите...",
+            tabs: {
+                username: "Имя",
+                token: "Токен",
+                google: "Google",
+            },
+            tokenTab: {
+                title: "Войти с помощью токена",
+                description: "Введите одноразовый токен привязки, сгенерированный из вашего аккаунта на другом устройстве.",
+                label: "Токен привязки",
+                placeholder: "Вставьте ваш токен привязки",
+                submit: "Войти",
+                submitting: "Проверка...",
+                error: "Недействительный или просроченный токен.",
+            },
+            googleTab: {
+                title: "Войти через Google",
+                description: "Используйте свой аккаунт Google для мгновенного доступа к группам на всех устройствах.",
+                button: "Войти через Google",
+                submitting: "Перенаправление...",
+            },
         },
         createGroup: {
             title: "Создать Новую Группу",
@@ -913,11 +973,31 @@ export const hiGroup = {
     modals: {
         username: {
             title: "ग्रुप रूम में आपका स्वागत है",
-            description: "कृपया शुरुआत करने के लिए अपना नाम दर्ज करें। यह तब प्रदर्शित होगा जब आप ग्रुप में छवियाँ साझा करते हैं।",
+            description: "चुनें कि आप कैसे शुरू करना चाहते हैं। यह ग्रुप रूम में आपकी पहचान होगी।",
             nameLabel: "आपका नाम",
             namePlaceholder: "अपना डिस्प्ले नाम दर्ज करें",
             continue: "जारी रखें",
-            wait: "प्रतीक्षा करें..."
+            wait: "प्रतीक्षा करें...",
+            tabs: {
+                username: "उपयोगकर्ता",
+                token: "टोकन",
+                google: "Google",
+            },
+            tokenTab: {
+                title: "टोकन से साइन इन करें",
+                description: "अन्य डिवाइस पर अपने खाते से जनरेट किया गया एकल-उपयोग पेयरिंग टोकन दर्ज करें।",
+                label: "पेयरिंग टोकन",
+                placeholder: "अपना पेयरिंग टोकन पेस्ट करें",
+                submit: "साइन इन",
+                submitting: "सत्यापित हो रहा है...",
+                error: "अमान्य या समाप्त टोकन।",
+            },
+            googleTab: {
+                title: "Google से साइन इन करें",
+                description: "सभी डिवाइसों पर अपने ग्रुप तक तुरंत पहुँचने के लिए अपना Google खाता उपयोग करें।",
+                button: "Google से साइन इन करें",
+                submitting: "पुनर्निर्देशित हो रहा है...",
+            },
         },
         createGroup: {
             title: "नया ग्रुप बनाएं",

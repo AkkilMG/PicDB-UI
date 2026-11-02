@@ -165,8 +165,17 @@ async function externalGeo(ip: string): Promise<GeoInfo | null> {
 
   try {
     const url = new URL(endpoint);
-    url.searchParams.set("ip", ip);
-    if (apiKey) url.searchParams.set("key", apiKey);
+    const isIpInfo = url.hostname.includes("ipinfo.io");
+
+    if (isIpInfo) {
+      // ipinfo.io format: /lite/{ip}?token={key}
+      url.pathname = url.pathname.replace(/\/$/, "") + `/${ip}`;
+      if (apiKey) url.searchParams.set("token", apiKey);
+    } else {
+      // Generic format: ?ip={ip}&key={key}
+      url.searchParams.set("ip", ip);
+      if (apiKey) url.searchParams.set("key", apiKey);
+    }
 
     const response = await fetch(url.toString(), {
       cache: "no-store",

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { Loader2, Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { UsernameModal } from "./username-modal";
@@ -74,7 +75,7 @@ export default function GroupRoomPage() {
     }
   };
 
-  const handleUsernameSet = async (newUsername: string) => {
+  const handleUsernameSet = async (newUsername: string): Promise<boolean> => {
     const endpoint = identity ? "/api/identity/username" : "/api/identity/guest";
     const method = identity ? "PATCH" : "POST";
 
@@ -91,7 +92,7 @@ export default function GroupRoomPage() {
           description: result.error || "Failed to set username.",
           variant: "destructive",
         });
-        return;
+        return false;
       }
 
       setUsername(result.identity.username || newUsername);
@@ -99,6 +100,7 @@ export default function GroupRoomPage() {
       setShowUsernameModal(false);
       await refreshIdentity();
       await fetchUserGroups();
+      return true;
     } catch (error) {
       console.error("Failed to set username:", error);
       toast({
@@ -106,6 +108,67 @@ export default function GroupRoomPage() {
         description: "Failed to set username.",
         variant: "destructive",
       });
+      return false;
+    }
+  };
+
+  const handleTokenRedeem = async (pairingToken: string): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/auth/device-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: pairingToken }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        toast({
+          title: data.status.error,
+          description: result.error || "Invalid or expired token.",
+          variant: "destructive",
+        });
+        return false;
+      }
+      setShowUsernameModal(false);
+      await refreshIdentity();
+      await fetchUserGroups();
+      return true;
+    } catch (error) {
+      console.error("Failed to redeem token:", error);
+      toast({
+        title: data.status.error,
+        description: "Failed to verify token.",
+        variant: "destructive",
+      });
+      return false;
+    }
+  };
+
+  const handleGoogleAuth = async (): Promise<boolean> => {
+    try {
+      const result = await signIn("google", {
+        callbackUrl: "/dashboard/group-room",
+        redirect: false,
+      });
+      if (result?.error) {
+        toast({
+          title: data.status.error,
+          description: "Google sign-in failed.",
+          variant: "destructive",
+        });
+        return false;
+      }
+      setShowUsernameModal(false);
+      await refreshIdentity();
+      await fetchUserGroups();
+      return true;
+    } catch (error) {
+      console.error("Google auth failed:", error);
+      toast({
+        title: data.status.error,
+        description: "Google sign-in failed.",
+        variant: "destructive",
+      });
+      return false;
     }
   };
 
@@ -254,6 +317,8 @@ export default function GroupRoomPage() {
         data={data}
         open={showUsernameModal}
         onUsernameSet={handleUsernameSet}
+        onTokenRedeem={handleTokenRedeem}
+        onGoogleAuth={handleGoogleAuth}
         onClose={handleUsernameModalClose}
       />
 

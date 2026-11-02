@@ -98,10 +98,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);
   const [readIds, setReadIds] = useState<Set<string>>(() => readReadIds());
-  const [permission, setPermission] = useState<PermissionValue>(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return "unsupported";
-    return toPermissionValue(Notification.permission);
-  });
+  const [permission, setPermission] = useState<PermissionValue>("unknown");
   const initializedRef = useRef(false);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const preferencesRef = useRef(preferences);

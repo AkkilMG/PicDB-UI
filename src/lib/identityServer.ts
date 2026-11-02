@@ -18,6 +18,7 @@ export interface PublicIdentity {
   accountType: "guest" | "account";
   authenticated: boolean;
   hasUsername: boolean;
+  hasGoogleAuth: boolean;
   status: string;
   restrictions: {
     uploadBlocked: boolean;
@@ -107,6 +108,7 @@ export function buildPublicIdentity(
     accountType,
     authenticated: identity.authenticated,
     hasUsername: hasUsername(user),
+    hasGoogleAuth: !!user.providers?.google,
     status: user.status || "active",
     restrictions: {
       uploadBlocked: user.restrictions?.uploadBlocked === true,

@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import {
   Bell,
   Camera,
   Check,
   Clipboard,
+  KeyRound,
   Loader2,
   MapPin,
   Mic,
@@ -15,12 +16,31 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
+  Trash2,
+  User,
   X,
 } from "lucide-react";
 import { useSettings } from "@/contexts/settings-context";
 import { useNotifications } from "@/components/notifications/notification-provider";
 import { useLanguage } from "@/contexts/language-context";
+import { useIdentity } from "@/components/identity/identity-provider";
 import { Switch } from "@/components/ui/switch";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type { AppLanguage, PermissionValue } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 import { enSettings, esSettings, hiSettings, ruSettings } from "@/config/text/settings.text";
@@ -59,15 +79,48 @@ function StatusBadge({ value, labels }: { value: PermissionValue; labels: Record
   );
 }
 
+interface TokenEntry {
+  id: string;
+  name: string;
+  expiresAt: string;
+  createdAt: string;
+  status: "active" | "used" | "expired" | "revoked";
+}
+
+type SettingsTab = "profile" | "appearance" | "notifications" | "security" | "permissions";
+
+const TAB_ICON: Record<SettingsTab, React.ComponentType<{ className?: string }>> = {
+  profile: User,
+  appearance: Sun,
+  notifications: Bell,
+  security: ShieldCheck,
+  permissions: Sparkles,
+};
+
 export default function SettingsPage() {
   const { data: session } = useSession();
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enSettings;
   const { preferences, loading, saving, persisted, updatePreferences } = useSettings();
   const { permission, requestPermission, refresh } = useNotifications();
+  const { identity, refresh: refreshIdentity } = useIdentity();
   const [permissions, setPermissions] = useState<Record<string, PermissionValue>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
+
+  // Token state
+  const [tokenName, setTokenName] = useState("");
+  const [tokenExpiry, setTokenExpiry] = useState("1d");
+  const [tokenLoading, setTokenLoading] = useState(false);
+  const [tokens, setTokens] = useState<TokenEntry[]>([]);
+  const [tokensLoading, setTokensLoading] = useState(false);
+  const [revokingId, setRevokingId] = useState<string | null>(null);
+
+  // Token dialog state (one-time view)
+  const [showTokenDialog, setShowTokenDialog] = useState(false);
+  const [generatedToken, setGeneratedToken] = useState<string | null>(null);
+  const [tokenCopied, setTokenCopied] = useState(false);
 
   const statusLabels: Record<PermissionValue, string> = {
     granted: t.allowed,
@@ -101,6 +154,29 @@ export default function SettingsPage() {
   useEffect(() => {
     void refreshPermissions();
   }, [refreshPermissions]);
+
+  // Fetch tokens when security tab is active
+  const fetchTokens = useCallback(async () => {
+    if (!identity?.hasUsername || identity?.hasGoogleAuth) return;
+    setTokensLoading(true);
+    try {
+      const res = await fetch("/api/identity/pair");
+      if (res.ok) {
+        const data = await res.json();
+        setTokens(Array.isArray(data.tokens) ? data.tokens : []);
+      }
+    } catch {
+      // Ignore fetch failures.
+    } finally {
+      setTokensLoading(false);
+    }
+  }, [identity?.hasUsername, identity?.hasGoogleAuth]);
+
+  useEffect(() => {
+    if (activeTab === "security") {
+      void fetchTokens();
+    }
+  }, [activeTab, fetchTokens]);
 
   const request = async (key: PermissionKey) => {
     setBusy(key);
@@ -173,7 +249,119 @@ export default function SettingsPage() {
     setMessage(t.messages.testSent);
   };
 
-  const user = session?.user as { name?: string | null; email?: string | null } | undefined;
+  const handleGenerateToken = async () => {
+    if (!identity?.hasUsername) {
+      setMessage(t.tokenRequiresAccount);
+      return;
+    }
+    if (!tokenName.trim()) return;
+
+    setTokenLoading(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/identity/pair", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expiresIn: tokenExpiry, name: tokenName.trim() }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.token) {
+        setMessage(result.error || t.tokenGenerationFailed);
+        return;
+      }
+      // Show the one-time token dialog
+      setGeneratedToken(result.token);
+      setTokenCopied(false);
+      setShowTokenDialog(true);
+      setTokenName("");
+      await fetchTokens();
+    } catch {
+      setMessage(t.tokenGenerationFailed);
+    } finally {
+      setTokenLoading(false);
+    }
+  };
+
+  const handleCopyToken = async () => {
+    if (!generatedToken) return;
+    try {
+      await navigator.clipboard.writeText(generatedToken);
+      setTokenCopied(true);
+    } catch {
+      // Ignore copy failures.
+    }
+  };
+
+  const handleTokenDialogClose = () => {
+    setShowTokenDialog(false);
+    setGeneratedToken(null);
+    setTokenCopied(false);
+  };
+
+  const handleRevokeToken = async (tokenId: string) => {
+    setRevokingId(tokenId);
+    try {
+      const res = await fetch(`/api/identity/pair?id=${encodeURIComponent(tokenId)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        await fetchTokens();
+      }
+    } catch {
+      // Ignore revoke failures.
+    } finally {
+      setRevokingId(null);
+    }
+  };
+
+  const handleConnectGoogle = async () => {
+    setMessage(null);
+    await signIn("google", { callbackUrl: "/dashboard/settings" });
+  };
+
+  const user = session?.user as { username?: string | null; email?: string | null } | undefined;
+
+  const tabKeys: SettingsTab[] = ["profile", "appearance", "notifications", "security", "permissions"];
+
+  const formatDate = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  const tokenStatusStyle = (status: TokenEntry["status"]) => {
+    switch (status) {
+      case "active":
+        return "bg-leaf-soft text-leaf";
+      case "used":
+        return "bg-blue-50 text-blue-600";
+      case "expired":
+        return "bg-cream text-mutedInk";
+      case "revoked":
+        return "bg-red-50 text-red-600";
+    }
+  };
+
+  const tokenStatusLabel = (status: TokenEntry["status"]) => {
+    switch (status) {
+      case "active":
+        return t.tokenTable.active;
+      case "used":
+        return t.tokenTable.used;
+      case "expired":
+        return t.tokenTable.expired;
+      case "revoked":
+        return t.tokenTable.revoked;
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -183,173 +371,357 @@ export default function SettingsPage() {
         <p className="mt-1 text-sm text-ink-soft">{t.subtitle}</p>
       </div>
 
+      {/* Top Tab Navigation */}
+      <nav className="flex gap-1 overflow-x-auto border-b border-line pb-px">
+        {tabKeys.map((key) => {
+          const Icon = TAB_ICON[key];
+          const label = t.tabs[key];
+          const isActive = activeTab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key)}
+              className={cn(
+                "inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-semibold transition whitespace-nowrap",
+                isActive
+                  ? "border-leaf text-leaf"
+                  : "border-transparent text-mutedInk hover:text-ink"
+              )}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Tab Content */}
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
-          <section className="app-card p-5">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-leaf" />
-              <h2 className="text-sm font-semibold text-ink">{t.profile}</h2>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-cream px-3 py-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.name}</p>
-                <p className="mt-0.5 truncate text-sm font-medium text-ink">{user?.name || t.notSet}</p>
-              </div>
-              <div className="rounded-xl bg-cream px-3 py-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.email}</p>
-                <p className="mt-0.5 truncate text-sm font-medium text-ink">{user?.email || t.notSet}</p>
-              </div>
-            </div>
-          </section>
 
-          <section className="app-card p-5">
-            <div className="flex items-center gap-2">
-              <Sun className="h-4 w-4 text-leaf" />
-              <h2 className="text-sm font-semibold text-ink">{t.appearance}</h2>
-            </div>
-
-            <div className="mt-4 space-y-4">
-              <div>
-                <p className="app-label">{t.language}</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {LANGUAGES.map((language) => (
-                    <button
-                      key={language.value}
-                      type="button"
-                      onClick={() => void updatePreferences({ language: language.value })}
-                      className={cn(
-                        "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
-                        preferences.language === language.value
-                          ? "border-leaf bg-leaf-soft text-leaf"
-                          : "border-line bg-white text-ink-soft hover:text-ink"
-                      )}
-                    >
-                      {language.label}
-                    </button>
-                  ))}
+          {/* ────── PROFILE TAB ────── */}
+          {activeTab === "profile" && (
+            <section className="app-card p-5">
+              <div className="flex items-center gap-2">
+                <User className="h-4 w-4 text-leaf" />
+                <h2 className="text-sm font-semibold text-ink">{t.profile}</h2>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-cream px-3 py-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.username}</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{identity?.username || user?.username || t.notSet}</p>
+                </div>
+                <div className="rounded-xl bg-cream px-3 py-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.email}</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{user?.email || t.notSet}</p>
                 </div>
               </div>
+            </section>
+          )}
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
-                <div className="flex items-center gap-2">
-                  <Monitor className="h-4 w-4 text-ink-soft" />
-                  <div>
-                    <p className="text-xs font-semibold text-ink">{t.theme}</p>
-                    <p className="text-[11px] text-mutedInk">{t.themeDescription}</p>
+          {/* ────── APPEARANCE TAB ────── */}
+          {activeTab === "appearance" && (
+            <section className="app-card p-5">
+              <div className="flex items-center gap-2">
+                <Sun className="h-4 w-4 text-leaf" />
+                <h2 className="text-sm font-semibold text-ink">{t.appearance}</h2>
+              </div>
+              <div className="mt-4 space-y-4">
+                <div>
+                  <p className="app-label">{t.language}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {LANGUAGES.map((language) => (
+                      <button
+                        key={language.value}
+                        type="button"
+                        onClick={() => void updatePreferences({ language: language.value })}
+                        className={cn(
+                          "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
+                          preferences.language === language.value
+                            ? "border-leaf bg-leaf-soft text-leaf"
+                            : "border-line bg-white text-ink-soft hover:text-ink"
+                        )}
+                      >
+                        {language.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
-                <div className="flex rounded-lg bg-cream p-1">
-                  {(["light", "system"] as const).map((theme) => (
-                    <button
-                      key={theme}
-                      type="button"
-                      onClick={() => void updatePreferences({ theme })}
-                      className={cn(
-                        "rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize transition",
-                        preferences.theme === theme ? "bg-white text-ink shadow-sm" : "text-mutedInk"
-                      )}
-                    >
-                      {theme === "light" ? t.themeLight : t.themeSystem}
-                    </button>
-                  ))}
+
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                  <div className="flex items-center gap-2">
+                    <Monitor className="h-4 w-4 text-ink-soft" />
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.theme}</p>
+                      <p className="text-[11px] text-mutedInk">{t.themeDescription}</p>
+                    </div>
+                  </div>
+                  <div className="flex rounded-lg bg-cream p-1">
+                    {(["light", "system"] as const).map((theme) => (
+                      <button
+                        key={theme}
+                        type="button"
+                        onClick={() => void updatePreferences({ theme })}
+                        className={cn(
+                          "rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize transition",
+                          preferences.theme === theme ? "bg-white text-ink shadow-sm" : "text-mutedInk"
+                        )}
+                      >
+                        {theme === "light" ? t.themeLight : t.themeSystem}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                  <div className="flex items-center gap-2">
+                    <PanelLeft className="h-4 w-4 text-ink-soft" />
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.compactSidebar}</p>
+                      <p className="text-[11px] text-mutedInk">{t.compactDescription}</p>
+                    </div>
+                  </div>
+                  <Switch
+                    checked={preferences.sidebarCompact}
+                    onCheckedChange={(checked) => void updatePreferences({ sidebarCompact: checked })}
+                  />
                 </div>
               </div>
+            </section>
+          )}
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
-                <div className="flex items-center gap-2">
-                  <PanelLeft className="h-4 w-4 text-ink-soft" />
-                  <div>
-                    <p className="text-xs font-semibold text-ink">{t.compactSidebar}</p>
-                    <p className="text-[11px] text-mutedInk">{t.compactDescription}</p>
-                  </div>
+          {/* ────── NOTIFICATIONS TAB ────── */}
+          {activeTab === "notifications" && (
+            <section className="app-card p-5">
+              <div className="flex items-center gap-2">
+                <Bell className="h-4 w-4 text-leaf" />
+                <h2 className="text-sm font-semibold text-ink">{t.browserNotifications}</h2>
+                <span className="ml-auto">
+                  <StatusBadge value={permission} labels={statusLabels} />
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                <div>
+                  <p className="text-xs font-semibold text-ink">{t.desktopAlerts}</p>
+                  <p className="text-[11px] text-mutedInk">{t.desktopDescription}</p>
                 </div>
                 <Switch
-                  checked={preferences.sidebarCompact}
-                  onCheckedChange={(checked) => void updatePreferences({ sidebarCompact: checked })}
+                  checked={preferences.notifications.browserEnabled && permission === "granted"}
+                  onCheckedChange={(checked) => void toggleNotifications(checked)}
+                  disabled={busy === "notifications"}
                 />
               </div>
-            </div>
-          </section>
 
-          <section className="app-card p-5">
-            <div className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-leaf" />
-              <h2 className="text-sm font-semibold text-ink">{t.browserNotifications}</h2>
-              <span className="ml-auto">
-                <StatusBadge value={permission} labels={statusLabels} />
-              </span>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-line p-3">
-              <div>
-                <p className="text-xs font-semibold text-ink">{t.desktopAlerts}</p>
-                <p className="text-[11px] text-mutedInk">{t.desktopDescription}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" className="app-btn-ghost !py-2 text-xs" onClick={() => void sendTest()}>
+                  {t.sendTest}
+                </button>
+                <button type="button" className="app-btn-ghost !py-2 text-xs" onClick={() => void refresh()}>
+                  {t.refreshInbox}
+                </button>
               </div>
-              <Switch
-                checked={preferences.notifications.browserEnabled && permission === "granted"}
-                onCheckedChange={(checked) => void toggleNotifications(checked)}
-                disabled={busy === "notifications"}
-              />
-            </div>
+            </section>
+          )}
 
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" className="app-btn-ghost !py-2 text-xs" onClick={() => void sendTest()}>
-                {t.sendTest}
-              </button>
-              <button type="button" className="app-btn-ghost !py-2 text-xs" onClick={() => void refresh()}>
-                {t.refreshInbox}
-              </button>
-            </div>
-          </section>
-        </div>
+          {/* ────── SECURITY TAB ────── */}
+          {activeTab === "security" && (
+            <section className="app-card p-5">
+              <div className="flex items-center gap-2">
+                <KeyRound className="h-4 w-4 text-leaf" />
+                <h2 className="text-sm font-semibold text-ink">{t.security}</h2>
+              </div>
+              <p className="mt-1 text-[11px] text-mutedInk">{t.securityDescription}</p>
 
-        <div className="space-y-6">
-          <section className="app-card p-5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-leaf" />
-              <h2 className="text-sm font-semibold text-ink">{t.browserPermissions}</h2>
-            </div>
-            <p className="mt-1 text-[11px] text-mutedInk">{t.permissionsDescription}</p>
-
-            <div className="mt-4 space-y-2.5">
-              {PERMISSION_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const value = permissions[item.key] ?? "unknown";
-                const copy = t.permissionItems[item.textKey];
-                return (
-                  <div key={item.key} className="flex items-start gap-3 rounded-xl border border-line p-3">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cream">
-                      <Icon className="h-4 w-4 text-ink-soft" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-xs font-semibold text-ink">{copy.label}</p>
-                        <StatusBadge value={value} labels={statusLabels} />
-                      </div>
-                      <p className="mt-0.5 text-[11px] text-mutedInk">{copy.description}</p>
+              <div className="mt-4 space-y-5">
+                {/* Google Auth */}
+                {!identity?.hasGoogleAuth ? (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.connectGoogle}</p>
+                      <p className="text-[11px] text-mutedInk">{t.connectGoogleDesc}</p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => void request(item.key)}
-                      disabled={busy === item.key || value === "granted"}
-                      className="rounded-lg border border-line px-2 py-1 text-[10px] font-semibold text-ink-soft transition hover:bg-cream disabled:opacity-40"
+                      onClick={() => void handleConnectGoogle()}
+                      className="rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-leaf/90"
                     >
-                      {busy === item.key ? (
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                      ) : value === "granted" ? (
-                        <Check className="h-3 w-3 text-leaf" />
-                      ) : value === "denied" ? (
-                        <X className="h-3 w-3 text-red-500" />
-                      ) : (
-                        t.allow
-                      )}
+                      {t.connectGoogle}
                     </button>
                   </div>
-                );
-              })}
-            </div>
-          </section>
+                ) : (
+                  <div className="flex items-center gap-3 rounded-xl border border-leaf/30 bg-leaf-soft p-3">
+                    <Check className="h-4 w-4 text-leaf" />
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.googleConnected}</p>
+                      <p className="text-[11px] text-mutedInk">{t.googleConnectedDesc}</p>
+                    </div>
+                  </div>
+                )}
 
+                {/* Token generation — only for username-only users */}
+                {identity?.hasUsername && !identity?.hasGoogleAuth ? (
+                  <div className="space-y-4">
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.devicePairing}</p>
+                      <p className="text-[11px] text-mutedInk">{t.devicePairingDesc}</p>
+                    </div>
+
+                    {/* Generate form */}
+                    <div className="space-y-3 rounded-xl border border-line p-3">
+                      <div className="space-y-2">
+                        <label className="text-[11px] font-medium text-mutedInk">{t.tokenNameLabel}</label>
+                        <input
+                          type="text"
+                          value={tokenName}
+                          onChange={(e) => setTokenName(e.target.value)}
+                          placeholder={t.tokenNamePlaceholder}
+                          className="w-full rounded-lg border border-line bg-white px-3 py-2 text-xs text-ink outline-none transition focus:border-leaf"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <label className="text-[11px] font-medium text-mutedInk">{t.tokenExpiresIn}:</label>
+                        <select
+                          value={tokenExpiry}
+                          onChange={(e) => setTokenExpiry(e.target.value)}
+                          className="rounded-lg border border-line bg-white px-2 py-1 text-[11px] font-medium text-ink outline-none focus:border-leaf"
+                        >
+                          {Object.entries(t.expiresInOptions).map(([value, label]) => (
+                            <option key={value} value={value}>{label}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleGenerateToken()}
+                        disabled={tokenLoading || !tokenName.trim()}
+                        className="app-btn-primary !py-2 text-xs disabled:opacity-50"
+                      >
+                        {tokenLoading ? (
+                          <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+                        ) : null}
+                        {t.generateToken}
+                      </button>
+
+                      <p className="text-[10px] text-amber-700">⚠ {t.tokenWarning}</p>
+                    </div>
+
+                    {/* Token table */}
+                    <div className="space-y-2">
+                      {tokensLoading ? (
+                        <div className="flex items-center gap-2 py-4 text-xs text-mutedInk">
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                          Loading tokens...
+                        </div>
+                      ) : tokens.length === 0 ? (
+                        <p className="py-4 text-center text-xs text-mutedInk">{t.tokenTable.noTokens}</p>
+                      ) : (
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="text-[11px]">{t.tokenTable.name}</TableHead>
+                              <TableHead className="text-[11px]">{t.tokenTable.expires}</TableHead>
+                              <TableHead className="text-[11px]">{t.tokenTable.status}</TableHead>
+                              <TableHead className="text-[11px] text-right">{t.tokenTable.actions}</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {tokens.map((token) => (
+                              <TableRow key={token.id}>
+                                <TableCell className="text-xs font-medium">{token.name}</TableCell>
+                                <TableCell className="text-[11px] text-mutedInk">{formatDate(token.expiresAt)}</TableCell>
+                                <TableCell>
+                                  <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", tokenStatusStyle(token.status))}>
+                                    {tokenStatusLabel(token.status)}
+                                  </span>
+                                </TableCell>
+                                <TableCell className="text-right">
+                                  {token.status === "active" ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleRevokeToken(token.id)}
+                                      disabled={revokingId === token.id}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2 py-1 text-[10px] font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-40"
+                                      title={t.tokenTable.revoke}
+                                    >
+                                      {revokingId === token.id ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <Trash2 className="h-3 w-3" />
+                                      )}
+                                      {t.tokenTable.revoke}
+                                    </button>
+                                  ) : (
+                                    <span className="text-[10px] text-mutedInk">—</span>
+                                  )}
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      )}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          )}
+
+          {/* ────── PERMISSIONS TAB ────── */}
+          {activeTab === "permissions" && (
+            <section className="app-card p-5">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-leaf" />
+                <h2 className="text-sm font-semibold text-ink">{t.browserPermissions}</h2>
+              </div>
+              <p className="mt-1 text-[11px] text-mutedInk">{t.permissionsDescription}</p>
+
+              <div className="mt-4 space-y-2.5">
+                {PERMISSION_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const value = permissions[item.key] ?? "unknown";
+                  const copy = t.permissionItems[item.textKey];
+                  return (
+                    <div key={item.key} className="flex items-start gap-3 rounded-xl border border-line p-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cream">
+                        <Icon className="h-4 w-4 text-ink-soft" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs font-semibold text-ink">{copy.label}</p>
+                          <StatusBadge value={value} labels={statusLabels} />
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-mutedInk">{copy.description}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void request(item.key)}
+                        disabled={busy === item.key || value === "granted"}
+                        className="rounded-lg border border-line px-2 py-1 text-[10px] font-semibold text-ink-soft transition hover:bg-cream disabled:opacity-40"
+                      >
+                        {busy === item.key ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : value === "granted" ? (
+                          <Check className="h-3 w-3 text-leaf" />
+                        ) : value === "denied" ? (
+                          <X className="h-3 w-3 text-red-500" />
+                        ) : (
+                          t.allow
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Right sidebar */}
+        <div className="space-y-6">
           <div className="app-card p-4">
             <div className="flex items-center justify-between text-[11px] text-mutedInk">
               <span>{persisted ? t.synced : t.deviceOnly}</span>
@@ -369,6 +741,64 @@ export default function SettingsPage() {
           </div>
         </div>
       </div>
+
+      {/* One-time token dialog */}
+      <Dialog open={showTokenDialog} onOpenChange={(open) => { if (!open) handleTokenDialogClose() }}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <KeyRound className="h-5 w-5 text-leaf" />
+              {t.tokenDialog.title}
+            </DialogTitle>
+            <DialogDescription>
+              {t.tokenDialog.description}
+            </DialogDescription>
+          </DialogHeader>
+
+          {generatedToken && (
+            <div className="space-y-3">
+              <div className="rounded-lg bg-cream p-3">
+                <code className="block break-all rounded bg-white px-3 py-2 font-mono text-xs text-ink select-all">
+                  {generatedToken}
+                </code>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleCopyToken()}
+                className={cn(
+                  "flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition",
+                  tokenCopied
+                    ? "border-leaf bg-leaf-soft text-leaf"
+                    : "border-line bg-white text-ink hover:bg-cream"
+                )}
+              >
+                {tokenCopied ? (
+                  <>
+                    <Check className="h-4 w-4" />
+                    {t.tokenDialog.copied}
+                  </>
+                ) : (
+                  <>
+                    <Clipboard className="h-4 w-4" />
+                    {t.copyToken}
+                  </>
+                )}
+              </button>
+              <p className="text-[10px] text-amber-700">⚠ {t.tokenWarning}</p>
+            </div>
+          )}
+
+          <DialogFooter>
+            <button
+              type="button"
+              onClick={handleTokenDialogClose}
+              className="app-btn-primary w-full text-xs"
+            >
+              {t.tokenDialog.close}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -14,6 +14,7 @@ export interface PublicIdentity {
   accountType: "guest" | "account";
   authenticated: boolean;
   hasUsername: boolean;
+  hasGoogleAuth: boolean;
   status: string;
   restrictions: {
     uploadBlocked: boolean;
