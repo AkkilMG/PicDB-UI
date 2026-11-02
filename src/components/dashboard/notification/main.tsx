@@ -1,8 +1,6 @@
 "use client";
 
-
-import React, { useEffect, useState } from 'react';
-import Sidenav from '../sidenav';
+import { useEffect, useState } from 'react';
 import { enNotification, esNotification, hiNotification, ruNotification } from '@/config/text/notification.text';
 import MainNotifyList from './notify';
 import { getNotification } from '@/lib/notification';
@@ -14,17 +12,8 @@ const langTextMap = { en: enNotification, es: esNotification, ru: ruNotification
 
 
 export default function Notification() {
-  const [policy, setPolicy] = useState<boolean>(true);
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enNotification;
-
-  useEffect(() => {
-      const policyAccepted = localStorage.getItem("policyAccepted") === "true";
-      if (!policyAccepted) {
-          setPolicy(false);
-      } else setPolicy(true)
-  }, []);
-  
   const [result, setResult] = useState<any[]>([]);
   
   async function fetchResult() {
@@ -61,11 +50,14 @@ export default function Notification() {
   return (
     <>
     {notificationData && notificationOpen && <NotificationPopup isOpen={notificationOpen} onClose={handleNotificationClose} data={notificationData} /> }
-    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-      <Sidenav />
-      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-        <MainNotifyList text={data} data={result} handleNotificationClick={handleNotificationClick} />
-      </main>
+    <div className="space-y-6">
+      <div>
+        <p className="app-label">Inbox</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Notifications
+        </h1>
+      </div>
+      <MainNotifyList text={data} data={result} handleNotificationClick={handleNotificationClick} />
     </div>
     </>
   );

@@ -14,7 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Loader2, Eye, EyeOff } from "lucide-react"
+import { Loader2, Eye, EyeOff, Users } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
 
 interface JoinGroupModalProps {
@@ -85,10 +85,15 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-2xl border-line bg-cream sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{data.modals.joinGroup.title}</DialogTitle>
-          <DialogDescription>{data.modals.joinGroup.description.replace("{username}", username)}</DialogDescription>
+          <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+            <Users className="h-5 w-5" />
+          </div>
+          <DialogTitle className="text-ink">{data.modals.joinGroup.title}</DialogTitle>
+          <DialogDescription className="text-mutedInk">
+            {data.modals.joinGroup.description.replace("{username}", username)}
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -100,7 +105,7 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
               value={groupCode}
               onChange={(e) => setGroupCode(e.target.value.toUpperCase())}
               maxLength={6}
-              className="font-mono text-center text-lg tracking-wider"
+              className="text-center font-mono text-lg tracking-[0.3em]"
               required
             />
           </div>
@@ -120,13 +125,13 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                className="absolute right-0 top-0 h-full px-3 py-2 text-mutedInk hover:bg-transparent hover:text-ink"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? (
-                  <EyeOff className="h-4 w-4 text-gray-400" />
+                  <EyeOff className="h-4 w-4" />
                 ) : (
-                  <Eye className="h-4 w-4 text-gray-400" />
+                  <Eye className="h-4 w-4" />
                 )}
               </Button>
             </div>
@@ -140,7 +145,7 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                 {data.modals.joinGroup.joining}
+                  {data.modals.joinGroup.joining}
                 </>
               ) : (
                 <>{data.modals.joinGroup.join}</>

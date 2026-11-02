@@ -2,11 +2,11 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { FolderIcon, Loader2, Home } from "lucide-react";
 import { useLibrary } from "@/contexts/library-context";
 import { fetchFolders, type FolderEntry } from "@/lib/folder";
 import { ROOT_FOLDER } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface MoveImageDialogProps {
   imageId: string | null;
@@ -88,48 +88,61 @@ export default function MoveImageDialog({ imageId, onClose, onMove, text }: Move
 
   return (
     <Dialog open={!!imageId} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md rounded-2xl border-line bg-cream">
         <DialogHeader>
-          <DialogTitle>{md.title}</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-ink">{md.title}</DialogTitle>
+          <DialogDescription className="text-mutedInk">
             {image ? md.chooseFor.replace("{name}", image.title) : md.choose}
           </DialogDescription>
         </DialogHeader>
-        <div className="max-h-80 overflow-y-auto py-2">
+        <div className="max-h-80 space-y-1 overflow-y-auto py-2">
           <button
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 text-left"
+            type="button"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => move(ROOT_FOLDER)}
             disabled={moving || image?.folder === ROOT_FOLDER}
           >
-            <Home className="h-5 w-5 text-gray-500" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+              <Home className="h-4 w-4" />
+            </span>
             <div>
-              <p className="text-sm font-medium text-gray-900">{md.rootNoFolder}</p>
-              <p className="text-xs text-gray-500">{md.storeTopLevel}</p>
+              <p className="text-sm font-medium text-ink">{md.rootNoFolder}</p>
+              <p className="text-xs text-mutedInk">{md.storeTopLevel}</p>
             </div>
           </button>
           {loading ? (
-            <div className="flex items-center justify-center py-6 text-gray-500">
-              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+            <div className="flex items-center justify-center py-6 text-sm text-mutedInk">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               {md.loadingFolders}
             </div>
           ) : eligible.length === 0 ? (
-            <p className="text-sm text-gray-500 text-center py-6">
+            <p className="py-6 text-center text-sm text-mutedInk">
               {isSignedIn ? md.noFoldersSignedIn : md.noFoldersGuest}
             </p>
           ) : (
             eligible.map((folder) => (
               <button
                 key={folder.path}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 text-left"
+                type="button"
+                className={cn(
+                  "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white",
+                  moving && "cursor-not-allowed opacity-50"
+                )}
                 onClick={() => move(folder.path)}
                 disabled={moving || folder.path === image?.folder}
               >
-                <FolderIcon className="h-5 w-5 text-blue-500" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+                  <FolderIcon className="h-4 w-4" />
+                </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">{folder.name}</p>
-                  <p className="text-xs text-gray-500 truncate">{folder.path}</p>
+                  <p className="truncate text-sm font-medium text-ink">{folder.name}</p>
+                  <p className="truncate text-xs text-mutedInk">{folder.path}</p>
                 </div>
-                {folder.path === image?.folder && <span className="ml-auto text-xs text-gray-400">{md.current}</span>}
+                {folder.path === image?.folder && (
+                  <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mutedInk">
+                    {md.current}
+                  </span>
+                )}
               </button>
             ))
           )}

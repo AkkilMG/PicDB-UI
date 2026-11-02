@@ -117,6 +117,52 @@
     }
 }
 
+@layer components {
+  .app-card {
+    @apply rounded-2xl border border-line bg-white shadow-sm;
+  }
+
+  .app-card-soft {
+    @apply rounded-2xl border border-line bg-white/70 backdrop-blur;
+  }
+
+  .app-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .app-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-limeAccent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-[#cbdd5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-limeAccent/60 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .app-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .app-input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-2 focus:ring-leaf/20;
+  }
+
+  .app-badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-ink-soft;
+  }
+
+  .app-badge-accent {
+    @apply inline-flex items-center gap-1 rounded-full bg-limeAccent/40 px-2.5 py-1 text-[11px] font-semibold text-ink;
+  }
+
+  .app-sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-white hover:text-ink;
+  }
+
+  .app-sidebar-link-active {
+    @apply flex items-center gap-3 rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-ink shadow-sm;
+  }
+
+  .app-label {
+    @apply text-[12px] font-semibold uppercase tracking-[0.14em] text-mutedInk;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

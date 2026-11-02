@@ -8,42 +8,42 @@ export default function MobileTermsOfServicePage() {
     return (
         <div>
             <Header />
-            <div className="font-sans antialiased bg-white text-gray-900">
+            <div className="font-sans antialiased bg-cream text-ink">
                 <div className="max-w-4xl mx-auto px-4 py-10 sm:py-20">
 
                     {/* ===== HEADER ===== */} 
                     <div className="text-center mb-6 sm:mb-12">
-                        <span className="inline-block bg-blue-100 text-blue-800 text-sm py-2 px-4 rounded-full font-medium">
+                        <span className="inline-block bg-leaf-soft text-leaf text-sm py-2 px-4 rounded-full font-medium">
                         Terms of Service (Mobile)
                         </span> 
                     </div>
-                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-6">
+                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-ink mb-6">
                         Terms of Service
                     </h1>
-                    <p className="text-gray-700 text-center mb-12 text-lg">
+                    <p className="text-ink-soft text-center mb-12 text-lg">
                         These are the rules for using PikDB. Please read them carefully — by using the app, you agree to follow them.
                     </p>
-                    <p className="text-xs font-semibold uppercase text-gray-500 mb-8">
+                    <p className="text-xs font-semibold uppercase text-mutedInk mb-8">
                         Updated June 20, 2026
                     </p>
 
                     {/* ===== QUICK SUMMARY ===== */}
-                    <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-10">
-                        <h2 className="text-xl font-bold text-blue-900 mb-4">Quick Summary</h2>
+                    <div className="bg-leaf-soft border border-leaf/20 rounded-xl p-6 mb-10">
+                        <h2 className="text-xl font-bold text-ink mb-4">Quick Summary</h2>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                            <div className="flex items-start gap-2"><span className="text-green-600 text-lg">&#10003;</span><span>You own your content — we just provide the platform</span></div>
-                            <div className="flex items-start gap-2"><span className="text-green-600 text-lg">&#10003;</span><span>You are responsible for what you upload</span></div>
-                            <div className="flex items-start gap-2"><span className="text-green-600 text-lg">&#10003;</span><span>We are NOT liable for your content</span></div>
-                            <div className="flex items-start gap-2"><span className="text-green-600 text-lg">&#10003;</span><span>Anonymous use — no account needed</span></div>
+                            <div className="flex items-start gap-2"><span className="text-leaf text-lg">&#10003;</span><span>You own your content — we just provide the platform</span></div>
+                            <div className="flex items-start gap-2"><span className="text-leaf text-lg">&#10003;</span><span>You are responsible for what you upload</span></div>
+                            <div className="flex items-start gap-2"><span className="text-leaf text-lg">&#10003;</span><span>We are NOT liable for your content</span></div>
+                            <div className="flex items-start gap-2"><span className="text-leaf text-lg">&#10003;</span><span>Anonymous use — no account needed</span></div>
                             <div className="flex items-start gap-2"><span className="text-red-500 text-lg">&#9888;</span><span>No illegal content — we remove it when reported</span></div>
                             <div className="flex items-start gap-2"><span className="text-red-500 text-lg">&#9888;</span><span>Indian law governs these terms</span></div>
                         </div>
                     </div>
 
                     {/* ===== REAL LIFE ANALOGY ===== */}
-                    <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-10">
-                        <h3 className="font-bold text-amber-900 mb-2">Think of It Like This</h3>
-                        <p className="text-amber-800 text-sm leading-relaxed">
+                    <div className="bg-amberAccent/10 border border-amberAccent/30 rounded-xl p-6 mb-10">
+                        <h3 className="font-bold text-ink mb-2">Think of It Like This</h3>
+                        <p className="text-ink text-sm leading-relaxed">
                             Imagine a <strong>public bulletin board</strong> in a town square. Anyone can pin a note on it. 
                             The person who owns the board doesn't write the notes — they just provide the board. 
                             If someone pins an illegal note, the board owner removes it when asked. 
@@ -65,20 +65,20 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-3 gap-4 mb-10">
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <div className="text-3xl mb-2">&#128373;</div>
-                            <h4 className="font-bold text-green-800 text-sm">No Account Needed</h4>
-                            <p className="text-green-700 text-xs mt-1">Use the app without signing up</p>
+                            <h4 className="font-bold text-leaf text-sm">No Account Needed</h4>
+                            <p className="text-leaf text-xs mt-1">Use the app without signing up</p>
                         </div>
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <div className="text-3xl mb-2">&#128270;</div>
-                            <h4 className="font-bold text-green-800 text-sm">No Tracking</h4>
-                            <p className="text-green-700 text-xs mt-1">We don't track your device or behavior</p>
+                            <h4 className="font-bold text-leaf text-sm">No Tracking</h4>
+                            <p className="text-leaf text-xs mt-1">We don't track your device or behavior</p>
                         </div>
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <div className="text-3xl mb-2">&#128100;</div>
-                            <h4 className="font-bold text-green-800 text-sm">You're Anonymous</h4>
-                            <p className="text-green-700 text-xs mt-1">We don't know who you are</p>
+                            <h4 className="font-bold text-leaf text-sm">You're Anonymous</h4>
+                            <p className="text-leaf text-xs mt-1">We don't know who you are</p>
                         </div>
                     </div>
 
@@ -101,20 +101,20 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-2 gap-3 mb-10">
-                        <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-lg p-3 text-sm">
-                            <span className="text-green-600 font-bold mt-0.5">&#10003;</span>
+                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                            <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Use PikDB only for <strong>lawful purposes</strong> following Indian law and your local laws</span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-lg p-3 text-sm">
-                            <span className="text-green-600 font-bold mt-0.5">&#10003;</span>
+                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                            <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Respect others' <strong>copyrights and intellectual property</strong></span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-lg p-3 text-sm">
-                            <span className="text-green-600 font-bold mt-0.5">&#10003;</span>
+                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                            <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Follow all <strong>applicable laws</strong> including Indian law</span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-lg p-3 text-sm">
-                            <span className="text-green-600 font-bold mt-0.5">&#10003;</span>
+                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                            <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Be <strong>responsible</strong> for everything you upload</span>
                         </div>
                     </div>
@@ -126,27 +126,27 @@ export default function MobileTermsOfServicePage() {
 
                     {/* Visual comparison */}
                     <div className="grid sm:grid-cols-2 gap-6 mb-10">
-                        <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-6">
+                        <div className="bg-leaf-soft border-2 border-leaf/30 rounded-xl p-6">
                             <div className="text-center mb-3">
                                 <span className="text-4xl">&#128100;</span>
-                                <h4 className="font-bold text-blue-900 text-lg mt-1">You (The User)</h4>
+                                <h4 className="font-bold text-ink text-lg mt-1">You (The User)</h4>
                             </div>
-                            <ul className="space-y-2 text-sm text-blue-800">
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> You OWN everything you upload</li>
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> You are RESPONSIBLE for your content</li>
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> You must follow the law</li>
+                            <ul className="space-y-2 text-sm text-leaf">
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> You OWN everything you upload</li>
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> You are RESPONSIBLE for your content</li>
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> You must follow the law</li>
                                 <li className="flex items-start gap-2"><span className="text-red-500">&#10007;</span> You cannot blame us for your content</li>
                             </ul>
                         </div>
-                        <div className="bg-purple-50 border-2 border-purple-300 rounded-xl p-6">
+                        <div className="bg-leaf-soft border-2 border-leaf/30 rounded-xl p-6">
                             <div className="text-center mb-3">
                                 <span className="text-4xl">&#9881;</span>
-                                <h4 className="font-bold text-purple-900 text-lg mt-1">PikDB (The Platform)</h4>
+                                <h4 className="font-bold text-ink text-lg mt-1">PikDB (The Platform)</h4>
                             </div>
-                            <ul className="space-y-2 text-sm text-purple-800">
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> We OWN the software and technology</li>
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> We provide encrypted storage</li>
-                                <li className="flex items-start gap-2"><span className="text-green-600">&#10003;</span> We remove content when reported</li>
+                            <ul className="space-y-2 text-sm text-leaf">
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> We OWN the software and technology</li>
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> We provide encrypted storage</li>
+                                <li className="flex items-start gap-2"><span className="text-leaf">&#10003;</span> We remove content when reported</li>
                                 <li className="flex items-start gap-2"><span className="text-red-500">&#10007;</span> We do NOT own your images</li>
                                 <li className="flex items-start gap-2"><span className="text-red-500">&#10007;</span> We are NOT liable for your content</li>
                             </ul>
@@ -214,35 +214,35 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     {/* Deletion flowchart */}
-                    <div className="bg-gray-50 border border-gray-300 rounded-xl p-6 mb-10">
-                        <h4 className="font-bold text-gray-900 mb-4 text-center">Deletion Process</h4>
+                    <div className="bg-cream border border-line rounded-xl p-6 mb-10">
+                        <h4 className="font-bold text-ink mb-4 text-center">Deletion Process</h4>
                         <div className="flex flex-col items-center gap-3 text-sm">
-                            <div className="bg-amber-100 border-2 border-amber-400 rounded-lg p-4 w-72 text-center">
+                            <div className="bg-amberAccent/20 border-2 border-amberAccent/50 rounded-lg p-4 w-72 text-center">
                                 <div className="text-xl mb-1">&#128465; Level 1: Delete in App</div>
-                                <p className="text-amber-800 text-xs mt-1">You tap "Delete"</p>
-                                <div className="border-t border-amber-300 mt-2 pt-2 text-xs text-amber-700">
+                                <p className="text-ink text-xs mt-1">You tap "Delete"</p>
+                                <div className="border-t border-amberAccent/40 mt-2 pt-2 text-xs text-ink-soft">
                                     Image removed from <strong>your view only</strong><br/>
                                     Data still exists on server<br/>
                                     <strong>Not permanent</strong>
                                 </div>
                             </div>
-                            <div className="text-gray-400">&#8595;</div>
-                            <div className="text-gray-500 text-xs font-bold">OR</div>
-                            <div className="text-gray-400">&#8595;</div>
+                            <div className="text-mutedInk">&#8595;</div>
+                            <div className="text-mutedInk text-xs font-bold">OR</div>
+                            <div className="text-mutedInk">&#8595;</div>
                             <div className="bg-red-100 border-2 border-red-400 rounded-lg p-4 w-72 text-center">
                                 <div className="text-xl mb-1">&#128196; Level 2: File a Ticket</div>
-                                <p className="text-red-800 text-xs mt-1">Go to desk.arkynox.com</p>
+                                <p className="text-ink text-xs mt-1">Go to desk.arkynox.com</p>
                                 <div className="border-t border-red-300 mt-2 pt-2 text-xs text-red-700">
                                     We review the request<br/>
                                     <strong>Permanently deleted</strong> from all servers<br/>
                                     <strong>Cannot be recovered</strong>
                                 </div>
                             </div>
-                            <div className="text-gray-400">&#8595;</div>
-                            <div className="bg-blue-100 border-2 border-blue-400 rounded-lg p-4 w-72 text-center">
+                            <div className="text-mutedInk">&#8595;</div>
+                            <div className="bg-leaf-soft border-2 border-leaf/40 rounded-lg p-4 w-72 text-center">
                                 <div className="text-xl mb-1">&#128752; Coming Soon</div>
-                                <p className="text-blue-800 text-xs mt-1">Two Delete Types</p>
-                                <div className="border-t border-blue-300 mt-2 pt-2 text-xs text-blue-700">
+                                <p className="text-leaf text-xs mt-1">Two Delete Types</p>
+                                <div className="border-t border-leaf/30 mt-2 pt-2 text-xs text-leaf">
                                     <strong>Soft Delete</strong> — recoverable<br/>
                                     <strong>Hard Delete</strong> — instant permanent
                                 </div>
@@ -261,28 +261,28 @@ export default function MobileTermsOfServicePage() {
                         "Security is built into PikDB from the ground up. Here's how encryption works:"
                     ]} />
 
-                    <div className="bg-gray-50 border border-gray-300 rounded-xl p-6 mb-10">
-                        <h4 className="font-bold text-gray-900 mb-4 text-center">Encryption Flow</h4>
+                    <div className="bg-cream border border-line rounded-xl p-6 mb-10">
+                        <h4 className="font-bold text-ink mb-4 text-center">Encryption Flow</h4>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm">
-                            <div className="bg-green-100 border-2 border-green-400 rounded-lg p-3 text-center w-32">
+                            <div className="bg-leaf-soft border-2 border-leaf/40 rounded-lg p-3 text-center w-32">
                                 <span className="text-2xl">&#128247;</span>
-                                <div className="font-bold text-green-800 mt-1">Your Image</div>
+                                <div className="font-bold text-leaf mt-1">Your Image</div>
                             </div>
-                            <span className="text-2xl text-gray-400">&#8594;</span>
-                            <div className="bg-blue-100 border-2 border-blue-400 rounded-lg p-3 text-center w-40">
+                            <span className="text-2xl text-mutedInk">&#8594;</span>
+                            <div className="bg-leaf-soft border-2 border-leaf/40 rounded-lg p-3 text-center w-40">
                                 <span className="text-2xl">&#128274;</span>
-                                <div className="font-bold text-blue-800 mt-1">Encrypted</div>
-                                <div className="text-xs text-blue-700">Locked with secure encryption</div>
+                                <div className="font-bold text-leaf mt-1">Encrypted</div>
+                                <div className="text-xs text-leaf">Locked with secure encryption</div>
                             </div>
-                            <span className="text-2xl text-gray-400">&#8594;</span>
-                            <div className="bg-purple-100 border-2 border-purple-400 rounded-lg p-3 text-center w-40">
+                            <span className="text-2xl text-mutedInk">&#8594;</span>
+                            <div className="bg-leaf-soft border-2 border-leaf/40 rounded-lg p-3 text-center w-40">
                                 <span className="text-2xl">&#128451;</span>
-                                <div className="font-bold text-purple-800 mt-1">Stored Safely</div>
-                                <div className="text-xs text-purple-700">Nobody can view it</div>
+                                <div className="font-bold text-leaf mt-1">Stored Safely</div>
+                                <div className="text-xs text-leaf">Nobody can view it</div>
                             </div>
                         </div>
                         <div className="flex justify-center gap-8 mt-4 text-xs">
-                            <span className="text-green-700">&#10003; No ticket? Image stays locked forever</span>
+                            <span className="text-leaf">&#10003; No ticket? Image stays locked forever</span>
                             <span className="text-red-700">&#9888; Ticket filed? Decrypt only for takedown</span>
                         </div>
                     </div>
@@ -306,25 +306,25 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <span className="text-3xl mb-1 block">&#127942;</span>
-                            <h4 className="font-bold text-green-800 text-sm">Free Forever</h4>
-                            <p className="text-green-700 text-xs mt-1">Always free to use</p>
+                            <h4 className="font-bold text-leaf text-sm">Free Forever</h4>
+                            <p className="text-leaf text-xs mt-1">Always free to use</p>
                         </div>
-                        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-center">
+                        <div className="bg-amberAccent/10 border border-amberAccent/30 rounded-lg p-4 text-center">
                             <span className="text-3xl mb-1 block">&#9889;</span>
-                            <h4 className="font-bold text-amber-800 text-sm">New Algorithm</h4>
-                            <p className="text-amber-700 text-xs mt-1">~2 months — bigger uploads</p>
+                            <h4 className="font-bold text-ink text-sm">New Algorithm</h4>
+                            <p className="text-ink-soft text-xs mt-1">~2 months — bigger uploads</p>
                         </div>
-                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <span className="text-3xl mb-1 block">&#128274;</span>
-                            <h4 className="font-bold text-blue-800 text-sm">Possible Login</h4>
-                            <p className="text-blue-700 text-xs mt-1">If law requires in future</p>
+                            <h4 className="font-bold text-leaf text-sm">Possible Login</h4>
+                            <p className="text-leaf text-xs mt-1">If law requires in future</p>
                         </div>
-                        <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 text-center">
+                        <div className="bg-leaf-soft border border-leaf/20 rounded-lg p-4 text-center">
                             <span className="text-3xl mb-1 block">&#128465;</span>
-                            <h4 className="font-bold text-purple-800 text-sm">Better Deletion</h4>
-                            <p className="text-purple-700 text-xs mt-1">Soft &amp; hard delete coming</p>
+                            <h4 className="font-bold text-leaf text-sm">Better Deletion</h4>
+                            <p className="text-leaf text-xs mt-1">Soft &amp; hard delete coming</p>
                         </div>
                     </div>
 
@@ -341,8 +341,8 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="bg-red-50 border-2 border-red-300 rounded-xl p-6 mb-10">
-                        <h4 className="font-bold text-red-900 mb-3 text-center">&#9878; Important Legal Disclaimer</h4>
-                        <ul className="space-y-2 text-sm text-red-800">
+                        <h4 className="font-bold text-ink mb-3 text-center">&#9878; Important Legal Disclaimer</h4>
+                        <ul className="space-y-2 text-sm text-ink">
                             <li className="flex items-start gap-2"><span>&#9899;</span> All uploaded content belongs to the uploader, not us</li>
                             <li className="flex items-start gap-2"><span>&#9899;</span> We don't monitor, review, or approve any content</li>
                             <li className="flex items-start gap-2"><span>&#9899;</span> Users must follow all applicable laws</li>
@@ -358,12 +358,12 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-2 gap-3 mb-10">
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Any user-uploaded content in any manner</div>
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Loss of data or service disruptions</div>
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Security breaches beyond our reasonable control</div>
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Damages from using or not being able to use PikDB</div>
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Legal issues from user-uploaded content</div>
-                        <div className="bg-gray-50 border border-gray-300 rounded-lg p-3 text-sm">Indirect or consequential damages of any kind</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Any user-uploaded content in any manner</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Loss of data or service disruptions</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Security breaches beyond our reasonable control</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Damages from using or not being able to use PikDB</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Legal issues from user-uploaded content</div>
+                        <div className="bg-cream border border-line rounded-lg p-3 text-sm">Indirect or consequential damages of any kind</div>
                     </div>
 
                     <PolicyBody points={[
@@ -376,9 +376,9 @@ export default function MobileTermsOfServicePage() {
                         "These terms are governed exclusively by <strong>Indian law</strong>. Any disputes will be handled in the courts of <strong>India</strong>."
                     ]} />
 
-                    <div className="bg-orange-50 border-2 border-orange-400 rounded-xl p-6 mb-10">
-                        <h4 className="font-bold text-orange-900 mb-3 text-center">&#9878; Legal Jurisdiction</h4>
-                        <ul className="space-y-2 text-sm text-orange-800">
+                    <div className="bg-amberAccent/10 border-2 border-amberAccent/50 rounded-xl p-6 mb-10">
+                        <h4 className="font-bold text-ink mb-3 text-center">&#9878; Legal Jurisdiction</h4>
+                        <ul className="space-y-2 text-sm text-ink">
                             <li className="flex items-start gap-2"><span>&#9899;</span> <strong>Governing Law:</strong> Indian law (IT Act 2000, Indian Penal Code, POCSO Act, Copyright Act, and others)</li>
                             <li className="flex items-start gap-2"><span>&#9899;</span> <strong>Dispute Resolution:</strong> First try good-faith negotiation, then courts in India</li>
                             <li className="flex items-start gap-2"><span>&#9899;</span> <strong>International Users:</strong> You agree Indian law governs, no matter where you live</li>
@@ -392,66 +392,66 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     {/* India */}
-                    <div className="bg-orange-50 border-2 border-orange-400 rounded-xl p-6 mb-6">
-                        <h4 className="font-bold text-orange-900 text-lg mb-3 flex items-center gap-2">
+                    <div className="bg-amberAccent/10 border-2 border-amberAccent/50 rounded-xl p-6 mb-6">
+                        <h4 className="font-bold text-ink text-lg mb-3 flex items-center gap-2">
                             <span>&#127470;&#127475;</span> India — Primary Governing Law
                         </h4>
-                        <p className="text-orange-800 text-sm mb-3">As an India-based company, these Indian laws directly govern us:</p>
+                        <p className="text-ink text-sm mb-3">As an India-based company, these Indian laws directly govern us:</p>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>Information Technology Act, 2000</strong><br/><span className="text-xs text-gray-600">India's primary law for online activities, data protection, and cybercrime</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-gray-600">Rules for reasonable security practices and data handling</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-gray-600">Sections 292-294 (obscenity), 499 (defamation), 509 (insult to modesty of women)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-gray-600">Protection of Children from Sexual Offences — zero tolerance</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-gray-600">For copyright infringement takedown requests</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-gray-600">Protection of children from exploitation and abuse</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-orange-200"><strong>Indecent Representation of Women (Prohibition) Act, 1986</strong><br/><span className="text-xs text-gray-600">Prohibits indecent portrayal of women in media</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Information Technology Act, 2000</strong><br/><span className="text-xs text-ink-soft">India's primary law for online activities, data protection, and cybercrime</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-ink-soft">Rules for reasonable security practices and data handling</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-ink-soft">Sections 292-294 (obscenity), 499 (defamation), 509 (insult to modesty of women)</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Protection of Children from Sexual Offences — zero tolerance</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-ink-soft">For copyright infringement takedown requests</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protection of children from exploitation and abuse</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Indecent Representation of Women (Prohibition) Act, 1986</strong><br/><span className="text-xs text-ink-soft">Prohibits indecent portrayal of women in media</span></div>
                         </div>
                     </div>
 
                     {/* Children laws */}
                     <div className="bg-red-50 border-2 border-red-300 rounded-xl p-6 mb-6">
-                        <h4 className="font-bold text-red-900 text-lg mb-3">&#128118; Children's Safety Laws — Global Reference</h4>
-                        <p className="text-red-800 text-sm mb-3">We take children's safety seriously. Here are the laws from around the world that protect children online:</p>
+                        <h4 className="font-bold text-ink text-lg mb-3">&#128118; Children's Safety Laws — Global Reference</h4>
+                        <p className="text-ink text-sm mb-3">We take children's safety seriously. Here are the laws from around the world that protect children online:</p>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — POCSO Act, 2012</strong><br/><span className="text-xs text-gray-600">Strict prohibition of child sexual abuse material. Violators face severe criminal penalties.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — IT Act, Sec 67B</strong><br/><span className="text-xs text-gray-600">Specifically criminalizes child pornography in electronic form.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-gray-600">Protects children from exploitation, abuse, and neglect.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>US — COPPA</strong><br/><span className="text-xs text-gray-600">Children's Online Privacy Protection Act — restricts data collection from children under 13.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>EU — GDPR Article 8</strong><br/><span className="text-xs text-gray-600">Requires parental consent for children under 16 for data processing.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>UK — Children's Code</strong><br/><span className="text-xs text-gray-600">Age Appropriate Design Code — sets standards for online services accessible to children.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Brazil — LGPD Article 14</strong><br/><span className="text-xs text-gray-600">Requires specific treatment and protection of children's data.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Australia — Online Safety Act 2021</strong><br/><span className="text-xs text-gray-600">Protects children from cyberbullying, harmful content, and online abuse.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Strict prohibition of child sexual abuse material. Violators face severe criminal penalties.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — IT Act, Sec 67B</strong><br/><span className="text-xs text-ink-soft">Specifically criminalizes child pornography in electronic form.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protects children from exploitation, abuse, and neglect.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>US — COPPA</strong><br/><span className="text-xs text-ink-soft">Children's Online Privacy Protection Act — restricts data collection from children under 13.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>EU — GDPR Article 8</strong><br/><span className="text-xs text-ink-soft">Requires parental consent for children under 16 for data processing.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>UK — Children's Code</strong><br/><span className="text-xs text-ink-soft">Age Appropriate Design Code — sets standards for online services accessible to children.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Brazil — LGPD Article 14</strong><br/><span className="text-xs text-ink-soft">Requires specific treatment and protection of children's data.</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Australia — Online Safety Act 2021</strong><br/><span className="text-xs text-ink-soft">Protects children from cyberbullying, harmful content, and online abuse.</span></div>
                         </div>
                     </div>
 
                     {/* International */}
-                    <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-6 mb-10">
-                        <h4 className="font-bold text-blue-900 text-lg mb-3 flex items-center gap-2">
+                    <div className="bg-leaf-soft border-2 border-leaf/30 rounded-xl p-6 mb-10">
+                        <h4 className="font-bold text-ink text-lg mb-3 flex items-center gap-2">
                             <span>&#127758;</span> International Laws — Acknowledged
                         </h4>
-                        <p className="text-blue-800 text-sm mb-3">We acknowledge these laws from around the world. Takedown requests from any jurisdiction can be filed at desk.arkynox.com.</p>
+                        <p className="text-leaf text-sm mb-3">We acknowledge these laws from around the world. Takedown requests from any jurisdiction can be filed at desk.arkynox.com.</p>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127466;&#127482; EU — GDPR</strong><br/><span className="text-xs text-gray-600">General Data Protection Regulation — comprehensive data protection and privacy rights</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-gray-600">CCPA, COPPA, DMCA, Section 230 — privacy, children's safety, copyright, platform immunity</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127463;&#127479; Japan — APPI</strong><br/><span className="text-xs text-gray-600">Act on the Protection of Personal Information (Act No. 57 of 2003, amended)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-gray-600">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127472;&#127473; Brazil — LGPD</strong><br/><span className="text-xs text-gray-600">Lei Geral de Proteção de Dados (Law No. 13,709/2018) — comprehensive data protection</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127480;&#127468; South Africa — POPIA</strong><br/><span className="text-xs text-gray-600">Protection of Personal Information Act, 2013</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127466;&#127468; Germany — BDSG</strong><br/><span className="text-xs text-gray-600">Federal Data Protection Act — supplements GDPR in Germany</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-gray-600">Loi Informatique et Libertés — French data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127466;&#127480; Spain — LOPDGDD</strong><br/><span className="text-xs text-gray-600">Organic Law on Data Protection and Digital Rights</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127475;&#127473; Russia — 152-FZ</strong><br/><span className="text-xs text-gray-600">Federal Law on Personal Data — Russia's primary data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127470;&#127481; Turkey — KVKK</strong><br/><span className="text-xs text-gray-600">Personal Data Protection Law No. 6698</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127528; Netherlands — UAVG</strong><br/><span className="text-xs text-gray-600">Dutch GDPR Implementation Act</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127466;&#127474; Indonesia — PDP Law</strong><br/><span className="text-xs text-gray-600">Law No. 27 of 2022 on Personal Data Protection</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127475;&#127479; Thailand — PDPA</strong><br/><span className="text-xs text-gray-600">Personal Data Protection Act, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-gray-600">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127470;&#127475; Kenya — DPA 2019</strong><br/><span className="text-xs text-gray-600">Data Protection Act, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127466;&#127474; Nigeria — NDPR</strong><br/><span className="text-xs text-gray-600">Nigeria Data Protection Regulation, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127474;&#127469; Sri Lanka — PDPA</strong><br/><span className="text-xs text-gray-600">Personal Data Protection Act No. 9 of 2022</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-gray-600">Iranian Cybercrime Law and data protection regulations</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-gray-600">Applicable Yemeni laws on electronic content and data</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-blue-200"><strong>&#127472;&#127475; Kazakhstan</strong><br/><span className="text-xs text-gray-600">Law on Personal Data and Its Protection (No. 94-V)</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127482; EU — GDPR</strong><br/><span className="text-xs text-ink-soft">General Data Protection Regulation — comprehensive data protection and privacy rights</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-ink-soft">CCPA, COPPA, DMCA, Section 230 — privacy, children's safety, copyright, platform immunity</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127463;&#127479; Japan — APPI</strong><br/><span className="text-xs text-ink-soft">Act on the Protection of Personal Information (Act No. 57 of 2003, amended)</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-ink-soft">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127473; Brazil — LGPD</strong><br/><span className="text-xs text-ink-soft">Lei Geral de Proteção de Dados (Law No. 13,709/2018) — comprehensive data protection</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127468; South Africa — POPIA</strong><br/><span className="text-xs text-ink-soft">Protection of Personal Information Act, 2013</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127468; Germany — BDSG</strong><br/><span className="text-xs text-ink-soft">Federal Data Protection Act — supplements GDPR in Germany</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-ink-soft">Loi Informatique et Libertés — French data protection law</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127480; Spain — LOPDGDD</strong><br/><span className="text-xs text-ink-soft">Organic Law on Data Protection and Digital Rights</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127473; Russia — 152-FZ</strong><br/><span className="text-xs text-ink-soft">Federal Law on Personal Data — Russia's primary data protection law</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127481; Turkey — KVKK</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Law No. 6698</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127528; Netherlands — UAVG</strong><br/><span className="text-xs text-ink-soft">Dutch GDPR Implementation Act</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Indonesia — PDP Law</strong><br/><span className="text-xs text-ink-soft">Law No. 27 of 2022 on Personal Data Protection</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127479; Thailand — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act, 2019</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-ink-soft">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127475; Kenya — DPA 2019</strong><br/><span className="text-xs text-ink-soft">Data Protection Act, 2019</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Nigeria — NDPR</strong><br/><span className="text-xs text-ink-soft">Nigeria Data Protection Regulation, 2019</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127469; Sri Lanka — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act No. 9 of 2022</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-ink-soft">Iranian Cybercrime Law and data protection regulations</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-ink-soft">Applicable Yemeni laws on electronic content and data</span></div>
+                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127475; Kazakhstan</strong><br/><span className="text-xs text-ink-soft">Law on Personal Data and Its Protection (No. 94-V)</span></div>
                         </div>
                     </div>
 
@@ -470,20 +470,20 @@ export default function MobileTermsOfServicePage() {
                         "If you have questions or need to report issues, here's how to reach us:"
                     ]} />
 
-                    <div className="bg-gray-50 border border-gray-300 rounded-xl p-6 mb-10">
+                    <div className="bg-cream border border-line rounded-xl p-6 mb-10">
                         <div className="grid sm:grid-cols-2 gap-6">
                             <div className="text-center">
                                 <span className="text-3xl mb-2 block">&#128196;</span>
-                                <h4 className="font-bold text-gray-800">File a Complaint</h4>
-                                <p className="text-gray-600 text-sm mt-1"><strong>desk.arkynox.com</strong></p>
+                                <h4 className="font-bold text-ink">File a Complaint</h4>
+                                <p className="text-ink-soft text-sm mt-1"><strong>desk.arkynox.com</strong></p>
                             </div>
                             <div className="text-center">
                                 <span className="text-3xl mb-2 block">&#128231;</span>
-                                <h4 className="font-bold text-gray-800">Email Support</h4>
-                                <p className="text-gray-600 text-sm mt-1"><strong>support@arkynox.com</strong></p>
+                                <h4 className="font-bold text-ink">Email Support</h4>
+                                <p className="text-ink-soft text-sm mt-1"><strong>support@arkynox.com</strong></p>
                             </div>
                         </div>
-                        <div className="border-t border-gray-300 mt-4 pt-4 text-center text-sm text-gray-500">
+                        <div className="border-t border-line mt-4 pt-4 text-center text-sm text-mutedInk">
                             Response within 48 hours &nbsp;|&nbsp; <strong>Governing Law:</strong> India
                         </div>
                     </div>

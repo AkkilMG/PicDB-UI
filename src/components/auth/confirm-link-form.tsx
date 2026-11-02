@@ -49,7 +49,7 @@ export default function ConfirmLinkForm({
 
   return (
     <div className="w-full space-y-4">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-ink-soft">
         The account related to <strong>{email}</strong> and the <strong>{provider}</strong>{" "}
         account you are trying to log in/sign up with are the same. If this is the same
         account, click Yes. If not, please check again, as both are related email IDs.
@@ -57,7 +57,7 @@ export default function ConfirmLinkForm({
 
       <Button
         type="button"
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+        className="w-full"
         disabled={isSubmitting}
         onClick={handleConfirm}
       >

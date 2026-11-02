@@ -18,7 +18,7 @@ interface ImageUploaderProps {
   username: string
 }
 
-export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
+export function ImageUploader({ onUpload }: ImageUploaderProps) {
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enGroup;
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
@@ -84,8 +84,8 @@ export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
     } catch (error) {
       console.error("Upload failed:", error)
       toast({
-        title: "Upload failed",
-        description: "There was an error uploading your image.",
+        title: t.extra.imageUploader.failedTitle,
+        description: t.extra.imageUploader.failedDescription,
         variant: "destructive",
       })
       setIsUploading(false)
@@ -103,34 +103,37 @@ export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
   return (
     <div className="space-y-3">
       {preview && (
-        <div className="relative bg-gray-50 rounded-lg p-3">
+        <div className="rounded-xl border border-line bg-white p-3">
           <div className="flex items-start gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={preview || "/placeholder.svg"}
               alt="Preview"
-              className="w-16 h-16 object-cover rounded-md flex-shrink-0"
+              className="h-16 w-16 shrink-0 rounded-lg border border-line object-cover"
             />
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{selectedFile?.name}</p>
-              <p className="text-xs text-gray-500">
-                {selectedFile && formatFileSize(selectedFile.size)} • Ready to send
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-ink">{selectedFile?.name}</p>
+              <p className="text-xs text-mutedInk">
+                {selectedFile && formatFileSize(selectedFile.size)} · {t.extra.imageUploader.readyToSend}
               </p>
               {isUploading && (
                 <div className="mt-2">
                   <Progress value={progress} className="h-1" />
-                  <p className="text-xs text-gray-500 mt-1">{progress}% uploaded</p>
+                  <p className="mt-1 text-xs text-mutedInk">
+                    {progress}% {t.extra.imageUploader.uploaded}
+                  </p>
                 </div>
               )}
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 text-gray-400 hover:text-gray-600"
+            <button
+              type="button"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
               onClick={clearSelection}
               disabled={isUploading}
+              aria-label={t.actions.close}
             >
               <X className="h-4 w-4" />
-            </Button>
+            </button>
           </div>
         </div>
       )}
@@ -147,9 +150,9 @@ export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
               id="image-upload"
             />
             <label htmlFor="image-upload" className="flex-1 cursor-pointer">
-              <div className="flex items-center gap-3 p-3 border-2 border-dashed border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors">
-                <ImagePlus className="h-5 w-5 text-gray-400" />
-                <span className="text-sm text-gray-600">Click to select an image to share</span>
+              <div className="flex items-center gap-3 rounded-xl border-2 border-dashed border-line bg-white p-3 transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04]">
+                <ImagePlus className="h-5 w-5 text-line" />
+                <span className="text-sm text-mutedInk">{t.extra.imageUploader.clickToSelect}</span>
               </div>
             </label>
           </>
@@ -158,12 +161,12 @@ export function ImageUploader({ onUpload, username }: ImageUploaderProps) {
             {isUploading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Uploading...
+                {t.extra.imageUploader.uploading}
               </>
             ) : (
               <>
                 <Send className="mr-2 h-4 w-4" />
-                Send Image
+                {t.extra.imageUploader.sendImage}
               </>
             )}
           </Button>

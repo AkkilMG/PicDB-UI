@@ -30,7 +30,7 @@ export default function ChatBot() {
               height={64}
               className="w-16 h-16 shadow-lg"
             />
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
+            <div className="absolute -right-1 -top-1 h-4 w-4 animate-pulse rounded-full border-2 border-white bg-leaf"></div>
           </div>
         </div>
       )}

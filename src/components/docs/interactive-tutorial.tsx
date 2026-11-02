@@ -84,14 +84,14 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+    <div className="relative min-h-screen bg-gradient-to-br from-cream via-cream to-leaf-soft">
       {/* Animated Road Background */}
       <div
         ref={roadRef}
-        className="fixed left-8 top-0 w-1 h-full bg-gradient-to-b from-blue-500 via-purple-500 to-cyan-500 opacity-30 z-10"
+        className="fixed left-8 top-0 w-1 h-full bg-gradient-to-b from-leaf via-leaf-light to-leaf-light opacity-30 z-10"
         style={{
           background: `linear-gradient(to bottom, 
-            #3b82f6 0%, 
+            #5b8c3a 0%, 
             #8b5cf6 ${(activeStep / (content.length - 1)) * 100}%, 
             #06b6d4 100%)`,
         }}
@@ -102,10 +102,10 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
             key={index}
             className={`absolute w-6 h-6 -left-2.5 rounded-full border-4 border-white shadow-lg transition-all duration-500 cursor-pointer hover:scale-125 ${
               completedSteps.includes(index)
-                ? "bg-green-500"
+                ? "bg-leaf-light"
                 : index === activeStep
-                  ? "bg-blue-500 animate-pulse"
-                  : "bg-gray-300"
+                  ? "bg-leaf animate-pulse"
+                  : "bg-line"
             }`}
             style={{ top: `${(index / (content.length - 1)) * 100}%` }}
             onClick={() => scrollToStep(index)}
@@ -120,13 +120,13 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
 
         {/* Moving indicator */}
         <div
-          className="absolute w-4 h-4 -left-1.5 bg-yellow-400 rounded-full shadow-lg animate-bounce transition-all duration-1000"
+          className="absolute w-4 h-4 -left-1.5 bg-amberAccent rounded-full shadow-lg animate-bounce transition-all duration-1000"
           style={{
             top: `${(activeStep / (content.length - 1)) * 100}%`,
             transform: "translateY(-50%)",
           }}
         >
-          <Navigation className="w-3 h-3 text-yellow-800 absolute top-0.5 left-0.5" />
+          <Navigation className="w-3 h-3 text-ink absolute top-0.5 left-0.5" />
         </div>
       </div>
 
@@ -135,8 +135,8 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">{title}</h1>
-              <p className="text-gray-600">
+              <h1 className="text-2xl font-bold text-ink">{title}</h1>
+              <p className="text-ink-soft">
                 Step {activeStep + 1} of {content.length}
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
                   <div
                     key={index}
                     className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                      index <= activeStep ? "bg-blue-500" : "bg-gray-300"
+                      index <= activeStep ? "bg-leaf" : "bg-line"
                     }`}
                   />
                 ))}
@@ -179,40 +179,40 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
               <CardContent className="p-0">
                 <div className="grid lg:grid-cols-2 gap-0">
                   {/* Content Side */}
-                  <div className="p-8 lg:p-12 bg-gradient-to-br from-white to-blue-50">
+                  <div className="p-8 lg:p-12 bg-gradient-to-br from-white to-leaf-soft">
                     <div className="flex items-center space-x-4 mb-6">
                       <div
                         className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl transition-all duration-500 ${
                           completedSteps.includes(index)
-                            ? "bg-green-500 animate-pulse"
+                            ? "bg-leaf-light animate-pulse"
                             : index === activeStep
-                              ? "bg-blue-500 animate-bounce"
-                              : "bg-gray-400"
+                              ? "bg-leaf animate-bounce"
+                              : "bg-mutedInk"
                         }`}
                       >
                         {item.content.stepNumber}
                       </div>
                       <div>
-                        <h2 className="text-3xl font-bold text-gray-800 mb-2">{item.content.title}</h2>
+                        <h2 className="text-3xl font-bold text-ink mb-2">{item.content.title}</h2>
                         <div className="flex items-center space-x-2">
-                          <MapPin className="w-4 h-4 text-blue-500" />
-                          <span className="text-blue-600 font-medium">Step {item.content.stepNumber}</span>
+                          <MapPin className="w-4 h-4 text-leaf" />
+                          <span className="text-leaf font-medium">Step {item.content.stepNumber}</span>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-gray-700 text-lg leading-relaxed mb-8">{item.content.description}</p>
+                    <p className="text-ink-soft text-lg leading-relaxed mb-8">{item.content.description}</p>
 
                     {/* Tips Section */}
-                    <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg mb-8">
+                    <div className="bg-amberAccent/10 border-l-4 border-amberAccent/40 p-6 rounded-r-lg mb-8">
                       <div className="flex items-center space-x-2 mb-4">
-                        <Lightbulb className="w-5 h-5 text-yellow-600" />
-                        <h3 className="font-semibold text-yellow-800">Pro Tips</h3>
+                        <Lightbulb className="w-5 h-5 text-ink-soft" />
+                        <h3 className="font-semibold text-ink">Pro Tips</h3>
                       </div>
                       <ul className="space-y-2">
                         {item.content.tips.map((tip, tipIndex) => (
-                          <li key={tipIndex} className="flex items-start space-x-2 text-yellow-700">
-                            <div className="w-2 h-2 bg-yellow-400 rounded-full mt-2 flex-shrink-0"></div>
+                          <li key={tipIndex} className="flex items-start space-x-2 text-ink-soft">
+                            <div className="w-2 h-2 bg-amberAccent rounded-full mt-2 flex-shrink-0"></div>
                             <span>{tip}</span>
                           </li>
                         ))}
@@ -234,13 +234,13 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
                       {activeStep < content.length - 1 ? (
                         <Button
                           onClick={nextStep}
-                          className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 hover:scale-105 transition-all"
+                          className="bg-gradient-to-r from-leaf to-leaf-light hover:from-leaf hover:to-leaf-light hover:scale-105 transition-all"
                         >
                           Next Step
                           <ArrowRight className="w-4 h-4 ml-2" />
                         </Button>
                       ) : (
-                        <Button className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 hover:scale-105 transition-all">
+                        <Button className="bg-gradient-to-r from-leaf to-emerald-500 hover:from-leaf hover:to-emerald-600 hover:scale-105 transition-all">
                           <CheckCircle className="w-4 h-4 mr-2" />
                           Complete Tutorial
                         </Button>
@@ -249,7 +249,7 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
                   </div>
 
                   {/* Image Side */}
-                  <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-8">
+                  <div className="relative bg-gradient-to-br from-cream to-line flex items-center justify-center p-8">
                     <div
                       className={`relative transition-all duration-1000 ${
                         index === activeStep ? "scale-100 opacity-100" : "scale-95 opacity-70"
@@ -262,13 +262,13 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
                       />
 
                       {/* Floating Step Indicator */}
-                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg animate-pulse">
+                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-r from-leaf to-leaf-light rounded-full flex items-center justify-center text-white font-bold shadow-lg animate-pulse">
                         {item.content.stepNumber}
                       </div>
 
                       {/* Completion Checkmark */}
                       {completedSteps.includes(index) && (
-                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-leaf-light rounded-full flex items-center justify-center animate-bounce">
                           <CheckCircle className="w-5 h-5 text-white" />
                         </div>
                       )}
@@ -295,7 +295,7 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
               >
                 <ChevronUp className="w-4 h-4" />
               </Button>
-              <div className="text-center text-sm font-medium text-gray-600">
+              <div className="text-center text-sm font-medium text-ink-soft">
                 {activeStep + 1}/{content.length}
               </div>
               <Button

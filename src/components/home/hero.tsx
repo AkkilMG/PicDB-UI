@@ -28,7 +28,7 @@ export default function HeroSection({
             {data["main"][0]}
             <br /> {data["main"][1]}
           </h1>
-          <p className="text-gray-300 mb-8">{data["sub"]}</p>
+          <p className="text-white/70 mb-8">{data["sub"]}</p>
 
           <div className="flex justify-center space-x-4 mb-12">
             <Link
@@ -60,12 +60,12 @@ export default function HeroSection({
           </div>
         </div>
 
-        <div className="absolute hidden lg:block xl:block bottom-1/2 lg:left-8 xl:left-28 z-10 bg-gray-800 rounded-xl p-4 shadow-lg">
+        <div className="absolute hidden lg:block xl:block bottom-1/2 lg:left-8 xl:left-28 z-10 bg-white/10 rounded-xl p-4 shadow-lg">
           <h2 className="text-lg font-medium mb-3 text-white">Translation</h2>
           <div className="grid grid-cols-2 gap-y-4 gap-x-3">
             <div
               className={`flex items-center p-2 space-x-3 ${
-                lang === "en" && "bg-gray-700 rounded-xl"
+                lang === "en" && "bg-white/15 rounded-xl"
               }`}
             >
               <div className="rounded-full overflow-hidden w-8 h-8">
@@ -82,7 +82,7 @@ export default function HeroSection({
             </div>
             <div
               className={`flex items-center p-2 space-x-3 ${
-                lang === "es" && "bg-gray-700 rounded-xl"
+                lang === "es" && "bg-white/15 rounded-xl"
               }`}
             >
               <div className="rounded-full overflow-hidden w-8 h-8">
@@ -99,7 +99,7 @@ export default function HeroSection({
             </div>
             <div
               className={`flex items-center p-2 space-x-3 ${
-                lang === "ru" && "bg-gray-700 rounded-xl"
+                lang === "ru" && "bg-white/15 rounded-xl"
               }`}
             >
               <div className="rounded-full overflow-hidden w-8 h-8">
@@ -116,7 +116,7 @@ export default function HeroSection({
             </div>
             <div
               className={`flex items-center p-2 space-x-3 ${
-                lang === "hi" && "bg-gray-700 rounded-xl"
+                lang === "hi" && "bg-white/15 rounded-xl"
               }`}
             >
               <div className="rounded-full overflow-hidden w-8 h-8">
@@ -135,7 +135,7 @@ export default function HeroSection({
         </div>
 
         <div className="absolute bottom-[12%] hidden lg:block xl:block lg:left-14 xl:left-28 z-10">
-          <div className="relative bg-blue-500 rounded-md py-2 px-4 flex items-center">
+          <div className="relative bg-leaf rounded-md py-2 px-4 flex items-center">
             <div className="h-16 w-16 rounded-full overflow-hidden flex items-center justify-center">
               <Image
                 draggable={false}
@@ -195,7 +195,7 @@ function HeroTestimonialCard({ testimonial }: { testimonial: any }) {
         <HeroStarRating rating={testimonial.rating} />
       </div>
 
-      <blockquote className="text-gray-700 text-sm leading-relaxed mb-1 group-hover:text-gray-800 transition-colors duration-200">
+      <blockquote className="text-ink-soft text-sm leading-relaxed mb-1 group-hover:text-ink transition-colors duration-200">
         &ldquo;{testimonial.quote}&rdquo;
       </blockquote>
     </div>

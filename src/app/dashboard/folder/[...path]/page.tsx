@@ -2,7 +2,6 @@
 
 import React, { use, useMemo } from "react";
 import { enDashboard, esDashboard, hiDashboard, ruDashboard } from "@/config/text/dashboard.text";
-import Sidenav from "@/components/dashboard/sidenav";
 import FolderView from "@/components/dashboard/folder/folder-view";
 import { useLanguage } from "@/contexts/language-context";
 import { joinFolder, ROOT_FOLDER } from "@/lib/types";
@@ -25,11 +24,8 @@ export default function FolderPathPage({ params }: FolderPathPageProps) {
   }, [path]);
 
   return (
-    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-      <Sidenav />
-      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-        <FolderView currentPath={currentPath} text={data} />
-      </main>
+    <div className="space-y-6">
+      <FolderView currentPath={currentPath} text={data} />
     </div>
   );
 }

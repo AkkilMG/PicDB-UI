@@ -87,41 +87,41 @@ export function SavingsCalculator({text}: { text: any }) {
   const allProviders = [...storageProviders, customProvider]
 
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <section className="py-20 bg-cream">
       <div className="container mx-auto px-4">
         <FadeInSection className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-ink mb-4">
             {text.saving.title[0]}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-blue-600">{text.saving.title[1]}</span>
+            <span className="text-leaf">{text.saving.title[1]}</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-ink-soft max-w-3xl mx-auto">
             {text.saving.description}
           </p>
         </FadeInSection>
 
         <FadeInSection className="max-w-6xl mx-auto">
           {/* Slider Card */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 mb-8">
+          <div className="bg-white rounded-2xl p-8 shadow-lg border border-line mb-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-blue-100 rounded-xl">
-                <Slider className="w-6 h-6 text-blue-600" />
+              <div className="p-3 bg-leaf-soft rounded-xl">
+                <Slider className="w-6 h-6 text-leaf" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900">{text.saving.calculator.title}</h3>
+              <h3 className="text-2xl font-bold text-ink">{text.saving.calculator.title}</h3>
             </div>
 
             <div className="mb-8">
               <div className="flex items-center justify-between mb-4">
-                <label className="text-lg font-medium text-gray-700">{text.saving.calculator.storageSize}</label>
-                <div className="text-2xl font-bold text-blue-600">{storageSize} GB</div>
+                <label className="text-lg font-medium text-ink-soft">{text.saving.calculator.storageSize}</label>
+                <div className="text-2xl font-bold text-leaf">{storageSize} GB</div>
               </div>
 
               <input type="range" min="1" max="1000" value={storageSize} onChange={(e) => setStorageSize(Number(e.target.value))}
-                className="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                className="w-full h-3 bg-line rounded-lg appearance-none cursor-pointer slider"
                 style={{
-                  background: `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${(storageSize / 1000) * 100}%, #E5E7EB ${(storageSize / 1000) * 100}%, #E5E7EB 100%)`,
+                  background: `linear-gradient(to right, #5b8c3a 0%, #5b8c3a ${(storageSize / 1000) * 100}%, #e7e7e5 ${(storageSize / 1000) * 100}%, #e7e7e5 100%)`,
                 }}
               />
-              <div className="flex justify-between text-sm text-gray-500 mt-2">
+              <div className="flex justify-between text-sm text-mutedInk mt-2">
                 <span>1 GB</span>
                 <span>500 GB</span>
                 <span>1000 GB</span>
@@ -131,22 +131,22 @@ export function SavingsCalculator({text}: { text: any }) {
             {/* Custom Input */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">{text.saving.calculator.custom}</label>
+                <label className="block text-sm font-medium text-ink-soft mb-2">{text.saving.calculator.custom}</label>
                 <input type="text" value={customProvider.name} onChange={(e) => setCustomProvider((prev) => ({ ...prev, name: e.target.value }))}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+                  className="w-full px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-leaf/30" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">{text.saving.calculator.cost} ($)</label>
+                <label className="block text-sm font-medium text-ink-soft mb-2">{text.saving.calculator.cost} ($)</label>
                 <input type="number" step="0.001" value={customProvider.costPerGB} onChange={(e) =>
                   setCustomProvider((prev) => ({ ...prev, costPerGB: Number(e.target.value) }))}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+                  className="w-full px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-leaf/30" />
               </div>
             </div>
           </div>
 
           {/* Provider Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 text-white shadow-lg hover:scale-[1.03] transition-transform duration-300">
+            <div className="bg-leaf rounded-2xl p-6 text-white shadow-lg hover:scale-[1.03] transition-transform duration-300">
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-xl font-bold">PikDB</h4>
                 <div className="p-2 bg-white/20 rounded-lg">
@@ -161,17 +161,17 @@ export function SavingsCalculator({text}: { text: any }) {
             </div>
             
             {allProviders.slice(0, 2).map((provider) => (
-              <div key={provider.name} className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:scale-[1.03] transition-transform duration-300">
+              <div key={provider.name} className="bg-white rounded-2xl p-6 shadow-lg border border-line hover:scale-[1.03] transition-transform duration-300">
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-xl font-bold text-gray-900">{provider.name}</h4>
+                  <h4 className="text-xl font-bold text-ink">{provider.name}</h4>
                   <div className="p-2 rounded-lg" style={{ backgroundColor: `${provider.color}20` }}>
                     <Calculator className="w-5 h-5" style={{ color: provider.color }} />
                   </div>
                 </div>
-                <div className="text-4xl font-bold text-gray-900 mb-2">
+                <div className="text-4xl font-bold text-ink mb-2">
                   ${calculateMonthlyCost(provider, storageSize).toFixed(2)}
                 </div>
-                <p className="text-sm text-gray-600">{text.saving.calculator.perMonth} • {storageSize} GB</p>
+                <p className="text-sm text-ink-soft">{text.saving.calculator.perMonth} • {storageSize} GB</p>
                 <div className="mt-4 p-3 bg-red-50 rounded-lg">
                   <p className="text-sm font-medium text-red-600">
                     ${calculateYearlyCost(provider, storageSize).toFixed(2)}/year
@@ -182,7 +182,7 @@ export function SavingsCalculator({text}: { text: any }) {
           </div>
 
           {/* Savings Block */}
-          <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl p-8 text-white shadow-lg">
+          <div className="bg-ink rounded-2xl p-8 text-white shadow-lg">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-3 bg-white/20 rounded-xl">
                 <TrendingUp className="w-6 h-6" />

@@ -1,323 +1,331 @@
-"use client"
+"use client";
 
-import { use, useEffect, useState } from "react"
-import Message from "../pop/message"
-import DropUpload from "./drop_upload"
-import Joyride, { type CallBackProps, STATUS } from "react-joyride"
-import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text"
-import { FaLightbulb } from "react-icons/fa6"
-import { uploadSteps } from "@/config/steps.tutorial"
-import { X } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { useEffect, useState } from "react";
+import Message from "../pop/message";
+import DropUpload from "./drop_upload";
+import Joyride, { type CallBackProps, STATUS } from "react-joyride";
+import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
+import { FaLightbulb } from "react-icons/fa6";
+import { uploadSteps } from "@/config/steps.tutorial";
+import { Check, CloudUpload, Loader2, X } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 const langTextMap = { en: enUpload, es: esUpload, ru: ruUpload, hi: hiUpload } as const;
 
 export default function Upload({
   uploadFile,
-  progress,
   result,
   setId,
-}: { uploadFile: (file: File, signal?: AbortSignal) => Promise<any>; progress: number; result: any; setId: any }) {
+}: {
+  uploadFile: (file: File, signal?: AbortSignal) => Promise<any>;
+  progress: number;
+  result: any;
+  setId: any;
+}) {
   const [queuedFiles, setQueuedFiles] = useState<
     Array<{
-      name: string
-      size: string
-      progress: number
-      abortController?: AbortController
-      id: string
+      name: string;
+      size: string;
+      progress: number;
+      abortController?: AbortController;
+      id: string;
     }>
-  >([])
-  const [success, setSuccess] = useState<boolean>(false)
+  >([]);
+  const [success, setSuccess] = useState<boolean>(false);
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enUpload;
-  const [runTutorial, setRunTutorial] = useState(false)
-  const [isClient, setIsClient] = useState(false)
-  const [stepIndex, setStepIndex] = useState(0)
-  const [drawerOpen, setDrawerOpen] = useState(true)
-  const [isMobile, setIsMobile] = useState(true)
+  const [runTutorial, setRunTutorial] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(true);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  useEffect(() => {
-    const tutorial = localStorage.getItem("tutorial")
+    const tutorial = localStorage.getItem("tutorial");
     if (tutorial) {
       try {
-        const tutorialObj = JSON.parse(tutorial)
+        const tutorialObj = JSON.parse(tutorial);
         if (!tutorialObj.upload) {
-          setRunTutorial(true)
-          localStorage.setItem("tutorial", JSON.stringify({ ...tutorialObj, upload: true }))
+          setRunTutorial(true);
+          localStorage.setItem("tutorial", JSON.stringify({ ...tutorialObj, upload: true }));
         }
       } catch (e) {
-        console.log("Error parsing tutorial data:", e)
+        console.log("Error parsing tutorial data:", e);
       }
     } else {
-      setRunTutorial(true)
-      localStorage.setItem("tutorial", JSON.stringify({ upload: false, dashboard: false, trash: false, report: false }))
+      setRunTutorial(true);
+      localStorage.setItem(
+        "tutorial",
+        JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
+      );
     }
-  }, [])
+  }, []);
 
   const formatFileSize = (size: number) => {
-    if (size >= 1073741824) return (size / 1073741824).toFixed(2) + " GB"
-    else if (size >= 1048576) return (size / 1048576).toFixed(2) + " MB"
-    else if (size >= 1024) return (size / 1024).toFixed(2) + " KB"
-    else return size + " bytes"
-  }
-  
+    if (size >= 1073741824) return (size / 1073741824).toFixed(2) + " GB";
+    else if (size >= 1048576) return (size / 1048576).toFixed(2) + " MB";
+    else if (size >= 1024) return (size / 1024).toFixed(2) + " KB";
+    else return size + " bytes";
+  };
+
   const handleFileChange = async (data: any) => {
     if (data.files && data.files.length > 0) {
-      const isMultiple = data.files.length > 1
-      const filesArray = Array.from(data.files) as File[]
+      const isMultiple = data.files.length > 1;
+      const filesArray = Array.from(data.files) as File[];
       const newQueuedFiles = filesArray.map((file: File) => ({
         name: file.name,
         size: formatFileSize(file.size),
         progress: 0,
         abortController: new AbortController(),
         id: `${Date.now()}-${Math.random()}`,
-      }))
+      }));
 
-      setQueuedFiles((prev) => [...prev, ...newQueuedFiles])
+      setQueuedFiles((prev) => [...prev, ...newQueuedFiles]);
 
-      let completed = 0
-      let successCount = 0
+      let completed = 0;
+      let successCount = 0;
 
       for (let i = 0; i < filesArray.length; i++) {
-        const file = filesArray[i]
-        const queuedFile = newQueuedFiles[i]
-        const signal = queuedFile.abortController.signal
+        const file = filesArray[i];
+        const queuedFile = newQueuedFiles[i];
+        const signal = queuedFile.abortController.signal;
 
-        if (signal.aborted) continue
+        if (signal.aborted) continue;
 
         const updateProgress = (progress: number) => {
           setQueuedFiles((prev) =>
             prev.map((qFile) =>
               qFile.id === queuedFile.id ? { ...qFile, progress } : qFile
             )
-          )
-        }
+          );
+        };
 
         try {
-          updateProgress(0)
-          const dataRes = await uploadFile(file, signal)
+          updateProgress(0);
+          const dataRes = await uploadFile(file, signal);
 
-          if (signal.aborted) continue
+          if (signal.aborted) continue;
 
-          updateProgress(100)
+          updateProgress(100);
 
           if (dataRes.success) {
-            successCount++
-            setStepIndex(4)
+            successCount++;
+            setStepIndex(4);
             setTimeout(() => {
               setQueuedFiles((prev) =>
                 prev.filter((qFile) => qFile.id !== queuedFile.id)
-              )
-            }, 1000)
+              );
+            }, 1000);
           } else {
-            throw new Error("Upload failed")
+            throw new Error("Upload failed");
           }
-        } catch (error) {
+        } catch {
           setTimeout(() => {
             setQueuedFiles((prev) =>
               prev.filter((qFile) => qFile.id !== queuedFile.id)
-            )
-          }, 3000)
+            );
+          }, 3000);
         } finally {
-          completed++
+          completed++;
 
           if (!isMultiple && successCount === 1) {
-            setSuccess(true)
-            setTimeout(() => setSuccess(false), 2000)
+            setSuccess(true);
+            setTimeout(() => setSuccess(false), 2000);
           }
 
           if (isMultiple && completed === filesArray.length) {
             if (successCount === filesArray.length) {
-              setSuccess(true)
-              setTimeout(() => setSuccess(false), 2000)
+              setSuccess(true);
+              setTimeout(() => setSuccess(false), 2000);
             }
           }
         }
       }
     }
-  }
+  };
 
   const handleJoyrideCallback = (data: CallBackProps) => {
-    const { status, index, type }: any = data
-    const finished = [STATUS.FINISHED, STATUS.SKIPPED].includes(status)
+    const { status, index, type }: any = data;
+    const finished = [STATUS.FINISHED, STATUS.SKIPPED].includes(status);
     if (finished) {
-      setRunTutorial(false)
-      setStepIndex(0)
+      setRunTutorial(false);
+      setStepIndex(0);
     } else {
-      setStepIndex(index + (type === "step:after" ? 1 : 0))
+      setStepIndex(index + (type === "step:after" ? 1 : 0));
     }
-  }
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDrawerOpen(false)
-    }, 10000)
-    return () => clearTimeout(timer)
-  }, [])
+  };
 
   useEffect(() => {
     if (drawerOpen) {
-      const timer = setTimeout(() => {
-        setDrawerOpen(false)
-      }, 10000)
-      return () => clearTimeout(timer)
+      const timer = setTimeout(() => setDrawerOpen(false), 10000);
+      return () => clearTimeout(timer);
     }
-  }, [drawerOpen])
+  }, [drawerOpen]);
 
   const cancelUpload = (fileId: string) => {
     setQueuedFiles((prev) => {
       const updatedFiles = prev.map((file) => {
         if (file.id === fileId && file.abortController) {
-          file.abortController.abort()
-          return file
+          file.abortController.abort();
+          return file;
         }
-        return file
-      })
-      // Remove the cancelled file after a brief delay
+        return file;
+      });
       setTimeout(() => {
-        setQueuedFiles((current) => current.filter((file) => file.id !== fileId))
-      }, 500)
-      return updatedFiles
-    })
-  }
+        setQueuedFiles((current) => current.filter((file) => file.id !== fileId));
+      }, 500);
+      return updatedFiles;
+    });
+  };
 
   return (
     <>
       {isClient && (
-        <Joyride steps={uploadSteps} continuous showSkipButton scrollToFirstStep showProgress run={runTutorial} stepIndex={stepIndex} 
-          callback={handleJoyrideCallback} styles={{ options: { primaryColor: "#3b82f6", zIndex: 10000 } }}
+        <Joyride
+          steps={uploadSteps}
+          continuous
+          showSkipButton
+          scrollToFirstStep
+          showProgress
+          run={runTutorial}
+          stepIndex={stepIndex}
+          callback={handleJoyrideCallback}
+          styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
         />
       )}
 
       {!drawerOpen && (
-        <div className="fixed -mr-2 bottom-6 right-2 sm:bottom-6 sm:right-2 z-40 cursor-pointer group" onClick={() => setDrawerOpen(true)}>
-          <div className="w-7 h-16 bg-yellow-500 rounded-l-full shadow-lg flex items-center justify-center hover:bg-yellow-600 transition-colors">
-            <FaLightbulb className="text-white w-5 h-5 pl-1 group-hover:animate-pulse" />
+        <div
+          className="group fixed bottom-6 right-2 z-40 -mr-2 cursor-pointer sm:right-2"
+          onClick={() => setDrawerOpen(true)}
+        >
+          <div className="flex h-16 w-7 items-center justify-center rounded-l-full bg-amberAccent text-ink shadow-lg transition-colors hover:bg-amberAccent/80">
+            <FaLightbulb className="h-5 w-5 pl-1 group-hover:animate-pulse" />
           </div>
         </div>
       )}
 
-      <div className={`fixed bottom-6 transition-all duration-500 ease-in-out z-40 ${ drawerOpen ? 'right-6 sm:right-10' : '-right-full'}`}>
-        <button className="bg-yellow-500 border-yellow-500 text-white px-4 py-4 rounded-full shadow-xl shadow-yellow-400/60 flex items-center group" onClick={() => setRunTutorial(true)}>
-          <FaLightbulb className="w-5 h-5 inline-block" />
-          <span className="hidden sm:block ml-2 transition-opacity duration-200 font-semibold whitespace-nowrap">
+      <div
+        className={`fixed bottom-6 z-40 transition-all duration-500 ease-in-out ${
+          drawerOpen ? "right-6 sm:right-10" : "-right-full"
+        }`}
+      >
+        <button
+          className="group flex items-center rounded-full border border-amberAccent bg-amberAccent px-4 py-4 text-ink shadow-xl shadow-amberAccent/30"
+          onClick={() => setRunTutorial(true)}
+        >
+          <FaLightbulb className="h-5 w-5" />
+          <span className="ml-2 hidden whitespace-nowrap font-semibold sm:block">
             Tutorial
           </span>
         </button>
       </div>
 
-
       <DropUpload uploadFile={handleFileChange} />
-      {success && <Message message={`Successfully uploaded the image..`} color={1} />}
+      {success && <Message message="Successfully uploaded the image." color={1} />}
 
-      <div className="p-2 sm:p-4 md:p-6 lg:p-8 pb-1 flex items-center justify-center w-full min-h-80 lg:min-h-[80vh]">
-        <div className="w-full max-w-4xl mx-auto p-3 sm:p-4 md:p-5 lg:p-6 pb-1 shadow-md bg-white rounded-lg">
-          <div className="p-3 sm:p-4 md:p-5">
-            <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-blue-500 mb-3 sm:mb-4 lg:mb-5">
-              {data.main["title"]}
-            </h2>
-
-            <div className="flex flex-col space-y-3 sm:space-y-4 md:space-y-5 upload-zone">
-              <div className="border-2 border-dashed border-gray-300 p-4 sm:p-5 md:p-6 rounded-md cursor-pointer" onClick={() => document.getElementById("file")?.click()}>
-                <div className="flex flex-col items-center justify-center">
-                  <img draggable={false} src="assets/icons/upload.webp" alt="upload" className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 mb-4" />
-                  <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-2">{data.main["desc"]}.</p>
-                  <p className="text-sm sm:text-base lg:text-lg text-blue-500 cursor-pointer">
-                    {data.main["browser"][0]} <span className="font-semibold">{data.main["browser"][1]}</span>
-                  </p>
-                  <input id="file" name="file" type="file" className="hidden" accept="image/*" onChange={(e: any) => handleFileChange(e.target)} multiple required />
-                </div>
-              </div>
-
-              <div className="pt-3 sm:pt-4 md:pt-5">
-                <ul className="space-y-2 max-h-96 sm:max-h-72 pr-2 overflow-y-auto scrollbar">
-                  {queuedFiles.map((file, index) => (
-                    <li key={file.id} className="uploading-file bg-gray-50 p-2 sm:p-3 rounded-md flex items-center justify-between">
-                      <div className="flex items-center flex-1">
-                        <div className="bg-orange-100 p-2 rounded-md mr-2">
-                          <span className="text-orange-500 text-xs sm:text-sm">{file.name.split(".").pop()}</span>
-                        </div>
-                        <div className="flex flex-col w-full">
-                          <span id="filename" className="text-gray-700 font-medium text-sm sm:text-base">
-                            {file.name.length > (isMobile ? 10 : 40) ? file.name.substring(0, (isMobile ? 10 : 40)) + '...' : file.name}
-                            <button className="mt-1 ml-2 bg-blue-500 text-white uppercase px-2 rounded text-sm">
-                              {file.progress === 100 ? "Done" : "Wait.."}
-                            </button>
-                          </span>
-                          <span className="text-gray-500 text-xs sm:text-sm">{file.size}</span>
-                          <div id="progress" className="w-full bg-gray-200 rounded-full h-1.5 mt-1 pr-3">
-                            <div className="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style={{ width: `${file.progress}%` }}></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <div onClick={() => cancelUpload(file.id)}  className="relative cursor-pointer w-5 h-5">
-                          <div className="uploading absolute top-0 left-0 w-full h-full rounded-full border-2 hover:shadow-xl hover:shadow-red-400 hover:bg-red-500 hover:border-red-500 border-red-300 bg-red-50 flex items-center justify-center">
-                            <X className="w-5 h-5 text-red-500 hover:text-white" />
-                          </div>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-
-                  {result &&
-                    result.map((file: any, index: number) => (
-                      <li onClick={() => {
-                          setId(file["id"])
-                          setTimeout(() => setId(file["id"]), 0)
-                        }}
-                        key={`result-${index}`}
-                        className="uploaded-file bg-gray-50 p-2 sm:p-3 rounded-md flex items-center justify-between"
-                      >
-                        <div className="flex items-center">
-                          <div className="bg-orange-100 p-2 rounded-md mr-2">
-                            <span className="text-orange-500 text-xs sm:text-sm uppercase">
-                              {file.title.split(".").pop()}
-                            </span>
-                          </div>
-                          <div className="flex flex-col">
-                            <span className="text-gray-700 font-medium text-sm sm:text-base">
-                              {file.title.length > (isMobile ? 10 : 40) ? file.title.substring(0, (isMobile ? 10 : 40)) + '...' : file.title}
-                              <button className="mt-1 py-0 ml-2 bg-green-500 text-white uppercase px-2 rounded text-sm"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  setId(file["id"])
-                                  setTimeout(() => setId(file["id"]), 0)
-                                }}
-                              >
-                                Click Me
-                              </button>
-                            </span>
-                            <span className="text-gray-500 text-xs sm:text-sm">{formatFileSize(file.size)}</span>
-                          </div>
-                        </div>
-                        <div className="relative w-4 h-4">
-                          <div className="uploaded absolute top-0 left-0 w-full h-full rounded-full border-2 border-green-300 flex items-center justify-center">
-                            <div className="w-2 h-2 rounded-full bg-green-300"></div>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                </ul>
-              </div>
+      <div className="w-full">
+        <div className="app-card mx-auto w-full max-w-4xl p-4 sm:p-6">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+              <CloudUpload className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="text-lg font-semibold text-ink">{data.main["title"]}</h2>
+              <p className="mt-0.5 text-sm text-mutedInk">{data.main["desc"]}.</p>
             </div>
           </div>
+
+          <div
+            className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-cream/50 px-4 py-10 text-center transition-colors hover:border-leaf/50 hover:bg-cream"
+            onClick={() => document.getElementById("file")?.click()}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-leaf shadow-sm">
+              <CloudUpload className="h-7 w-7" />
+            </span>
+            <p className="mt-3 text-sm text-ink-soft">{data.main["desc"]}.</p>
+            <p className="mt-1 text-sm font-semibold text-leaf">
+              {data.main["browser"][0]} {data.main["browser"][1]}
+            </p>
+            <input
+              id="file"
+              name="file"
+              type="file"
+              className="hidden"
+              accept="image/*"
+              onChange={(e: any) => handleFileChange(e.target)}
+              multiple
+              required
+            />
+          </div>
+
+          {(queuedFiles.length > 0 || (result && result.length > 0)) && (
+            <ul className="mt-4 max-h-96 space-y-2 overflow-y-auto pr-1">
+              {queuedFiles.map((file) => (
+                <li
+                  key={file.id}
+                  className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amberAccent/20 text-[10px] font-bold uppercase text-amber-700">
+                    {file.name.split(".").pop()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-sm font-medium text-ink">{file.name}</span>
+                      <span className="shrink-0 text-[11px] font-semibold text-mutedInk">
+                        {file.progress === 100 ? "Done" : `${file.progress}%`}
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-cream">
+                      <div
+                        className="h-full rounded-full bg-leaf transition-all duration-300"
+                        style={{ width: `${file.progress}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-[11px] text-mutedInk">{file.size}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => cancelUpload(file.id)}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-red-50 hover:text-red-600"
+                    aria-label="Cancel upload"
+                  >
+                    {file.progress === 100 ? (
+                      <Check className="h-4 w-4 text-leaf" />
+                    ) : (
+                      <X className="h-4 w-4" />
+                    )}
+                  </button>
+                </li>
+              ))}
+
+              {result &&
+                result.map((file: any, index: number) => (
+                  <li
+                    key={`result-${index}`}
+                    onClick={() => setId(file["id"])}
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5 transition-colors hover:bg-cream/60"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-[10px] font-bold uppercase text-leaf">
+                      {file.title.split(".").pop()}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-ink">{file.title}</p>
+                      <p className="text-[11px] text-mutedInk">{formatFileSize(file.size)}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-leaf-soft px-2 py-1 text-[10px] font-semibold text-leaf">
+                      <Check className="h-3 w-3" />
+                      Done
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          )}
         </div>
       </div>
     </>
-  )
+  );
 }

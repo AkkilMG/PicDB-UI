@@ -77,32 +77,32 @@ export function GroupDashboard({
   }, [messages])
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="flex flex-col lg:flex-row h-screen">
+    <div>
+      <div className="flex flex-col gap-4 lg:flex-row">
         {/* Main Content */}
-        <main className="flex-1 flex flex-col">
+        <main className="flex min-w-0 flex-1 flex-col gap-4">
           {/* Header */}
           <GroupHeader data={data} groupDetails={{ ...(groupDetails || {}), name: groupName }} messageCount={messages.length}
             groupCode={groupCode} onBack={onBack} onSearch={handleSearch} onUploadClick={() => setShowUploader(true)} onLeaveGroup={onLeaveGroup}/>
 
           {/* Upload Section */}
           {showUploader && (
-            <div className="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-40 p-4">
-              <div className="bg-white rounded-lg shadow-lg w-full max-w-md sm:max-w-lg lg:max-w-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+            <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/30 p-4 backdrop-blur-sm">
+              <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-line bg-white p-4 shadow-xl sm:max-w-lg sm:p-6 lg:max-w-xl">
                 <GroupUploader data={data} onUpload={handleImageUpload} username={username} onClose={() => setShowUploader(false)} />
               </div>
             </div>
           )}
 
           {/* Images List */}
-          <div className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="flex-1">
             <GroupImageList data={data} messages={filteredMessages} username={username} onImageClick={setSelectedImage}
               onImageDelete={() => { {/*Refresh would happen through polling*/} }} />
           </div>
         </main>
 
         {/* Group Info Sidebar - Hidden on mobile */}
-        <aside className="hidden lg:block lg:w-80 bg-white border-l">
+        <aside className="hidden rounded-2xl border border-line bg-white lg:block lg:w-80">
           <GroupInfo data={data} groupDetails={{ ...(groupDetails || {}), name: groupName }} members={members} 
             onUpdateGroupName={handleUpdateGroupName} />
         </aside>

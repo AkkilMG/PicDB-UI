@@ -72,44 +72,46 @@ export function ReportsList() {
   return (
     <>
     {reportData && reportOpen && <ReportPopup isOpen={reportOpen} onClose={handleReportClose} data={reportData} closeReportById={closeReportById} /> }
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{t.reportList.contact}</TableHead>
-          <TableHead>{t.reportList.reportReason}</TableHead>
-          <TableHead className="text-right pr-5">{t.reportList.link}</TableHead>
-          <TableHead className="text-right pr-5">{t.reportList.action}</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody className="pb-4">
-        {reports.length > 0 ? reports.map((report: any, index: number) => (
-          <TableRow key={index} onClick={(e) => handleReportClick(report._id)}>
-            <TableCell className="font-medium"><a draggable={false} className="text-black" href={`mailto:${report.contact}`}>{report.contact}</a></TableCell>
-            <TableCell>
-              <div className="flex items-center gap-2">
-                <MdReportProblem className="h-4 w-4 text-muted-foreground" />
-                {report.report}
-              </div>
-            </TableCell>
-            <TableCell>
-            <a draggable={false}href={report.link} className="flex items-center gap-2 justify-end"><ExternalLink className="h-4 w-4 text-muted-foreground" />{t.reportList.link}</a>
-            </TableCell>
-            <TableCell className="text-right">
-              <Button onClick={(e) => closeReportById(report._id)} variant="ghost" size="sm" className="border border-red-500 bg-red-50 text-red-500 hover:bg-red-100">
-                <MdClose className="h-4 w-4" />
-                {t.reportList.close}
-              </Button>
-            </TableCell>
+    <div className="overflow-hidden rounded-2xl border border-line bg-white">
+      <Table>
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.reportList.contact}</TableHead>
+            <TableHead className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.reportList.reportReason}</TableHead>
+            <TableHead className="pr-5 text-right text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.reportList.link}</TableHead>
+            <TableHead className="pr-5 text-right text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.reportList.action}</TableHead>
           </TableRow>
-        )) : (
-            <TableRow>
-              <TableCell colSpan={4} className="text-center text-base pt-10">
-                {t.reportList.noReports}
+        </TableHeader>
+        <TableBody className="pb-4">
+          {reports.length > 0 ? reports.map((report: any, index: number) => (
+            <TableRow key={index} onClick={() => handleReportClick(report._id)} className="cursor-pointer border-line transition-colors hover:bg-cream/70">
+              <TableCell className="font-medium"><a draggable={false} className="text-ink hover:text-leaf" href={`mailto:${report.contact}`}>{report.contact}</a></TableCell>
+              <TableCell>
+                <div className="flex items-center gap-2 text-ink-soft">
+                  <MdReportProblem className="h-4 w-4 text-amberAccent" />
+                  {report.report}
+                </div>
+              </TableCell>
+              <TableCell>
+                <a draggable={false} href={report.link} className="flex items-center justify-end gap-2 text-ink-soft hover:text-leaf"><ExternalLink className="h-4 w-4" />{t.reportList.link}</a>
+              </TableCell>
+              <TableCell className="text-right">
+                <Button onClick={(e) => { e.stopPropagation(); closeReportById(report._id); }} variant="ghost" size="sm" className="border border-red-200 bg-red-50 text-red-600 hover:bg-red-100">
+                  <MdClose className="h-4 w-4" />
+                  {t.reportList.close}
+                </Button>
               </TableCell>
             </TableRow>
-        )}
-      </TableBody>
-    </Table>
+          )) : (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={4} className="py-10 text-center text-sm text-mutedInk">
+                  {t.reportList.noReports}
+                </TableCell>
+              </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </div>
     </>
   )
 }

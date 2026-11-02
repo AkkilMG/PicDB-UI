@@ -1,9 +1,8 @@
 "use client";
 
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import MainNotifyList from './notify';
-import AdminSidenav from '../sidenav';
 import { deleteNotification, getNotification } from '@/lib/notification';
 import NotificationPopup from '@/components/pop/notification';
 import { useLanguage } from '@/contexts/language-context';
@@ -14,20 +13,9 @@ const langTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as co
 
 
 export default function Notification() {
-  const [policy, setPolicy] = useState<boolean>(true);
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enAdmin;
-
-  useEffect(() => {
-      const policyAccepted = localStorage.getItem("policyAccepted") === "true";
-      if (!policyAccepted) {
-          setPolicy(false);
-      } else setPolicy(true)
-  }, []);
-  
-
   const [result, setResult] = useState<any[]>([]);
-  const [id, setId] = useState<string>('');
 
   async function fetchResult() {
     try {
@@ -49,8 +37,9 @@ export default function Notification() {
     try {
       var data = await deleteNotification(id);
       if (data.success) {
-        alert(t.notificationMain.deletedSuccess)
-      }else {
+        alert(t.notificationMain.deletedSuccess);
+        await fetchResult();
+      } else {
         console.log("Failed to fetch notifications:", data.message);
       }
     } catch (error) {
@@ -77,11 +66,17 @@ export default function Notification() {
   return (
     <>
     {notificationData && notificationOpen && <NotificationPopup isOpen={notificationOpen} onClose={handleNotificationClose} data={notificationData} /> }
-    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-      <AdminSidenav />
-      <main className="flex-1 p-4 md:p-8">
-        <MainNotifyList data={result} deleteList={deleteList} handleNotificationClick={handleNotificationClick} />
-      </main>
+    <div className="space-y-6">
+      <div>
+        <p className="app-label">Broadcasts</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          {t.notify.allNotification}
+        </h1>
+        <p className="mt-1 text-sm text-ink-soft">
+          Manage broadcast messages sent to PikDB users.
+        </p>
+      </div>
+      <MainNotifyList data={result} deleteList={deleteList} handleNotificationClick={handleNotificationClick} />
     </div>
     </>
   );

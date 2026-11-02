@@ -11,21 +11,21 @@ export default function AboutSection() {
   const { lang } = useLanguage();
   const data = (langTextMap[lang] ?? enHome).sections;
   return (
-    <div className="relative min-h-screen my-4 bg-white">
+    <div className="relative min-h-screen my-4 bg-cream">
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-2 lg:gap-16">
           <div className="relative lg:col-start-1">
-            <h2 className="text-5xl font-extrabold text-gray-900 tracking-tight mb-8 leading-tight">
+            <h2 className="text-5xl font-extrabold text-ink tracking-tight mb-8 leading-tight">
               {data[0]["title"][0]}
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">
+              <span className="text-leaf">
                 {" "}
                 {data[0]["title"][1]}
               </span>
               <br />
-              <span className="text-gray-900"> {data[0]["title"][2]}</span>
+              <span className="text-ink"> {data[0]["title"][2]}</span>
             </h2>
-            <p className="mt-6 text-xl text-gray-600 leading-relaxed">
+            <p className="mt-6 text-xl text-ink-soft leading-relaxed">
               {data[0]["description"]}
             </p>
           </div>
@@ -58,17 +58,17 @@ export default function AboutSection() {
             </div>
           </div>
           <div className="relative lg:col-start-2">
-            <h2 className="text-5xl font-extrabold text-gray-900 tracking-tight mb-8 leading-tight">
+            <h2 className="text-5xl font-extrabold text-ink tracking-tight mb-8 leading-tight">
               {data[1]["title"][0]}
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-green-600">
+              <span className="text-leaf">
                 {" "}
                 {data[1]["title"][1]}
               </span>
               <br />
-              <span className="text-gray-900"> {data[1]["title"][2]}</span>
+              <span className="text-ink"> {data[1]["title"][2]}</span>
             </h2>
-            <p className="mt-6 text-xl text-gray-600 leading-relaxed">
+            <p className="mt-6 text-xl text-ink-soft leading-relaxed">
               {data[1]["description"]}
             </p>
           </div>

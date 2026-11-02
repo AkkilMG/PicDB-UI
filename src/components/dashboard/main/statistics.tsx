@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
-import { useLibrary } from '@/contexts/library-context';
+import { useEffect, useState } from "react";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { useLibrary } from "@/contexts/library-context";
 
-const COLORS = ["#1C64F2", "#16BDCA", "#FDBA8C", "#E74694", "#A78BFA", "#FACC15"];
+const COLORS = ["#3F6B43", "#7DAE78", "#D6E88A", "#E7B75A", "#A8C3A0", "#5F7D5C"];
 
-export default function Statistics({text}: {text: any}) {
-
+export default function Statistics({ text }: { text: any }) {
   const { images } = useLibrary();
   const [data, setData] = useState<{ type: string; size: number }[]>([]);
   const [totalSize, setTotalSize] = useState(0);
@@ -15,7 +14,7 @@ export default function Statistics({text}: {text: any}) {
   useEffect(() => {
     const typeSizeMap: { [key: string]: number } = {};
     images.forEach((file) => {
-      const ext = file.type.split('/').pop() || 'unknown';
+      const ext = file.type.split("/").pop() || "unknown";
       if (!typeSizeMap[ext]) typeSizeMap[ext] = 0;
       typeSizeMap[ext] += file.size;
     });
@@ -26,69 +25,83 @@ export default function Statistics({text}: {text: any}) {
   }, [images]);
 
   const formatFileSize = (size: number) => {
-    if (size >= 1073741824) {
-        return ((size / 1073741824).toFixed(2) + ' GB');
-    } else if (size >= 1048576) {
-        return ((size / 1048576).toFixed(2) + ' MB');
-    } else if (size >= 1024) {
-        return ((size / 1024).toFixed(2) + ' KB');
-    } else {
-        return (size + ' bytes');
-    }
-  };
-  
-  const costFileSize = (size: any) => {
-    return Number((size / 1073741824)* 0.6).toFixed(4);
+    if (size >= 1073741824) return `${(size / 1073741824).toFixed(2)} GB`;
+    if (size >= 1048576) return `${(size / 1048576).toFixed(2)} MB`;
+    if (size >= 1024) return `${(size / 1024).toFixed(2)} KB`;
+    return `${size} bytes`;
   };
 
+  const costFileSize = (size: number) => Number((size / 1073741824) * 0.6).toFixed(4);
+
   const chartData = data.map((item) => ({
-    name: `${item.type.toUpperCase()} (${formatFileSize(item.size)})`,
+    name: item.type.toUpperCase(),
     value: +((item.size / totalSize) * 100).toFixed(2),
   }));
 
   return (
-    <>
-    { data.length > 0 && (<aside className="hidden statistics xl:block w-80 p-6 m-4 shadow-lg " style={{boxShadow: "-4px 0 6px -1px rgba(0, 0, 0, 0.1)"}}>
-      <h2 className="text-lg font-medium text-gray-800 mb-4">{text.statistics.title}</h2>
+    <aside className="hidden w-80 shrink-0 space-y-4 xl:block">
+      <div className="app-card p-5">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="app-label">Storage mix</p>
+            <h2 className="mt-1 text-base font-semibold text-ink">{text.statistics.title}</h2>
+          </div>
+          <span className="app-badge-accent">Live</span>
+        </div>
 
-      {/* Chart */}
-      <div className="w-full rounded-lg shadow-sm -mt-6">
-        <div className="py-6" id="image-storage-chart">
-          <ResponsiveContainer width="100%" height={320}>
+        <div className="mt-2" id="image-storage-chart">
+          <ResponsiveContainer width="100%" height={240}>
             <PieChart>
               <Pie
                 data={chartData}
                 cx="50%"
                 cy="50%"
-                innerRadius={80}
-                outerRadius={120}
-                paddingAngle={2}
+                innerRadius={62}
+                outerRadius={92}
+                paddingAngle={3}
                 dataKey="value"
-                label={({ name, value }) => `${value}%`}
+                stroke="none"
               >
                 {chartData.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => `${value}%`} />
-              <Legend />
+              <Tooltip
+                formatter={(value: number) => `${value}%`}
+                contentStyle={{
+                  borderRadius: 12,
+                  border: "1px solid #E3E8DE",
+                  fontSize: 12,
+                  color: "#1E241F",
+                }}
+              />
             </PieChart>
           </ResponsiveContainer>
         </div>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {chartData.map((item, index) => (
+            <span key={item.name} className="app-badge">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: COLORS[index % COLORS.length] }}
+              />
+              {item.name}
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* Storage info */}
-      <div className="flex justify-between items-center">
-      <div>
-        <p className="text-sm text-gray-600">{text.statistics.used}</p>
-        <p className="font-medium text-gray-800">{formatFileSize(totalSize)}</p>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="app-card p-4">
+          <p className="text-[11px] font-medium text-mutedInk">{text.statistics.used}</p>
+          <p className="mt-1 text-lg font-bold text-ink">{formatFileSize(totalSize)}</p>
+        </div>
+        <div className="app-card p-4">
+          <p className="text-[11px] font-medium text-mutedInk">{text.statistics.saved}</p>
+          <p className="mt-1 text-lg font-bold text-ink">${costFileSize(totalSize)}</p>
+        </div>
       </div>
-      <div>
-        <p className="text-sm text-gray-600">{text.statistics.saved}</p>
-        <p className="font-medium text-gray-800">{costFileSize(totalSize)}$</p>
-      </div>
-      </div>
-    </aside>)}
-    </>
+    </aside>
   );
 }

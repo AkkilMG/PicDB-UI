@@ -3,6 +3,8 @@
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { Loader2, Link2 } from "lucide-react";
+import AuthShell from "@/components/auth/auth-shell";
 
 function LinkDeviceContent() {
   const searchParams = useSearchParams();
@@ -39,39 +41,65 @@ function LinkDeviceContent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full bg-white shadow rounded-lg p-6 space-y-4">
-        <h1 className="text-xl font-semibold text-gray-900">Link this device</h1>
-        <p className="text-sm text-gray-600">
-          Use a one-time pairing token generated from your signed-in device.
-        </p>
+    <AuthShell
+      title="Link this device"
+      subtitle="Use a one-time pairing token generated from your signed-in device."
+      badge="Device pairing"
+    >
+      <div className="space-y-4 rounded-2xl border border-line bg-white p-5">
         {token ? (
-          <div className="text-xs break-all bg-gray-100 rounded p-2 text-gray-700">{token}</div>
+          <div className="break-all rounded-xl bg-cream px-3 py-2 text-xs text-ink-soft">{token}</div>
         ) : (
           <div className="text-sm text-red-600">No token provided.</div>
         )}
-        {error && <div className="text-sm text-red-600">{error}</div>}
-        {message && <div className="text-sm text-green-600">{message}</div>}
-        <div className="flex gap-2">
+
+        {error && (
+          <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+            {error}
+          </div>
+        )}
+        {message && (
+          <div className="rounded-xl border border-leaf/30 bg-leaf-soft px-3 py-2 text-xs text-leaf">
+            {message}
+          </div>
+        )}
+
+        <div className="flex flex-col gap-2 sm:flex-row">
           <button
             onClick={redeem}
             disabled={loading || !token}
-            className="px-4 py-2 text-sm rounded bg-blue-600 text-white disabled:opacity-50"
+            className="app-btn-primary flex-1"
           >
-            {loading ? "Linking..." : "Link device"}
+            {loading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Linking...
+              </>
+            ) : (
+              <>
+                <Link2 className="h-4 w-4" />
+                Link device
+              </>
+            )}
           </button>
-          <Link href="/dashboard" className="px-4 py-2 text-sm rounded border border-gray-300 text-gray-700">
+          <Link href="/dashboard" className="app-btn-ghost flex-1">
             Go to dashboard
           </Link>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }
 
 export default function LinkDevicePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-cream">
+          <Loader2 className="h-6 w-6 animate-spin text-leaf" />
+        </div>
+      }
+    >
       <LinkDeviceContent />
     </Suspense>
   );

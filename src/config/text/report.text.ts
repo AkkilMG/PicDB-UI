@@ -21,6 +21,20 @@ export const enReport = {
         link: "Link of the Image",
         reporting: "Reporting...",
         send: "Send Report",
+        selectPlaceholder: "Select report",
+        otherPlaceholder: "Describe the issue...",
+        contactPlaceholder: "contact@example.com",
+        linkPlaceholder: "Enter the link to the content",
+        invalidEmail: "Please enter a valid email address",
+        invalidLink: "Please enter a valid link",
+        errors: {
+            selectReport: "Please select a report",
+            invalidContact: "Please enter a valid contact email",
+            enterLink: "Please enter a link",
+            specifyReason: "Please specify the reason for reporting",
+            success: "Report sent successfully!",
+            failed: "Failed to send report. Please try again.",
+        },
     }
 }
 
@@ -45,6 +59,20 @@ export const esReport = {
         link: "Enlace de la Imagen",
         reporting: "Reportando...",
         send: "Enviar Reporte",
+        selectPlaceholder: "Seleccionar reporte",
+        otherPlaceholder: "Describe el problema...",
+        contactPlaceholder: "contacto@ejemplo.com",
+        linkPlaceholder: "Ingresa el enlace del contenido",
+        invalidEmail: "Por favor ingresa un correo válido",
+        invalidLink: "Por favor ingresa un enlace válido",
+        errors: {
+            selectReport: "Por favor selecciona un reporte",
+            invalidContact: "Por favor ingresa un correo de contacto válido",
+            enterLink: "Por favor ingresa un enlace",
+            specifyReason: "Por favor especifica el motivo del reporte",
+            success: "¡Reporte enviado exitosamente!",
+            failed: "No se pudo enviar el reporte. Inténtalo de nuevo.",
+        },
     }
 }
 
@@ -69,6 +97,20 @@ export const ruReport = {
         link: "Ссылка на изображение",
         reporting: "Отправка отчёта...",
         send: "Отправить отчёт",
+        selectPlaceholder: "Выберите отчёт",
+        otherPlaceholder: "Опишите проблему...",
+        contactPlaceholder: "contact@example.com",
+        linkPlaceholder: "Введите ссылку на контент",
+        invalidEmail: "Пожалуйста, введите корректный адрес эл. почты",
+        invalidLink: "Пожалуйста, введите корректную ссылку",
+        errors: {
+            selectReport: "Пожалуйста, выберите тип отчёта",
+            invalidContact: "Пожалуйста, введите корректный контактный email",
+            enterLink: "Пожалуйста, введите ссылку",
+            specifyReason: "Пожалуйста, укажите причину отчёта",
+            success: "Отчёт успешно отправлен!",
+            failed: "Не удалось отправить отчёт. Попробуйте снова.",
+        },
     }
 }
 
@@ -93,5 +135,19 @@ export const hiReport = {
         link: "छवि का लिंक",
         reporting: "रिपोर्टिंग...",
         send: "रिपोर्ट भेजें",
+        selectPlaceholder: "रिपोर्ट चुनें",
+        otherPlaceholder: "समस्या का वर्णन करें...",
+        contactPlaceholder: "contact@example.com",
+        linkPlaceholder: "सामग्री का लिंक दर्ज करें",
+        invalidEmail: "कृपया एक मान्य ईमेल दर्ज करें",
+        invalidLink: "कृपया एक मान्य लिंक दर्ज करें",
+        errors: {
+            selectReport: "कृपया एक रिपोर्ट चुनें",
+            invalidContact: "कृपया एक मान्य संपर्क ईमेल दर्ज करें",
+            enterLink: "कृपया एक लिंक दर्ज करें",
+            specifyReason: "कृपया रिपोर्ट करने का कारण निर्दिष्ट करें",
+            success: "रिपोर्ट सफलतापूर्वक भेजी गई!",
+            failed: "रिपोर्ट भेजने में विफल। कृपया पुनः प्रयास करें।",
+        },
     }
 }

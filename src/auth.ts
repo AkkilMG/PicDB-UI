@@ -66,7 +66,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!isOAuthProvider(provider)) return true;
 
       const email = normalizeEmail(user?.email);
-      if (!email) return "/auth/signin?error=EmailRequired";
+      if (!email) return "/signin?error=EmailRequired";
 
       const db = await getMongoClient();
       const existingUser = await db.collection("user").findOne({ email });
@@ -105,7 +105,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         callbackUrl,
       });
 
-      return `/auth/confirm-link?token=${encodeURIComponent(token)}`;
+      return `/confirm-link?token=${encodeURIComponent(token)}`;
     },
     async jwt(params) {
       const baseJwt = (authConfig.callbacks as any)?.jwt;

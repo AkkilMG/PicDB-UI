@@ -76,10 +76,10 @@ export default function EmailForm() {
   }
 
   return (
-    <Card className="shadow-lg bg-white border-slate-200 m-6">
+    <Card className="shadow-lg bg-white border-line m-6">
       <form onSubmit={handleSubmit}>
         <CardHeader className="border-b rounded-t-lg">
-          <h2 className="text-xl font-semibold text-slate-800">Report Now!</h2>
+          <h2 className="text-xl font-semibold text-ink">Report Now!</h2>
         </CardHeader>
 
         <CardContent className="space-y-6 pt-6">

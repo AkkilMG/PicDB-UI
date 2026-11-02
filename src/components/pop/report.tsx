@@ -40,13 +40,13 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
   
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="rounded-2xl border-line bg-cream sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Flag className="w-5 h-5 text-red-500" />
-            {t.title}
-          </DialogTitle>
-          <DialogDescription>{t.description}</DialogDescription>
+          <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-500">
+            <Flag className="h-5 w-5" />
+          </div>
+          <DialogTitle className="text-ink">{t.title}</DialogTitle>
+          <DialogDescription className="text-mutedInk">{t.description}</DialogDescription>
         </DialogHeader>
 
         <form className="space-y-4">
@@ -57,6 +57,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
               type="email"
               value={data.contact}
               readOnly={true}
+              className="border-line bg-white text-ink"
             />
           </div>
 
@@ -67,6 +68,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
               type="text"
               value={data.report}
               readOnly={true}
+              className="border-line bg-white text-ink"
             />
           </div>
 
@@ -85,19 +87,30 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
             >
               ID: {id}
               {copied && (
-              <span className="text-green-600" aria-label="Copied">
+              <span className="text-leaf" aria-label="Copied">
                 &#10003;
               </span>
               )}
             </Label>
-            <img src={data.link} alt="Report Image" width={250} className="w-full h-auto rounded-md object-cover"/>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={data.link} alt="Report Image" width={250} className="h-auto w-full rounded-xl border border-line object-cover" />
           </div>
 
           <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline"               onClick={(e) => onClose()} className="flex bg-blue-50 border border-blue-500 text-blue-500  items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onClose()}
+              className="flex items-center gap-2 border-line bg-white text-ink-soft hover:bg-cream hover:text-ink"
+            >
               {t.closePop}
             </Button>
-            <Button type="button" variant="outline" onClick={(e) => closeReportById(data._id)} className="flex bg-red-50 border border-red-500 text-red-500 items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => closeReportById(data._id)}
+              className="flex items-center gap-2 border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
+            >
               <X className="w-4 h-4" />
               {t.closeReport}
             </Button>

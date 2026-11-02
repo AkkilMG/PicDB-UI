@@ -15,7 +15,7 @@ export default function DropUpload({ uploadFile }: { uploadFile: (file: any) => 
         };
         const handleWindowDrop = async (event: any) => {
             setDragging(false);
-            await uploadFile(event.dataTransfer);
+            await uploadFile(event.dataTransfer?.files);
             event.preventDefault();
         };
 
@@ -28,7 +28,7 @@ export default function DropUpload({ uploadFile }: { uploadFile: (file: any) => 
         };
     }, []);
     return (
-        <div className={`fixed inset-0 z-50 ${dragging ? 'flex' : 'hidden'} items-center justify-center bg-gray-700 bg-opacity-50`}
+        <div className={`fixed inset-0 z-50 ${dragging ? 'flex' : 'hidden'} items-center justify-center bg-ink/40 backdrop-blur-sm`}
           onDragOver={(e) => {setDragging(true); e.preventDefault();}}
           onDragEnter={(e) => {setDragging(true); e.preventDefault();}}
           onDragLeave={(e) => {setDragging(false); e.preventDefault();}}
@@ -41,7 +41,7 @@ export default function DropUpload({ uploadFile }: { uploadFile: (file: any) => 
             <img draggable={false} src="assets/icons/corner.svg" style={{right: "34px", bottom: "34px", position: "absolute", transform: "rotate(180deg)"}} alt="corner" />
             
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white font-bold text-3xl">{data.drop}</span>
+              <span className="rounded-2xl bg-white px-6 py-3 text-3xl font-bold text-ink shadow-xl">{data.drop}</span>
             </div>
           </div>
         </div>

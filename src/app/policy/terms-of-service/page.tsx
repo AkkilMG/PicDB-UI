@@ -10,28 +10,28 @@ export default function TermsOfServicePage() {
     return (
         <div>
             <Header />
-            <div className="font-sans antialiased bg-white text-gray-900">
+            <div className="font-sans antialiased bg-cream text-ink">
                 <div className="max-w-4xl mx-auto px-4 py-10 sm:py-20">
                     
                     {/* Terms & Conditions Badge */}
                     <div className="text-center mb-6 sm:mb-12">
-                        <span className="inline-block bg-blue-100 text-blue-800 text-sm py-2 px-4 rounded-full font-medium">
+                        <span className="inline-block bg-leaf-soft text-leaf text-sm py-2 px-4 rounded-full font-medium">
                             Terms of Service
                         </span>
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-6">
+                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-ink mb-6">
                         Terms of Service for PikDB
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="text-gray-700 text-center mb-12">
+                    <p className="text-ink-soft text-center mb-12">
                         By using PikDB, you agree to the following terms and conditions.
                     </p>
 
                     {/* Updated Date */}
-                    <p className="text-xs font-semibold uppercase text-gray-500 mb-8">
+                    <p className="text-xs font-semibold uppercase text-mutedInk mb-8">
                         Updated July 21, 2025
                     </p>
 

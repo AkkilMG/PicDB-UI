@@ -1,158 +1,184 @@
 "use client";
+
 import { useState } from "react";
-import { enUpload, esUpload, hiUpload, ruUpload } from '@/config/text/upload.text';
-import {QRCodeSVG} from 'qrcode.react';
-import { useLanguage } from '@/contexts/language-context';
+import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
+import { QRCodeSVG } from "qrcode.react";
+import { useLanguage } from "@/contexts/language-context";
+import { Check, Copy, Download, ExternalLink, Eye, Share2, X } from "lucide-react";
 
 const langTextMap = { en: enUpload, es: esUpload, ru: ruUpload, hi: hiUpload } as const;
 
-interface UploadResultProps { view: string; link: string; title: string; close: {close: boolean, setClose: (v: boolean) => void};}
+interface UploadResultProps {
+  view: string;
+  link: string;
+  title: string;
+  close: { close: boolean; setClose: (v: boolean) => void };
+}
 
 export default function UploadResult({ view, link, title, close }: UploadResultProps) {
-    const { lang } = useLanguage();
-    const data = langTextMap[lang] ?? enUpload;
-    const [copiedDownload, setCopiedDownload] = useState(false);
-    const [copiedView, setCopiedView] = useState(false);
+  const { lang } = useLanguage();
+  const data = langTextMap[lang] ?? enUpload;
+  const [copiedDownload, setCopiedDownload] = useState(false);
+  const [copiedView, setCopiedView] = useState(false);
 
-    const handleCopyToClipboard = async (clip: string, isView: boolean) => {
-        try {
-            await navigator.clipboard.writeText(clip);
-            if (isView) {
-                setCopiedView(true);
-                setTimeout(() => setCopiedView(false), 1650);
-            } else {
-                setCopiedDownload(true);
-                setTimeout(() => setCopiedDownload(false), 1650);
-            }
-        } catch (error) {
-            console.log('Failed to copy to clipboard:', error);
-        }
+  const handleCopyToClipboard = async (clip: string, isView: boolean) => {
+    try {
+      await navigator.clipboard.writeText(clip);
+      if (isView) {
+        setCopiedView(true);
+        setTimeout(() => setCopiedView(false), 1650);
+      } else {
+        setCopiedDownload(true);
+        setTimeout(() => setCopiedDownload(false), 1650);
+      }
+    } catch (error) {
+      console.log("Failed to copy to clipboard:", error);
+    }
+  };
+
+  const handleShare = async (url: string) => {
+    const shareData = {
+      title: "PikDB",
+      text: data.share.message,
+      url: url,
     };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (error) {
+        console.log("Error sharing content:", error);
+      }
+    } else {
+      alert(data.share.notSupported);
+    }
+  };
 
-    const handleShare = async (url: string) => {
-        const shareData = {
-          title: "PikDB",
-          text: data.share.message,
-          url: url,
-        };
-        if (navigator.share) {
-          try { await navigator.share(shareData); } catch (error) { console.log("Error sharing content:", error); }
-        } else {
-          alert(data.share.notSupported);
-        }
-    };
+  const fileType = title.split(".").pop()?.toUpperCase() || "IMG";
 
-    return (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-            <div className="mx-auto max-w-7xl p-10">
-                <div className="flex items-center justify-center transition-all duration-300 ease-in-out">
-                    <div className="bg-white p-2 rounded-lg relative transform w-full">
-                        <div className="flex items-center justify-between p-4">
-                            <h2 className="text-xl font-semibold">{title.length > 50 ? title.substring(0, 50) + '...' : title} <button className='ml-2 bg-green-300 text-white uppercase px-2 rounded text-base'>{title.split('.').pop()}</button></h2>
-                            <button onClick={() => close.setClose(true)} className="text-red-500 hover:text-red-700">{data.close}</button>
-                        </div>
-                        <div className="bg-white w-full max-w-7xl relative transform transition-all duration-300 ease-in-out">
-                            <div className="flex">
-                                <div className="w-4/10 p-4 border border-gray-200 rounded-lg shadow-xl mr-2">
-                                    <h2 className="text-xl font-semibold mb-2">{data.downloads.title}</h2>
-                                    <p className="text-gray-500 text-sm mb-4">{data.downloads.description}</p>
-                                    <div className="mb-4">
-                                        <label className="text-gray-600 text-sm block mb-1">{data.downloads.link}</label>
-                                        <div className="flex border rounded-md border-gray-300">
-                                            <input type="text" value={link} className="flex-1 px-3 py-2 focus:outline-none text-gray-700" readOnly/>
-                                            <button onClick={() => handleCopyToClipboard(link, false)} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 focus:outline-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-6 h-6 text-grey-100"> 
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/>
-                                                </svg>
-                                            </button>
-                                            <button onClick={() => handleShare(link)} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 focus:outline-none">
-                                                <svg className="w-5 h-5 text-grey-100" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 483">
-                                                    <g><path d="M395.72,0c-48.204,0-87.281,39.078-87.281,87.281c0,2.036,0.164,4.03,0.309,6.029l-161.233,75.674 c-15.668-14.971-36.852-24.215-60.231-24.215c-48.204,0.001-87.282,39.079-87.282,87.282c0,48.204,39.078,87.281,87.281,87.281 c15.206,0,29.501-3.907,41.948-10.741l69.789,58.806c-3.056,8.896-4.789,18.396-4.789,28.322c0,48.204,39.078,87.281,87.281,87.281 c48.205,0,87.281-39.078,87.281-87.281s-39.077-87.281-87.281-87.281c-15.205,0-29.5,3.908-41.949,10.74l-69.788-58.805 c3.057-8.891,4.789-18.396,4.789-28.322c0-2.035-0.164-4.024-0.308-6.029l161.232-75.674c15.668,14.971,36.852,24.215,60.23,24.215 c48.203,0,87.281-39.078,87.281-87.281C482.999,39.079,443.923,0,395.72,0z"/></g>
-                                                </svg>
-                                            </button>
-                                            <button onClick={() => window.open(link, '_blank')} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 rounded-r-md focus:outline-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5 text-grey-100">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div className="relative w-fit mx-auto">
-                                        <div className="flex items-center mt-4">
-                                            <div className="flex-grow h-0.5 bg-gray-300"></div>
-                                            <span className="text-center text-sm text-gray-600 mb-2 mx-3">{data.scan}</span>
-                                            <div className="flex-grow h-0.5 bg-gray-300"></div>
-                                        </div>
-                                        <div className="flex flex-col items-center justify-center m-10 mb-5">
-                                            <div className="flex items-center justify-center border border-white rounded-md relative w-fit overflow-hidden p-5">
-                                                <div className="">
-                                                    <div className="absolute top-0 left-0 w-full h-full animate-pulse opacity-50"></div>
-                                                        {link && (
-                                                        <QRCodeSVG
-                                                            value={link}
-                                                            size={124}
-                                                            bgColor="#ffffff"
-                                                            fgColor="#000000"
-                                                            level="Q"
-                                                        />
-                                                        )}
-                                                        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                                                        <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-blue-400"></div>
-                                                        <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blue-400"></div>
-                                                        <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-blue-400"></div>
-                                                        <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-blue-400"></div>
-                                                    </div>
-                                                    <div className="absolute left-0 w-full h-full overflow-hidden">
-                                                        <div className="absolute top-1/2 left-0 w-full h-1 bg-blue-300 transform -translate-y-1/2">
-                                                            <div className="absolute w-full h-full bg-gradient-to-r from-transparent via-blue-400 to-transparent animate-scan "></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <p className="text-center text-sm text-gray-600 mt-2">{data.scan}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="w-6/10 p-4 border border-gray-200 rounded-lg shadow-xl">
-                                    <h2 className="text-xl font-semibold mb-2">{data.views.title}</h2>
-                                    <p className="text-gray-500 text-sm">{data.views.description}</p>
-                                    <div className="relative w-fit mx-auto mt-2 m-5">
-                                        <div className="flex items-center mt-4">
-                                            <div className="flex-grow h-0.5 bg-gray-300"></div>
-                                            <span className="text-center text-sm text-gray-600 mb-2 mx-3">{data.views.title}</span>
-                                            <div className="flex-grow h-0.5 bg-gray-300"></div>
-                                        </div>
-                                        <div className="flex items-center justify-center border border-grey-400 rounded-md relative w-fit overflow-hidden m-5 p-1">
-                                            { link && (<img draggable={false} src={link || "assets/icons/error.webp"} alt="Image" className="w-64 max-h-[50vh] object-cover"/>) }
-                                        </div>
-                                    </div>
-                                    <div className="mb-4">
-                                        <label className="text-gray-600 text-sm block mb-1">{data.views.link}</label>
-                                        <div className="flex border rounded-md border-gray-300">
-                                            <input type="text" value={view} className="flex-1 px-3 py-2 focus:outline-none text-gray-700" readOnly/>
-                                            <button onClick={() => handleCopyToClipboard(view, true)} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 focus:outline-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-6 h-6 text-grey-100"> 
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/>
-                                                </svg>
-                                            </button>
-                                            <button onClick={() => handleShare(view)} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 focus:outline-none">
-                                                <svg className="w-5 h-5 text-grey-100" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 483">
-                                                    <g><path d="M395.72,0c-48.204,0-87.281,39.078-87.281,87.281c0,2.036,0.164,4.03,0.309,6.029l-161.233,75.674 c-15.668-14.971-36.852-24.215-60.231-24.215c-48.204,0.001-87.282,39.079-87.282,87.282c0,48.204,39.078,87.281,87.281,87.281 c15.206,0,29.501-3.907,41.948-10.741l69.789,58.806c-3.056,8.896-4.789,18.396-4.789,28.322c0,48.204,39.078,87.281,87.281,87.281 c48.205,0,87.281-39.078,87.281-87.281s-39.077-87.281-87.281-87.281c-15.205,0-29.5,3.908-41.949,10.74l-69.788-58.805 c3.057-8.891,4.789-18.396,4.789-28.322c0-2.035-0.164-4.024-0.308-6.029l161.232-75.674c15.668,14.971,36.852,24.215,60.23,24.215 c48.203,0,87.281-39.078,87.281-87.281C482.999,39.079,443.923,0,395.72,0z"/></g>
-                                                </svg>
-                                            </button>
-                                            <button onClick={() => window.open(view, '_blank')} className="bg-gray-100 hover:bg-gray-200 px-2 py-2 border-l border-gray-300 text-gray-600 rounded-r-md focus:outline-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5 text-grey-100">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
+      <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-line bg-cream p-4 shadow-2xl sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+              <Check className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-semibold text-ink sm:text-lg" title={title}>
+                {title.length > 50 ? title.substring(0, 50) + "..." : title}
+              </h2>
+              <span className="mt-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mutedInk">
+                {fileType}
+              </span>
             </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => close.setClose(true)}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+            aria-label={data.close}
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
-    );
+
+        <div className="mt-5 grid gap-4 lg:grid-cols-2">
+          <section className="app-card p-4 sm:p-5">
+            <div className="flex items-center gap-2">
+              <Download className="h-4 w-4 text-leaf" />
+              <h3 className="text-sm font-semibold text-ink">{data.downloads.title}</h3>
+            </div>
+            <p className="mt-1 text-xs text-mutedInk">{data.downloads.description}</p>
+
+            <label className="app-label mt-4 block">{data.downloads.link}</label>
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+              <input
+                type="text"
+                value={link}
+                className="min-w-0 flex-1 bg-transparent px-2 text-xs text-ink outline-none"
+                readOnly
+              />
+              <button
+                type="button"
+                onClick={() => handleCopyToClipboard(link, false)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+                aria-label={data.copy}
+              >
+                {copiedDownload ? <Check className="h-4 w-4 text-leaf" /> : <Copy className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleShare(link)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+                aria-label={data.shareAction}
+              >
+                <Share2 className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => window.open(link, "_blank")}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+                aria-label={data.openDownload}
+              >
+                <ExternalLink className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 flex flex-col items-center">
+              <div className="rounded-2xl border border-line bg-white p-3">
+                {link && <QRCodeSVG value={link} size={140} level="Q" />}
+              </div>
+              <p className="mt-2 text-center text-xs text-mutedInk">{data.scan}</p>
+            </div>
+          </section>
+
+          <section className="app-card p-4 sm:p-5">
+            <div className="flex items-center gap-2">
+              <Eye className="h-4 w-4 text-leaf" />
+              <h3 className="text-sm font-semibold text-ink">{data.views.title}</h3>
+            </div>
+            <p className="mt-1 text-xs text-mutedInk">{data.views.description}</p>
+
+            <div className="mt-4 flex justify-center overflow-hidden rounded-xl border border-line bg-white p-2">
+              {link && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  draggable={false}
+                  src={link || "assets/icons/error.webp"}
+                  alt={title || "Preview"}
+                  className="max-h-56 w-full rounded-lg object-contain"
+                />
+              )}
+            </div>
+
+            <label className="app-label mt-4 block">{data.views.link}</label>
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+              <input
+                type="text"
+                value={view}
+                className="min-w-0 flex-1 bg-transparent px-2 text-xs text-ink outline-none"
+                readOnly
+              />
+              <button
+                type="button"
+                onClick={() => handleCopyToClipboard(view, true)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+                aria-label={data.copy}
+              >
+                {copiedView ? <Check className="h-4 w-4 text-leaf" /> : <Copy className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.open(view, "_blank")}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+                aria-label={data.openView}
+              >
+                <ExternalLink className="h-4 w-4" />
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
 }

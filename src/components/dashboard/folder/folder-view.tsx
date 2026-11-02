@@ -140,8 +140,8 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
   return (
     <div>
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-1 text-sm text-gray-500 mb-4 flex-wrap">
-        <Link href="/dashboard/folder" className="flex items-center gap-1 hover:text-gray-900">
+      <nav className="flex items-center gap-1 text-sm text-mutedInk mb-4 flex-wrap">
+        <Link href="/dashboard/folder" className="flex items-center gap-1 hover:text-ink">
           <HouseIcon className="h-4 w-4" />
           {fv.folders}
         </Link>
@@ -149,9 +149,9 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
           <React.Fragment key={seg.path}>
             <ChevronRight className="h-3 w-3" />
             {idx === segments.length - 1 ? (
-              <span className="text-gray-900 font-medium">{seg.name}</span>
+              <span className="text-ink font-medium">{seg.name}</span>
             ) : (
-              <Link href={`/dashboard/folder${seg.path.slice(2)}`} className="hover:text-gray-900">
+              <Link href={`/dashboard/folder${seg.path.slice(2)}`} className="hover:text-ink">
                 {seg.name}
               </Link>
             )}
@@ -161,8 +161,8 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
 
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6dbb64] to-emerald-500 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-leaf shadow-sm">
             <FolderIcon className="h-4 w-4 text-white" />
           </span>
           {displayName}
@@ -200,8 +200,8 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
       {foldersLoading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="relative h-24 overflow-hidden rounded-2xl border border-gray-100 bg-white">
-              <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-gray-100/80 to-transparent" />
+            <div key={i} className="relative h-24 overflow-hidden rounded-2xl border border-line/70 bg-white">
+              <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-line/80 to-transparent" />
             </div>
           ))}
         </div>
@@ -211,12 +211,12 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
             <div
               key={folder.path}
               style={{ animationDelay: `${index * 40}ms` }}
-              className="group cursor-pointer animate-[fadeInUp_0.4s_ease-out_both] rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#6dbb64]/50 hover:shadow-lg"
+              className="group cursor-pointer animate-[fadeInUp_0.4s_ease-out_both] rounded-2xl border border-line bg-white p-4 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-leaf/50 hover:shadow-lg"
               onClick={() => router.push(`/dashboard/folder${folder.path.slice(2)}`)}
             >
               <div className="flex items-start justify-between mb-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6dbb64]/10 transition-colors duration-300 group-hover:bg-[#6dbb64]/20">
-                  <FolderIcon className="h-5 w-5 text-[#6dbb64]" />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-leaf-soft transition-colors duration-300 group-hover:bg-leaf/15">
+                  <FolderIcon className="h-5 w-5 text-leaf" />
                 </span>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -253,16 +253,16 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
-              <h3 className="font-medium text-gray-800 truncate text-sm" title={folder.name}>
+              <h3 className="font-medium text-ink truncate text-sm" title={folder.name}>
                 {folder.name}
               </h3>
             </div>
           ))}
         </div>
       ) : (
-        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 p-4 text-sm text-gray-500">
+        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-dashed border-line bg-cream/60 p-4 text-sm text-mutedInk">
           <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
-            <FolderIcon className="h-5 w-5 text-gray-400" />
+            <FolderIcon className="h-5 w-5 text-line" />
           </span>
           {fv.noFolders}
         </div>
@@ -270,7 +270,7 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
 
       {/* Images in this folder */}
       {loading ? (
-        <div className="flex items-center justify-center py-16 text-gray-500">
+        <div className="flex items-center justify-center py-16 text-mutedInk">
           <Loader2 className="h-6 w-6 animate-spin mr-2" />
           {fv.loadingImages}
         </div>
@@ -288,7 +288,7 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
 
       {/* Image detail modal */}
       <Dialog open={!!detailId} onOpenChange={(open) => !open && setDetailId("")}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-3xl rounded-2xl border-line">
           {(() => {
             const img = images.find((i) => i.id === detailId);
             if (!img) return null;
@@ -303,7 +303,7 @@ export default function FolderView({ currentPath, text }: FolderViewProps) {
                 <img
                   src={img.link}
                   alt={img.title}
-                  className="max-h-[65vh] w-full object-contain bg-gray-50 rounded-lg"
+                  className="max-h-[65vh] w-full object-contain bg-cream rounded-lg"
                 />
               </div>
             );

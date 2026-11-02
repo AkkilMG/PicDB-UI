@@ -108,24 +108,24 @@ export default function Insights() {
   };
 
   const storageBreakdownData = analytics ? [
-    { name: 'Images', value: analytics.storageBreakdown.images, color: '#3b82f6' },
-    { name: 'Documents', value: analytics.storageBreakdown.documents, color: '#10b981' },
-    { name: 'Videos', value: analytics.storageBreakdown.videos, color: '#f59e0b' },
-    { name: 'Others', value: analytics.storageBreakdown.others, color: '#ef4444' }
+    { name: 'Images', value: analytics.storageBreakdown.images, color: '#5b8c3a' },
+    { name: 'Documents', value: analytics.storageBreakdown.documents, color: '#8fbf5a' },
+    { name: 'Videos', value: analytics.storageBreakdown.videos, color: '#f5a742' },
+    { name: 'Others', value: analytics.storageBreakdown.others, color: '#141414' }
   ].filter(item => item.value > 0) : [];
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-cream p-6">
         <div className="max-w-7xl mx-auto">
           <div className="animate-pulse">
-            <div className="h-8 bg-gray-200 rounded w-48 mb-6"></div>
+            <div className="h-8 bg-line rounded w-48 mb-6"></div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
+                <div key={i} className="h-32 bg-line rounded-lg"></div>
               ))}
             </div>
-            <div className="h-96 bg-gray-200 rounded-lg"></div>
+            <div className="h-96 bg-line rounded-lg"></div>
           </div>
         </div>
       </div>
@@ -134,11 +134,11 @@ export default function Insights() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-cream p-6">
         <div className="max-w-7xl mx-auto text-center">
           <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-            <h2 className="text-red-800 font-semibold mb-2">Error Loading Insights</h2>
-            <p className="text-red-600">{error}</p>
+            <h2 className="text-ink font-semibold mb-2">Error Loading Insights</h2>
+            <p className="text-ink-soft">{error}</p>
             <button
               onClick={fetchAnalytics}
               className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
@@ -153,11 +153,11 @@ export default function Insights() {
 
   if (!analytics) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-cream p-6">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
-            <h2 className="text-yellow-800 font-semibold mb-2">No Data Available</h2>
-            <p className="text-yellow-600">Start uploading files and creating groups to see your insights!</p>
+          <div className="bg-amberAccent/10 border border-amberAccent/30 rounded-lg p-6">
+            <h2 className="text-ink font-semibold mb-2">No Data Available</h2>
+            <p className="text-ink-soft">Start uploading files and creating groups to see your insights!</p>
           </div>
         </div>
       </div>
@@ -167,12 +167,12 @@ export default function Insights() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-cream p-6">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Insights & Analytics</h1>
-            <p className="text-gray-600">Detailed overview of your PikDB usage and activity</p>
+            <h1 className="text-3xl font-bold text-ink mb-2">Insights & Analytics</h1>
+            <p className="text-ink-soft">Detailed overview of your PikDB usage and activity</p>
           </div>
 
           {/* Overview Cards */}
@@ -264,9 +264,9 @@ export default function Insights() {
                           labelFormatter={(value) => formatDate(value)}
                           formatter={(value, name) => [value, name === 'files' ? 'Files' : name === 'groups' ? 'Groups' : 'Folders']}
                         />
-                        <Bar dataKey="files" fill="#3b82f6" name="files" />
-                        <Bar dataKey="groups" fill="#10b981" name="groups" />
-                        <Bar dataKey="folders" fill="#f59e0b" name="folders" />
+                        <Bar dataKey="files" fill="#5b8c3a" name="files" />
+                        <Bar dataKey="groups" fill="#8fbf5a" name="groups" />
+                        <Bar dataKey="folders" fill="#f5a742" name="folders" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -321,7 +321,7 @@ export default function Insights() {
                   <CardContent className="space-y-4">
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <ImageIcon className="h-8 w-8 text-blue-500" />
+                        <ImageIcon className="h-8 w-8 text-leaf" />
                         <div>
                           <p className="font-medium">Images</p>
                           <p className="text-sm text-muted-foreground">Photos and graphics</p>
@@ -332,7 +332,7 @@ export default function Insights() {
 
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <FileTextIcon className="h-8 w-8 text-green-500" />
+                        <FileTextIcon className="h-8 w-8 text-leaf" />
                         <div>
                           <p className="font-medium">Documents</p>
                           <p className="text-sm text-muted-foreground">PDFs and text files</p>
@@ -343,7 +343,7 @@ export default function Insights() {
 
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <VideoIcon className="h-8 w-8 text-orange-500" />
+                        <VideoIcon className="h-8 w-8 text-amberAccent" />
                         <div>
                           <p className="font-medium">Videos</p>
                           <p className="text-sm text-muted-foreground">Video files</p>
@@ -386,9 +386,9 @@ export default function Insights() {
                         <div key={activity.id} className="flex items-center justify-between p-4 border rounded-lg">
                           <div className="flex items-center gap-3">
                             {activity.type === 'group' ? (
-                              <UsersIcon className="h-8 w-8 text-blue-500" />
+                              <UsersIcon className="h-8 w-8 text-leaf" />
                             ) : (
-                              <FolderIcon className="h-8 w-8 text-green-500" />
+                              <FolderIcon className="h-8 w-8 text-leaf" />
                             )}
                             <div>
                               <p className="font-medium">{activity.name}</p>

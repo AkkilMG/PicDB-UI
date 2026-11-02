@@ -9,27 +9,27 @@ export default function CookiesPolicyPage() {
     return (
         <div>
             <Header />
-            <div className="font-sans antialiased bg-white text-gray-900">
+            <div className="font-sans antialiased bg-cream text-ink">
                 <div className="max-w-4xl mx-auto px-4 py-10 sm:py-20">
                     {/* Cookies Policy Badge */}
                     <div className="text-center mb-6 sm:mb-12">
-                        <span className="inline-block bg-green-100 text-green-800 text-sm py-2 px-4 rounded-full font-medium">
+                        <span className="inline-block bg-leaf-soft text-leaf text-sm py-2 px-4 rounded-full font-medium">
                             Cookies Policy
                         </span>
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-6">
+                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-ink mb-6">
                         How we use cookies at PikDB
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="text-gray-700 text-center mb-12">
+                    <p className="text-ink-soft text-center mb-12">
                         This Cookies Policy explains how PikDB uses cookies and similar tracking technologies to enhance user experience and functionality.
                     </p>
 
                     {/* Updated Date */}
-                    <p className="text-xs font-semibold uppercase text-gray-500 mb-8">
+                    <p className="text-xs font-semibold uppercase text-mutedInk mb-8">
                         Updated July 21, 2025
                     </p>
 
@@ -62,7 +62,7 @@ export default function CookiesPolicyPage() {
                         "Set preferences for certain websites."
                     ]} />
 
-                    <p className="text-gray-700 mb-8">
+                    <p className="text-ink-soft mb-8">
                         However, disabling cookies may impact the functionality of PikDB.
                     </p>
 

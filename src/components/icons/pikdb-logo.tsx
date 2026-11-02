@@ -39,7 +39,7 @@ export default function PikDBLogo({
       />
       <span
         className={`font-bold leading-none tracking-tight ${wordmarkSize(size)} ${
-          tone === "dark" ? "text-white" : "text-gray-900"
+          tone === "dark" ? "text-white" : "text-ink"
         }`}
       >
         PikDB

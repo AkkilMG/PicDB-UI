@@ -1,0 +1,140 @@
+"use client";
+
+import Link from "next/link";
+import { CloudUpload, Menu, Search, Send, Settings } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
+import {
+  enSideNav,
+  esSideNav,
+  hiSideNav,
+  ruSideNav,
+} from "@/config/text/sidenav.text";
+import { enAdmin, esAdmin, hiAdmin, ruAdmin } from "@/config/text/admin.text";
+import {
+  adminQuickLinks,
+  userQuickLinks,
+  type NavKey,
+} from "@/components/layout/nav-config";
+import NotificationBell from "@/components/notifications/notification-bell";
+import ProfileMenu from "@/components/layout/profile-menu";
+
+const userTextMap = { en: enSideNav, es: esSideNav, ru: ruSideNav, hi: hiSideNav } as const;
+const adminTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
+
+interface TopbarProps {
+  variant: "user" | "admin";
+  onMenuOpen: () => void;
+  search?: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+  };
+}
+
+export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
+  const { lang } = useLanguage();
+  const userText = userTextMap[lang] ?? enSideNav;
+  const adminText = (adminTextMap[lang] ?? enAdmin).sidenav;
+
+  const labels: Record<NavKey, string> = {
+    dashboard: userText.dashboard,
+    upload: userText.upload,
+    folders: userText.folders,
+    groupRoom: userText.groupRoom,
+    notifications: userText.notification,
+    favorite: userText.favorite,
+    trash: userText.trash,
+    report: variant === "admin" ? adminText.reports : userText.report,
+    testimonial: userText.giveTestimonial,
+    settings: userText.settings,
+    analysis: adminText.analysis,
+    reports: adminText.reports,
+    testimonials: adminText.testimonials,
+    developers: adminText.developers,
+    sendNotification: adminText.sendNotification,
+    registerAdmin: adminText.registerAdmin,
+  };
+
+  const quickLinks = (variant === "admin" ? adminQuickLinks : userQuickLinks).filter(
+    (item) => item.key !== "settings"
+  );
+  const settingsHref = variant === "admin" ? "/admin/settings" : "/dashboard/settings";
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-cream/90 backdrop-blur-md">
+      <div className="flex h-16 items-center gap-2 px-3 sm:px-5">
+        <button
+          type="button"
+          onClick={onMenuOpen}
+          className="rounded-xl border border-line bg-white p-2 text-ink-soft hover:text-ink lg:hidden"
+          aria-label={userText.openNavigation}
+        >
+          <Menu className="h-4 w-4" />
+        </button>
+
+        <Link href="/" className="mr-1 flex items-center gap-2 lg:hidden">
+          <span className="text-base font-bold tracking-tight text-ink">PikDB</span>
+        </Link>
+
+        {search ? (
+          <label className="relative flex min-w-0 flex-1 items-center md:max-w-sm lg:max-w-md">
+            <Search className="pointer-events-none absolute left-3 h-4 w-4 text-mutedInk" />
+            <input
+              value={search.value}
+              onChange={(event) => search.onChange(event.target.value)}
+              placeholder={search.placeholder || userText.quickSearch}
+              className="h-9 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[13px] text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-2 focus:ring-leaf/20"
+            />
+          </label>
+        ) : (
+          <div className="flex-1" />
+        )}
+
+        <nav className="ml-auto hidden items-center gap-1 md:flex">
+          {quickLinks.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                title={labels[item.key]}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-2.5 text-[11px] font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink xl:px-3"
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span className="hidden xl:inline">{labels[item.key]}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2 md:ml-1">
+          <NotificationBell variant={variant} />
+          <Link
+            href={settingsHref}
+            title={labels.settings}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+          >
+            <Settings className="h-4 w-4" />
+          </Link>
+
+          {variant === "user" ? (
+            <Link href="/upload" className="app-btn-accent hidden h-9 !py-0 sm:inline-flex">
+              <CloudUpload className="h-4 w-4" />
+              {userText.uploadAction}
+            </Link>
+          ) : (
+            <Link
+              href="/admin/notification/new"
+              className="app-btn-accent hidden h-9 !py-0 sm:inline-flex"
+            >
+              <Send className="h-4 w-4" />
+              {userText.sendNotificationAction}
+            </Link>
+          )}
+
+          <ProfileMenu variant={variant} />
+        </div>
+      </div>
+    </header>
+  );
+}

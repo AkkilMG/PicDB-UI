@@ -146,10 +146,10 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="text-center max-w-sm w-full">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-base sm:text-lg text-gray-600">{data.dashboard.loadingGroup}</p>
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="w-full max-w-sm text-center">
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-line border-t-leaf"></div>
+          <p className="mt-4 text-sm text-mutedInk">{data.dashboard.loadingGroup}</p>
         </div>
       </div>
     )
@@ -157,9 +157,9 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="text-center max-w-md w-full">
-          <p className="text-red-500 text-base sm:text-lg break-words">{error}</p>
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="w-full max-w-md rounded-2xl border border-red-200 bg-red-50 p-5 text-center">
+          <p className="break-words text-sm text-red-600">{error}</p>
         </div>
       </div>
     )

@@ -5,7 +5,6 @@ import type React from "react"
 import { useState } from "react"
 import { Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { sendNotification } from "@/lib/notification"
@@ -25,7 +24,6 @@ export default function MobileNotificationForm() {
     title: "",
     body: ""
   })
-  const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { lang } = useLanguage()
   const t = langTextMap[lang] ?? enAdmin
@@ -61,7 +59,6 @@ export default function MobileNotificationForm() {
         title: "",
         body: ""
       })
-      setIsEmailValid(null)
 
       var send = await sendNotification(formData)
       if (send.success) {
@@ -80,14 +77,16 @@ export default function MobileNotificationForm() {
   }
 
   return (
-    <Card className="shadow-lg bg-white border-slate-200 m-6">
+    <div className="app-card mx-4 my-4 overflow-hidden sm:mx-6 sm:my-6">
       <form onSubmit={handleSubmit}>
-        <CardHeader className="border-b rounded-t-lg">
-          <h2 className="text-xl font-semibold text-slate-800">{t.notificationForm.formTitle}</h2>
-        </CardHeader>
+        <div className="flex items-center gap-2 border-b border-line px-4 py-4">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+            <Send className="h-4 w-4" />
+          </span>
+          <h2 className="text-base font-semibold text-ink">{t.notificationForm.formTitle}</h2>
+        </div>
 
-        <CardContent className="space-y-6 pt-6">
-          {/* title */}
+        <div className="space-y-5 p-4">
           <div className="space-y-2">
             <Label htmlFor="title" className="text-sm font-medium">
               {t.notificationForm.titleLabel}
@@ -100,7 +99,6 @@ export default function MobileNotificationForm() {
               placeholder={t.notificationForm.titlePlaceholder}
             />
           </div>
-          {/* link */}
           <div className="space-y-2">
             <Label htmlFor="body" className="text-sm font-medium">
               {t.notificationForm.bodyLabel}
@@ -111,16 +109,17 @@ export default function MobileNotificationForm() {
               value={formData.body}
               onChange={handleChange}
               placeholder={t.notificationForm.bodyPlaceholder}
+              className="min-h-[110px] border-line bg-white"
             />
           </div>
-        </CardContent>
+        </div>
 
-        <CardFooter className="flex justify-end border-t p-6 text-lg rounded-b-lg">
-          <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white p-4" disabled={isSubmitting}>
+        <div className="flex justify-end border-t border-line px-4 py-4">
+          <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? (
               <>
                 <svg
-                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                  className="-ml-1 mr-2 h-4 w-4 animate-spin text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -141,8 +140,8 @@ export default function MobileNotificationForm() {
               </>
             )}
           </Button>
-        </CardFooter>
+        </div>
       </form>
-    </Card>
+    </div>
   )
 }

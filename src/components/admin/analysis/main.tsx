@@ -63,7 +63,7 @@ interface AnalyticsData {
   }
 }
 
-const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444"]
+const COLORS = ["#3F6B43", "#7DAE78", "#D6E88A", "#E7B75A"]
 
 export default function AnalysisMain() {
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null)
@@ -118,7 +118,7 @@ export default function AnalysisMain() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">{t.analysis.loading}</p>
+          <p className="text-ink-soft">{t.analysis.loading}</p>
         </div>
       </div>
     )
@@ -145,12 +145,12 @@ export default function AnalysisMain() {
   ]
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t.analysis.analyticsDashboard}</h1>
-          <p className="text-gray-600 mt-1">{t.analysis.overviewDesc}</p>
+          <h1 className="text-3xl font-bold text-ink">{t.analysis.analyticsDashboard}</h1>
+          <p className="text-ink-soft mt-1">{t.analysis.overviewDesc}</p>
         </div>
         <Button onClick={fetchAnalytics} variant="outline">
           <Activity className="h-4 w-4 mr-2" />
@@ -163,44 +163,44 @@ export default function AnalysisMain() {
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.analysis.totalGroups}</CardTitle>
-            <Users className="h-4 w-4 text-blue-600" />
+            <Users className="h-4 w-4 text-leaf" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{analytics.overview.totalGroups}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.analysis.activeGroupRooms}</p>
+            <div className="text-2xl font-bold text-leaf">{analytics.overview.totalGroups}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.analysis.activeGroupRooms}</p>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.analysis.totalFolders}</CardTitle>
-            <FolderIcon className="h-4 w-4 text-green-600" />
+            <FolderIcon className="h-4 w-4 text-leaf" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">{analytics.overview.totalFolders}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.analysis.organizedFolders}</p>
+            <div className="text-2xl font-bold text-leaf">{analytics.overview.totalFolders}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.analysis.organizedFolders}</p>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.analysis.totalFiles}</CardTitle>
-            <FileText className="h-4 w-4 text-orange-600" />
+            <FileText className="h-4 w-4 text-[#8a6a24]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-600">{analytics.overview.totalFiles}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.analysis.uploadedFiles}</p>
+            <div className="text-2xl font-bold text-[#8a6a24]">{analytics.overview.totalFiles}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.analysis.uploadedFiles}</p>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.analysis.messages}</CardTitle>
-            <MessageSquare className="h-4 w-4 text-purple-600" />
+            <MessageSquare className="h-4 w-4 text-ink-soft" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-600">{analytics.overview.totalMessages}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.analysis.groupMessages}</p>
+            <div className="text-2xl font-bold text-ink-soft">{analytics.overview.totalMessages}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.analysis.groupMessages}</p>
           </CardContent>
         </Card>
 
@@ -211,7 +211,7 @@ export default function AnalysisMain() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-red-600">{formatBytes(analytics.overview.totalStorage)}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.analysis.totalStorage}</p>
+            <p className="text-xs text-ink-soft mt-1">{t.analysis.totalStorage}</p>
           </CardContent>
         </Card>
       </div>
@@ -240,9 +240,9 @@ export default function AnalysisMain() {
                     name === "groups" ? t.analysis.groups : name === "folders" ? t.analysis.folders : t.analysis.files,
                   ]}
                 />
-                <Line type="monotone" dataKey="groups" stroke="#3b82f6" strokeWidth={2} />
-                <Line type="monotone" dataKey="folders" stroke="#10b981" strokeWidth={2} />
-                <Line type="monotone" dataKey="files" stroke="#f59e0b" strokeWidth={2} />
+                <Line type="monotone" dataKey="groups" stroke="#3F6B43" strokeWidth={2} />
+                <Line type="monotone" dataKey="folders" stroke="#7DAE78" strokeWidth={2} />
+                <Line type="monotone" dataKey="files" stroke="#E7B75A" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -293,22 +293,22 @@ export default function AnalysisMain() {
         <CardContent>
           <div className="space-y-4">
             {analytics.recentActivity.length === 0 ? (
-              <p className="text-gray-500 text-center py-4">{t.analysis.noRecentActivity}</p>
+              <p className="text-mutedInk text-center py-4">{t.analysis.noRecentActivity}</p>
             ) : (
               analytics.recentActivity.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="flex items-center justify-between p-3 bg-cream rounded-lg hover:bg-cream transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     {item.type === "group" ? (
-                      <Users className="h-5 w-5 text-blue-600" />
+                      <Users className="h-5 w-5 text-leaf" />
                     ) : (
-                      <FolderIcon className="h-5 w-5 text-green-600" />
+                      <FolderIcon className="h-5 w-5 text-leaf" />
                     )}
                     <div>
-                      <p className="font-medium text-gray-900">{item.name}</p>
-                      <p className="text-sm text-gray-600">
+                      <p className="font-medium text-ink">{item.name}</p>
+                      <p className="text-sm text-ink-soft">
                         {item.type === "group"
                           ? t.analysis.membersMessages
                               .replace("{members}", String(item.memberCount))
@@ -321,7 +321,7 @@ export default function AnalysisMain() {
                     <Badge variant={item.type === "group" ? "default" : "secondary"}>
                       {item.type === "group" ? t.analysis.group : t.analysis.folder}
                     </Badge>
-                    <p className="text-xs text-gray-500 mt-1">{new Date(item.lastActivity).toLocaleDateString()}</p>
+                    <p className="text-xs text-mutedInk mt-1">{new Date(item.lastActivity).toLocaleDateString()}</p>
                   </div>
                 </div>
               ))

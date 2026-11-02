@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Share2, Check, Copy } from "lucide-react"
 import {
@@ -23,7 +22,7 @@ interface ShareCodeProps {
   groupPassword?: string
 }
 
-export function ShareCode({ groupCode, groupPassword }: ShareCodeProps) {
+export function ShareCode({ groupCode }: ShareCodeProps) {
   const [copiedCode, setCopiedCode] = useState(false)
   const [open, setOpen] = useState(false)
   const { lang } = useLanguage();
@@ -38,68 +37,63 @@ export function ShareCode({ groupCode, groupPassword }: ShareCodeProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="px-2 sm:px-3 h-8 sm:h-9 border-gray-300 hover:border-blue-400 hover:bg-blue-50 transition-all duration-200">
-          <Share2 className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2 text-blue-600" />
-          <span className="hidden sm:inline text-sm">{t.extra.shareCode.shareAccess}</span>
-        </Button>
+        <button
+          type="button"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink sm:h-9 sm:px-3"
+        >
+          <Share2 className="h-3.5 w-3.5 text-leaf" />
+          <span className="hidden sm:inline">{t.extra.shareCode.shareAccess}</span>
+        </button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md mx-4 sm:mx-0 max-w-[calc(100vw-2rem)] rounded-xl">
+      <DialogContent className="mx-4 max-w-[calc(100vw-2rem)] rounded-2xl border-line bg-cream sm:mx-0 sm:max-w-md">
         <DialogHeader className="text-center sm:text-left">
-          <DialogTitle className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <DialogTitle className="text-lg font-semibold text-ink">
             {t.extra.shareCode.title}
           </DialogTitle>
-          <DialogDescription className="text-sm text-gray-600">
+          <DialogDescription className="text-xs text-mutedInk sm:text-sm">
             {t.extra.shareCode.description}
           </DialogDescription>
         </DialogHeader>
 
-        
-        <div className="space-y-4 mt-6">
-          <div className="relative">
-            {/* Creative Group Code Display */}
-            <div className="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-dashed border-blue-200 rounded-xl p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <div className="min-w-0 flex-1">
-                  <Label className="text-xs sm:text-sm font-medium text-blue-700 uppercase tracking-wide">
-                    {t.extra.shareCode.groupCode}
-                  </Label>
-                  <div className="mt-1 flex items-center gap-2">
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-gray-900 tracking-wider">
-                      {groupCode}
-                    </p>
-                  </div>
-                </div>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  onClick={handleCopyCode} 
-                  className="shrink-0 ml-3 h-10 w-10 rounded-full bg-white shadow-sm hover:shadow-md transition-all duration-200 hover:scale-105"
-                >
-                  {copiedCode ? (
-                    <Check className="h-4 w-4 text-green-600" />
-                  ) : (
-                    <Copy className="h-4 w-4 text-blue-600" />
-                  )}
-                </Button>
+        <div className="mt-4">
+          <div className="rounded-xl border border-dashed border-leaf/40 bg-leaf/[0.06] p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <Label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-leaf">
+                  {t.extra.shareCode.groupCode}
+                </Label>
+                <p className="mt-1 truncate font-mono text-xl font-bold tracking-wider text-ink sm:text-2xl">
+                  {groupCode}
+                </p>
               </div>
-              
-              {/* Mobile: Visual Feedback */}
-              {copiedCode && (
-                <div className="mt-2 text-center sm:text-left">
-                  <span className="inline-flex items-center gap-1 text-xs text-green-600 font-medium">
-                    <Check className="h-3 w-3" />
-                    {t.extra.shareCode.copied}
-                  </span>
-                </div>
-              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleCopyCode}
+                className="h-10 w-10 shrink-0 rounded-full border border-line bg-white text-ink-soft shadow-sm transition-colors hover:bg-cream hover:text-ink"
+                aria-label={t.extra.shareCode.groupCode}
+              >
+                {copiedCode ? (
+                  <Check className="h-4 w-4 text-leaf" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </Button>
             </div>
+
+            {copiedCode && (
+              <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-leaf">
+                <Check className="h-3 w-3" />
+                {t.extra.shareCode.copied}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Creative Help Text */}
-        <div className="mt-6 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-          <p className="text-xs sm:text-sm text-amber-800">
-            💡 <span className="font-medium">{t.extra.shareCode.tip}</span> {t.extra.shareCode.tipText}
+        <div className="mt-4 rounded-xl border border-amberAccent/30 bg-amberAccent/10 p-3">
+          <p className="text-xs text-ink-soft sm:text-sm">
+            <span className="font-semibold text-ink">{t.extra.shareCode.tip}</span>{" "}
+            {t.extra.shareCode.tipText}
           </p>
         </div>
       </DialogContent>

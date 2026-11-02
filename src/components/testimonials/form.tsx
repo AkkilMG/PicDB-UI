@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent } from "@/components/ui/card"
 import { AlertCircle, Check, Loader2, Sparkles, User, MapPin, Building2, Instagram, Palette } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { StarRating } from "./star"
@@ -46,7 +45,6 @@ export default function TestimonialForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [focusedField, setFocusedField] = useState<string | null>(null)
   const [showThankYou, setShowThankYou] = useState(false)
 
   const {
@@ -109,249 +107,185 @@ export default function TestimonialForm() {
 
   return (
     <>
-      <div className="space-y-8">
-        {/* Success/Error Alerts */}
-        <div className="space-y-4">
+      <div className="space-y-6">
+        <div className="space-y-3">
           {submitSuccess && (
-            <Alert className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200/50 backdrop-blur-sm shadow-lg animate-in slide-in-from-top-2 duration-500">
-              <div className="flex items-center space-x-2">
-                <div className="p-1 bg-green-100 rounded-full">
-                  <Check className="h-4 w-4 text-green-600" />
-                </div>
-                <AlertDescription className="text-green-800 font-medium">
-                  🎉 Thank you! Your testimonial has been submitted successfully.
+            <Alert className="border-leaf/30 bg-leaf/10">
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-leaf/15 text-leaf">
+                  <Check className="h-3.5 w-3.5" />
+                </span>
+                <AlertDescription className="font-medium text-ink">
+                  Thank you! Your testimonial has been submitted successfully.
                 </AlertDescription>
               </div>
             </Alert>
           )}
 
           {submitError && (
-            <Alert className="bg-gradient-to-r from-red-50 to-pink-50 border-red-200/50 backdrop-blur-sm shadow-lg animate-in slide-in-from-top-2 duration-500">
-              <div className="flex items-center space-x-2">
-                <div className="p-1 bg-red-100 rounded-full">
-                  <AlertCircle className="h-4 w-4 text-red-600" />
-                </div>
-                <AlertDescription className="text-red-800 font-medium">{submitError}</AlertDescription>
+            <Alert className="border-red-200 bg-red-50">
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red-100 text-red-600">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                </span>
+                <AlertDescription className="font-medium text-red-700">{submitError}</AlertDescription>
               </div>
             </Alert>
           )}
         </div>
 
-        {/* Main Form Card */}
-        <Card className="bg-white/70 backdrop-blur-xl border-white/20 shadow-2xl shadow-black/5 transition-all duration-500 hover:shadow-3xl hover:shadow-black/10">
-          <CardContent className="p-8 md:p-12">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
-              {/* Rating Section */}
-              <div className="text-center space-y-6 p-8 bg-gradient-to-br from-blue-50/50 to-purple-50/50 rounded-2xl border border-white/30">
-                <div className="flex items-center justify-center space-x-2">
-                  <Sparkles className="h-5 w-5 text-yellow-500" />
-                  <Label className="text-lg font-semibold text-gray-800">Rate Your Experience</Label>
-                  <Sparkles className="h-5 w-5 text-yellow-500" />
-                </div>
-
-                <Controller
-                  name="rating"
-                  control={control}
-                  render={({ field }) => <StarRating rating={field.value} onRatingChange={field.onChange} />}
-                />
-
-                <div className="text-sm text-gray-600 font-medium">
-                  {watchedRating === 5
-                    ? "🌟 Outstanding!"
-                    : watchedRating >= 4
-                      ? "😊 Great!"
-                      : watchedRating >= 3
-                        ? "👍 Good!"
-                        : watchedRating >= 2
-                          ? "😐 Okay"
-                          : "😞 Needs improvement"}
-                </div>
+        <div className="app-card p-5 sm:p-8 md:p-10">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            <div className="space-y-5 rounded-2xl border border-line bg-cream/70 p-5 text-center sm:p-8">
+              <div className="flex items-center justify-center gap-2">
+                <Sparkles className="h-4 w-4 text-amberAccent" />
+                <Label className="text-base font-semibold text-ink">Rate Your Experience</Label>
+                <Sparkles className="h-4 w-4 text-amberAccent" />
               </div>
 
-              {/* Feedback Section */}
-              <div className="space-y-4">
-                <Label htmlFor="quote" className="text-lg font-semibold text-gray-800 flex items-center space-x-2">
-                  <div className="p-1 bg-blue-100 rounded-lg">
-                    <Sparkles className="h-4 w-4 text-blue-600" />
-                  </div>
-                  <span>Share Your Story</span>
+              <Controller
+                name="rating"
+                control={control}
+                render={({ field }) => <StarRating rating={field.value} onRatingChange={field.onChange} />}
+              />
+
+              <div className="text-sm font-medium text-mutedInk">
+                {watchedRating === 5
+                  ? "Outstanding!"
+                  : watchedRating >= 4
+                    ? "Great!"
+                    : watchedRating >= 3
+                      ? "Good!"
+                      : watchedRating >= 2
+                        ? "Okay"
+                        : "Needs improvement"}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <Label htmlFor="quote" className="flex items-center gap-2 text-base font-semibold text-ink">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+                  <Sparkles className="h-3.5 w-3.5" />
+                </span>
+                <span>Share Your Story</span>
+              </Label>
+              <Textarea
+                id="quote"
+                placeholder="Tell us about your experience... (max 150 chars)"
+                maxLength={150}
+                className={`min-h-[140px] resize-none border-line bg-white text-ink placeholder:text-mutedInk ${errors.quote ? "border-red-400" : ""}`}
+                {...quoteProps}
+              />
+              {errors.quote && <p className="text-sm text-red-500">{errors.quote.message}</p>}
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <InputWithLabel
+                id="name"
+                label="Your Name"
+                icon={<User className="h-4 w-4" />}
+                error={errors.name}
+                fieldProps={nameProps}
+              />
+
+              <InputWithLabel
+                id="location"
+                label="Location"
+                icon={<MapPin className="h-4 w-4" />}
+                error={errors.location}
+                fieldProps={locationProps}
+              />
+
+              <InputWithLabel
+                id="company"
+                label="Company (optional)"
+                icon={<Building2 className="h-4 w-4" />}
+                fieldProps={companyProps}
+              />
+
+              <div className="space-y-2">
+                <Label htmlFor="username" className="flex items-center gap-2 text-sm font-medium text-ink">
+                  <Instagram className="h-4 w-4 text-mutedInk" />
+                  <span>
+                    Instagram <span className="text-xs text-mutedInk">(optional)</span>
+                  </span>
                 </Label>
-                <Textarea
-                  id="quote"
-                  placeholder="Tell us about your experience... (max 150 chars)"
-                  maxLength={150}
-                  className={`min-h-[140px] bg-white/50 backdrop-blur-sm border-2 transition-all duration-300 resize-none text-gray-700 placeholder:text-gray-400 ${
-                    focusedField === "quote"
-                      ? "border-blue-400 shadow-lg shadow-blue-400/20 bg-white/80"
-                      : "border-gray-200/50 hover:border-gray-300/70"
-                  } ${errors.quote ? "border-red-400" : ""}`}
-                  onFocus={() => setFocusedField("quote")}
-                  {...quoteProps}
-                  onBlur={(e) => {
-                    setFocusedField(null)
-                    quoteProps.onBlur(e)
-                  }}
-                />
-                {/* <Controller
-                  name="quote"
-                  control={control}
-                  rules={{ required: "Your feedback is required" }}
-                  render={({ field }) => (
-                    <Textarea
-                      {...field}
-                      id="quote"
-                      placeholder="Tell us about your experience... (max 150 chars)"
-                      maxLength={150}
-                      className={`...your styling...`}
-                      onFocus={() => setFocusedField("quote")}
-                      onBlur={(e) => {
-                        setFocusedField(null)
-                        field.onBlur()
-                      }}
-                    />
-                  )}
-                /> */}
-                {errors.quote && <p className="text-sm text-red-500 mt-2">{errors.quote.message}</p>}
-              </div>
-
-              {/* Grid Fields */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Name */}
-                <InputWithLabel
-                  id="name"
-                  label="Your Name"
-                  icon={<User />}
-                  error={errors.name}
-                  fieldProps={nameProps}
-                  setFocusedField={setFocusedField}
-                  focusedField={focusedField}
-                />
-
-                {/* Location */}
-                <InputWithLabel
-                  id="location"
-                  label="Location"
-                  icon={<MapPin />}
-                  error={errors.location}
-                  fieldProps={locationProps}
-                  setFocusedField={setFocusedField}
-                  focusedField={focusedField}
-                />
-
-                {/* Company */}
-                <InputWithLabel
-                  id="company"
-                  label="Company (optional)"
-                  icon={<Building2 />}
-                  fieldProps={companyProps}
-                  setFocusedField={setFocusedField}
-                  focusedField={focusedField}
-                />
-
-                {/* Username */}
-                <div className="space-y-3">
-                  <Label htmlFor="username" className="text-base font-medium text-gray-700 flex items-center space-x-2">
-                    <Instagram className="h-4 w-4 text-gray-500" />
-                    <span>
-                      Instagram <span className="text-gray-400 text-sm">(optional)</span>
-                    </span>
-                  </Label>
-                  <div className="flex">
-                    <span className="inline-flex items-center px-4 rounded-l-lg border-2 border-r-0 border-gray-200/50 bg-gray-50/50 text-gray-500 text-sm font-medium">
-                      @
-                    </span>
-                    <Input
-                      id="username"
-                      className={`rounded-l-none bg-white/50 backdrop-blur-sm border-2 transition-all duration-300 ${
-                        focusedField === "username"
-                          ? "border-blue-400 shadow-lg shadow-blue-400/20 bg-white/80"
-                          : "border-gray-200/50 hover:border-gray-300/70"
-                      }`}
-                      placeholder="username"
-                      onFocus={() => setFocusedField("username")}
-                      {...usernameProps}
-                      onBlur={(e) => {
-                        setFocusedField(null)
-                        usernameProps.onBlur(e)
-                      }}
-                    />
-                  </div>
+                <div className="flex">
+                  <span className="inline-flex items-center rounded-l-xl border border-r-0 border-line bg-cream px-3 text-sm font-medium text-mutedInk">
+                    @
+                  </span>
+                  <Input
+                    id="username"
+                    className="rounded-l-none border-line bg-white text-ink placeholder:text-mutedInk"
+                    placeholder="username"
+                    {...usernameProps}
+                  />
                 </div>
               </div>
+            </div>
 
-              {/* Logo & Color */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 bg-gradient-to-br from-gray-50/50 to-blue-50/50 rounded-2xl border border-white/30">
-                <InputWithLabel
-                  id="logo"
-                  label="Company Logo Name (optional)"
-                  icon={<Sparkles />}
-                  fieldProps={logoProps}
-                  setFocusedField={setFocusedField}
-                  focusedField={focusedField}
-                />
-                <div className="space-y-3">
-                  <Label
-                    htmlFor="logoColor"
-                    className="text-base font-medium text-gray-700 flex items-center space-x-2"
-                  >
-                    <Palette className="h-4 w-4 text-gray-500" />
-                    <span>Logo Color Theme</span>
-                  </Label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {colorOptions.map((color) => (
-                      <label key={color.value} className="cursor-pointer">
-                        <input type="radio" value={color.value} className="sr-only" {...register("logoColor")} />
-                        <div
-                          className={`w-full h-12 ${color.color} rounded-lg border-2 shadow-sm hover:shadow-md transition-all duration-200 hover:scale-105 flex items-center justify-center
-                          ${watch("logoColor") === color.value ? "border-black" : "border-white"}`}
-                        >
-                          <span className="text-white text-xs font-medium">{color.label.split(" ")[0]}</span>
-                        </div>
-                      </label>
-                    ))}
-                  </div>
+            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-line bg-cream/70 p-5 md:grid-cols-2">
+              <InputWithLabel
+                id="logo"
+                label="Company Logo Name (optional)"
+                icon={<Sparkles className="h-4 w-4" />}
+                fieldProps={logoProps}
+              />
+              <div className="space-y-2">
+                <Label htmlFor="logoColor" className="flex items-center gap-2 text-sm font-medium text-ink">
+                  <Palette className="h-4 w-4 text-mutedInk" />
+                  <span>Logo Color Theme</span>
+                </Label>
+                <div className="grid grid-cols-4 gap-2">
+                  {colorOptions.map((color) => (
+                    <label key={color.value} className="cursor-pointer">
+                      <input type="radio" value={color.value} className="sr-only" {...register("logoColor")} />
+                      <div
+                        className={`flex h-10 w-full items-center justify-center rounded-lg border-2 shadow-sm transition-all duration-200 hover:scale-105 ${color.color} ${
+                          watch("logoColor") === color.value ? "border-ink" : "border-white"
+                        }`}
+                      >
+                        <span className="text-[10px] font-medium text-white">{color.label.split(" ")[0]}</span>
+                      </div>
+                    </label>
+                  ))}
                 </div>
               </div>
+            </div>
 
-              {/* Submit */}
-              <div className="flex justify-center pt-6">
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-12 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-2xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-                >
-                  {isSubmitting ? (
-                    <div className="flex items-center space-x-3">
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                      <span>Submitting Your Story...</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center space-x-3">
-                      <Sparkles className="h-5 w-5" />
-                      <span>Share My Experience</span>
-                    </div>
-                  )}
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
+            <div className="flex justify-center pt-2">
+              <Button type="submit" disabled={isSubmitting} className="h-11 px-8 text-sm font-semibold">
+                {isSubmitting ? (
+                  <span className="flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Submitting Your Story...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <Sparkles className="h-4 w-4" />
+                    Share My Experience
+                  </span>
+                )}
+              </Button>
+            </div>
+          </form>
+        </div>
       </div>
       <AlertDialog open={showThankYou} onOpenChange={setShowThankYou}>
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-2xl border-line bg-cream">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-green-600">🎉 Thank you!</AlertDialogTitle>
-            <AlertDialogDescription className="text-gray-700">
+            <AlertDialogTitle className="text-leaf">Thank you!</AlertDialogTitle>
+            <AlertDialogDescription className="text-ink-soft">
               Thank you for sharing your experience with us.
               <br />
-              <span className="mt-2 block text-sm text-gray-500">
+              <span className="mt-2 block text-sm text-mutedInk">
                 Your feedback will be reviewed and showcased on our homepage.
               </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction
-              className="bg-green-50 border border-green-500 hover:bg-green-500 hover:text-white text-black transition-all duration-300 transform hover:scale-105"
+              className="bg-ink text-white transition-colors hover:bg-ink-soft"
               onClick={() => setShowThankYou(false)}
             >
               Okay
@@ -363,26 +297,17 @@ export default function TestimonialForm() {
   )
 }
 
-function InputWithLabel({ id, label, icon, error, fieldProps, setFocusedField, focusedField }: any) {
+function InputWithLabel({ id, label, icon, error, fieldProps }: any) {
   return (
-    <div className="space-y-3">
-      <Label htmlFor={id} className="text-base font-medium text-gray-700 flex items-center space-x-2">
-        {icon}
+    <div className="space-y-2">
+      <Label htmlFor={id} className="flex items-center gap-2 text-sm font-medium text-ink">
+        <span className="text-mutedInk">{icon}</span>
         <span>{label}</span>
       </Label>
       <Input
         id={id}
         placeholder={label}
-        className={`bg-white/50 backdrop-blur-sm border-2 transition-all duration-300 ${
-          focusedField === id
-            ? "border-blue-400 shadow-lg shadow-blue-400/20 bg-white/80"
-            : "border-gray-200/50 hover:border-gray-300/70"
-        } ${error ? "border-red-400" : ""}`}
-        onFocus={() => setFocusedField(id)}
-        onBlur={(e) => {
-          setFocusedField(null)
-          fieldProps.onBlur?.(e)
-        }}
+        className={`border-line bg-white text-ink placeholder:text-mutedInk ${error ? "border-red-400" : ""}`}
         {...fieldProps}
       />
       {error && <p className="text-sm text-red-500">{error.message}</p>}

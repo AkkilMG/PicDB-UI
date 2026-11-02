@@ -30,37 +30,33 @@ export default function QuotaBanner({ text }: { text?: any }) {
 
   return (
     <div
-      className={`mb-4 rounded-2xl border p-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300 ${
-        quotaExceeded ? "bg-red-50 border-red-200" : "bg-amber-50 border-amber-200"
+      className={`mb-4 animate-in fade-in slide-in-from-top-2 rounded-2xl border p-4 shadow-sm duration-300 ${
+        quotaExceeded ? "border-red-200 bg-red-50" : "border-amberAccent/40 bg-amberAccent/10"
       }`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="flex items-start gap-3 flex-1 min-w-0">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
           <span
             className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${
-              quotaExceeded ? "bg-red-100" : "bg-amber-100"
+              quotaExceeded ? "bg-red-100 text-red-600" : "bg-white text-amber-600"
             }`}
           >
-            <AlertTriangle className={`h-5 w-5 ${quotaExceeded ? "text-red-500" : "text-amber-500"}`} />
+            <AlertTriangle className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className={`text-sm font-semibold ${quotaExceeded ? "text-red-800" : "text-amber-800"}`}>
-              {quotaExceeded
-                ? q.reachedTitle
-                : q.approachingTitle}
+            <p className={`text-sm font-semibold ${quotaExceeded ? "text-red-800" : "text-ink"}`}>
+              {quotaExceeded ? q.reachedTitle : q.approachingTitle}
             </p>
-            <p className={`text-sm mt-0.5 ${quotaExceeded ? "text-red-700" : "text-amber-700"}`}>
-              {quotaExceeded
-                ? q.reachedBody
-                : q.approachingBody}{" "}
+            <p className={`mt-0.5 text-sm ${quotaExceeded ? "text-red-700" : "text-ink-soft"}`}>
+              {quotaExceeded ? q.reachedBody : q.approachingBody}{" "}
               <span className="font-medium">
                 {q.used} {formatSize(storageUsed)} / {formatSize(ANONYMOUS_STORAGE_LIMIT_BYTES)}
               </span>
             </p>
-            <div className="mt-2 h-2 w-full max-w-sm rounded-full bg-white/70 overflow-hidden">
+            <div className="mt-2 h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-white/80">
               <div
-                className={`h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r ${
-                  quotaExceeded ? "from-red-500 to-red-600" : "from-amber-400 to-amber-500"
+                className={`h-full rounded-full transition-all duration-500 ease-out ${
+                  quotaExceeded ? "bg-red-500" : "bg-amber-500"
                 }`}
                 style={{ width: `${pct}%` }}
               />
@@ -68,9 +64,9 @@ export default function QuotaBanner({ text }: { text?: any }) {
           </div>
         </div>
         <Link
-          href="/auth/signin"
-          className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white flex-shrink-0 shadow-sm transition-all duration-300 hover:shadow-md ${
-            quotaExceeded ? "bg-red-600 hover:bg-red-700" : "bg-[#6dbb64] hover:bg-[#7DAE78]"
+          href="/signin"
+          className={`inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors ${
+            quotaExceeded ? "bg-red-600 hover:bg-red-700" : "bg-ink hover:bg-ink/90"
           }`}
         >
           <LogIn className="h-4 w-4" />

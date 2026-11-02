@@ -9,9 +9,5 @@ export default async function NewNotificationPage() {
   if (!session || role !== "admin") {
     redirect("/admin");
   }
-  return (
-    <div className="h-screen">
-      <AdminNewNotification />
-    </div>
-    );
+  return <AdminNewNotification />;
 }

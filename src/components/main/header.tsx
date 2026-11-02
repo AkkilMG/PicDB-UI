@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
 import PikDBLogo from "@/components/icons/pikdb-logo";
 
@@ -15,7 +15,6 @@ const Language = [
 ];
 
 const Header = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const { lang, setLanguage } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -38,74 +37,56 @@ const Header = () => {
 
   return (
     <>
-      <nav className="sticky top-0 bg-black z-20">
-        <div className="container mx-auto flex justify-between items-center">
-          <div className="ml-8">
+      <nav className="sticky top-0 z-20 border-b border-line bg-cream/95 backdrop-blur">
+        <div className="container mx-auto flex items-center justify-between px-4">
+          <div>
             <Link href="/" aria-label="PikDB home">
-              <PikDBLogo tone="dark" size={48} priority />
+              <PikDBLogo tone="light" size={48} priority />
             </Link>
           </div>
-          <div className="mr-8 flex items-center space-x-4">
-            <Link
-              href={navHref}
-              className="border-2 text-white rounded-md py-1 px-4"
-            >
+          <div className="flex items-center gap-3">
+            <Link href={navHref} className="app-btn-ghost py-2">
               {navLabel}
             </Link>
             <button
-              className="ml-2 text-white inline-flex"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:text-ink"
               onClick={() => setDropdownOpen(!dropdownOpen)}
               type="button"
+              aria-label="Language and menu"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="3" cy="3" r="2.5" fill="currentColor" />
-                <circle cx="10" cy="3" r="2.5" fill="currentColor" />
-                <circle cx="17" cy="3" r="2.5" fill="currentColor" />
-                <circle cx="3" cy="10" r="2.5" fill="currentColor" />
-                <circle cx="10" cy="10" r="2.5" fill="currentColor" />
-                <circle cx="17" cy="10" r="2.5" fill="currentColor" />
-                <circle cx="3" cy="17" r="2.5" fill="currentColor" />
-                <circle cx="10" cy="17" r="2.5" fill="currentColor" />
-                <circle cx="17" cy="17" r="2.5" fill="currentColor" />
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="3" cy="3" r="2" fill="currentColor" />
+                <circle cx="10" cy="3" r="2" fill="currentColor" />
+                <circle cx="17" cy="3" r="2" fill="currentColor" />
+                <circle cx="3" cy="10" r="2" fill="currentColor" />
+                <circle cx="10" cy="10" r="2" fill="currentColor" />
+                <circle cx="17" cy="10" r="2" fill="currentColor" />
+                <circle cx="3" cy="17" r="2" fill="currentColor" />
+                <circle cx="10" cy="17" r="2" fill="currentColor" />
+                <circle cx="17" cy="17" r="2" fill="currentColor" />
               </svg>
             </button>
           </div>
         </div>
       </nav>
       <div
-        className={`fixed right-0 top-12 mt-9 md:mt-14 mr-9 md:mr-24 z-20 divide-y divide-gray-100 rounded-lg shadow-sm w-44 bg-gray-700 ${
+        className={`fixed right-0 top-12 z-20 mr-4 mt-9 w-52 divide-y divide-line rounded-xl border border-line bg-white shadow-sm md:mr-24 md:mt-14 ${
           dropdownOpen ? "" : "hidden"
         }`}
       >
-        <ul className="py-2 text-sm text-gray-200">
+        <ul className="py-2 text-sm text-ink-soft">
           <li>
-            <div className="flex justify-between items-center px-2 py-2">
+            <div className="flex items-center justify-between px-2 py-2">
               <button
                 onClick={() => changeLanguage(1)}
-                className="text-gray-200 hover:bg-gray-600 hover:text-white"
+                className="rounded-lg p-1 text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+                aria-label="Previous language"
               >
-                <Image
-                  src="/assets/icons/left_arrow.svg"
-                  alt="Previous language"
-                  width={24}
-                  height={24}
-                />
+                <Image src="/assets/icons/left_arrow.svg" alt="" width={24} height={24} />
               </button>
-              <span className="flex items-center font-semibold">
-                <Image
-                  src="/assets/icons/translation.svg"
-                  alt="Language"
-                  width={16}
-                  height={16}
-                  className="mr-2"
-                />{" "}
-                {Language[currentLang].name}{" "}
+              <span className="flex items-center font-semibold text-ink">
+                <Image src="/assets/icons/translation.svg" alt="" width={16} height={16} className="mr-2" />
+                {Language[currentLang].name}
                 <Image
                   src={Language[currentLang].icon}
                   alt={Language[currentLang].name}
@@ -116,14 +97,10 @@ const Header = () => {
               </span>
               <button
                 onClick={() => changeLanguage(0)}
-                className="text-gray-200 hover:bg-gray-600 hover:text-white"
+                className="rounded-lg p-1 text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+                aria-label="Next language"
               >
-                <Image
-                  src="/assets/icons/right_arrow.svg"
-                  alt="Next language"
-                  width={24}
-                  height={24}
-                />
+                <Image src="/assets/icons/right_arrow.svg" alt="" width={24} height={24} />
               </button>
             </div>
           </li>

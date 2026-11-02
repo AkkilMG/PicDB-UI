@@ -18,11 +18,11 @@ export function StarRating({ rating, size = "sm" }: StarRatingProps) {
         <Star
           key={star}
           className={`${sizeClasses[size]} ${
-            star <= rating ? "fill-yellow-400 text-yellow-400" : "fill-gray-200 text-gray-200"
+            star <= rating ? "fill-yellow-400 text-amberAccent" : "fill-gray-200 text-white/80"
           }`}
         />
       ))}
-      <span className="ml-1 text-sm font-medium text-gray-700">{rating}</span>
+      <span className="ml-1 text-sm font-medium text-ink-soft">{rating}</span>
     </div>
   )
 }

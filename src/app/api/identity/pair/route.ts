@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { token, expiresAt } = await generateDeviceToken(account._id.toString(), meta.ip);
-    const pairUrl = new URL("/auth/link-device", request.nextUrl.origin);
+    const pairUrl = new URL("/link-device", request.nextUrl.origin);
     pairUrl.searchParams.set("token", token);
 
     return NextResponse.json({

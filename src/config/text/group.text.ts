@@ -204,11 +204,22 @@ export const enGroup = {
         },
         groupUploader: {
             fileTooLarge: "File too large",
-            fileTooLargeDesc: "Please select an image under 60MB."
+            fileTooLargeDesc: "Please select an image under 60MB.",
+            successTitle: "Image uploaded successfully!",
+            successDescription: "{name} has been shared with the group.",
+            failedTitle: "Upload failed",
+            failedDescription: "There was an error uploading your image."
         },
         imageUploader: {
             fileTooLarge: "File too large",
-            fileTooLargeDesc: "Please select an image under 60MB."
+            fileTooLargeDesc: "Please select an image under 60MB.",
+            readyToSend: "Ready to send",
+            clickToSelect: "Click to select an image to share",
+            uploaded: "uploaded",
+            uploading: "Uploading...",
+            sendImage: "Send Image",
+            failedTitle: "Upload failed",
+            failedDescription: "There was an error uploading your image."
         },
         imageModal: {
             units: ["Bytes", "KB", "MB", "GB"],
@@ -459,11 +470,22 @@ export const esGroup = {
         },
         groupUploader: {
             fileTooLarge: "Archivo demasiado grande",
-            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB."
+            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB.",
+            successTitle: "¡Imagen subida exitosamente!",
+            successDescription: "{name} se ha compartido con el grupo.",
+            failedTitle: "Error al subir",
+            failedDescription: "Hubo un error al subir tu imagen."
         },
         imageUploader: {
             fileTooLarge: "Archivo demasiado grande",
-            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB."
+            fileTooLargeDesc: "Por favor selecciona una imagen menor a 60MB.",
+            readyToSend: "Listo para enviar",
+            clickToSelect: "Haz clic para seleccionar una imagen para compartir",
+            uploaded: "subido",
+            uploading: "Subiendo...",
+            sendImage: "Enviar Imagen",
+            failedTitle: "Error al subir",
+            failedDescription: "Hubo un error al subir tu imagen."
         },
         imageModal: {
             units: ["Bytes", "KB", "MB", "GB"],
@@ -714,11 +736,22 @@ export const ruGroup = {
         },
         groupUploader: {
             fileTooLarge: "Файл слишком большой",
-            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ."
+            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ.",
+            successTitle: "Изображение успешно загружено!",
+            successDescription: "{name} был опубликован в группе.",
+            failedTitle: "Ошибка загрузки",
+            failedDescription: "Произошла ошибка при загрузке изображения."
         },
         imageUploader: {
             fileTooLarge: "Файл слишком большой",
-            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ."
+            fileTooLargeDesc: "Пожалуйста, выберите изображение размером менее 60МБ.",
+            readyToSend: "Готово к отправке",
+            clickToSelect: "Нажмите, чтобы выбрать изображение для отправки",
+            uploaded: "загружено",
+            uploading: "Загрузка...",
+            sendImage: "Отправить Изображение",
+            failedTitle: "Ошибка загрузки",
+            failedDescription: "Произошла ошибка при загрузке изображения."
         },
         imageModal: {
             units: ["Байт", "КБ", "МБ", "ГБ"],
@@ -969,11 +1002,22 @@ export const hiGroup = {
         },
         groupUploader: {
             fileTooLarge: "फाइल बहुत बड़ी है",
-            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।"
+            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।",
+            successTitle: "छवि सफलतापूर्वक अपलोड हो गई!",
+            successDescription: "{name} को ग्रुप के साथ साझा कर दिया गया है।",
+            failedTitle: "अपलोड विफल",
+            failedDescription: "आपकी छवि अपलोड करने में त्रुटि हुई।"
         },
         imageUploader: {
             fileTooLarge: "फाइल बहुत बड़ी है",
-            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।"
+            fileTooLargeDesc: "कृपया 60MB से कम आकार की छवि चुनें।",
+            readyToSend: "भेजने के लिए तैयार",
+            clickToSelect: "साझा करने के लिए छवि चुनने हेतु क्लिक करें",
+            uploaded: "अपलोड किया गया",
+            uploading: "अपलोड हो रहा है...",
+            sendImage: "छवि भेजें",
+            failedTitle: "अपलोड विफल",
+            failedDescription: "आपकी छवि अपलोड करने में त्रुटि हुई।"
         },
         imageModal: {
             units: ["बाइट्स", "KB", "MB", "GB"],

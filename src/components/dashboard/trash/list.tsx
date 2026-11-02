@@ -11,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline"
 import { Dialog, Transition } from "@headlessui/react"
 import { useMediaQuery } from "@/hooks/use-media-query"
+import { cn } from "@/lib/utils"
 
 export default function MainDashboardList({ text, data, setId, deleteList, restoreItem}: { text: any; data: any; setId: any; deleteList: any; restoreItem?: any; }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -41,111 +42,106 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
   }
 
   const GridView = () => ( 
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-x-auto w-full max-h-60 sm:max-h-58 pr-2 overflow-y-auto mr-6 scrollbar" style={{ maxHeight: "calc(100vh - 250px)", overflowY: "auto" }}>
+    <div className="grid max-h-[calc(100vh-320px)] grid-cols-1 gap-3 overflow-y-auto p-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {data.length > 0 ? (
         data.map((file: any, index: number) => (
-          <div key={index} className="group relative bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition-all duration-200 cursor-pointer overflow-hidden" onClick={() => setId(file["id"])}>
-            <div className="aspect-square bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center relative overflow-hidden">
-              <div className="relative w-full h-full flex items-center justify-center">
-                {file.link ? (
-                  <>
-                    <img src={file.link} alt={file.title} style={{ display: "block" }} loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                      onLoad={e => {
-                        const icon = (e.target as HTMLImageElement).nextElementSibling as HTMLElement
-                        if (icon) icon.style.display = "none"
-                      }}
-                      onError={e => {
-                        (e.target as HTMLImageElement).style.display = "none"
-                        const icon = (e.target as HTMLImageElement).nextElementSibling as HTMLElement
-                        if (icon) icon.style.display = "block"
-                      }}
-                    />
-                    <ImageIcon className="h-12 w-12 text-blue-400 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-                  </>
-                ) : (
-                  <ImageIcon className="h-12 w-12 text-blue-400" />
-                )}
-              </div>
+          <div key={index} className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" onClick={() => setId(file["id"])}>
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-cream">
+              {file.link ? (
+                <>
+                  <img src={file.link} alt={file.title} style={{ display: "block" }} loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                    onLoad={e => {
+                      const icon = (e.target as HTMLImageElement).nextElementSibling as HTMLElement
+                      if (icon) icon.style.display = "none"
+                    }}
+                    onError={e => {
+                      (e.target as HTMLImageElement).style.display = "none"
+                      const icon = (e.target as HTMLImageElement).nextElementSibling as HTMLElement
+                      if (icon) icon.style.display = "block"
+                    }}
+                  />
+                  <ImageIcon className="pointer-events-none absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-line" />
+                </>
+              ) : (
+                <ImageIcon className="h-12 w-12 text-line" />
+              )}
 
-              {/* Overlay Actions */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <div className="absolute inset-0 flex items-center justify-center bg-ink/0 opacity-0 transition-all duration-200 group-hover:bg-ink/20 group-hover:opacity-100">
                 <div className="flex space-x-2">
                   {restoreItem && (
-                    <button onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" title={text.trash.restore}>
-                      <ArrowPathIcon className="h-4 w-4 text-green-600" />
+                    <button onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="rounded-full bg-white/90 p-2 text-leaf backdrop-blur-sm transition-colors hover:bg-white" title={text.trash.restore}>
+                      <ArrowPathIcon className="h-4 w-4" />
                     </button>
                   )}
-                  <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors" >
-                    <TrashIcon className="h-4 w-4 text-red-500" />
+                  <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="rounded-full bg-white/90 p-2 text-red-500 backdrop-blur-sm transition-colors hover:bg-white">
+                    <TrashIcon className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Favorite Badge */}
               {file.favorite && (
-                <div className="absolute top-2 right-2">
-                  <StarIcon className="h-5 w-5 fill-amber-400 stroke-amber-500" />
+                <div className="absolute right-2 top-2 rounded-full bg-white/90 p-1 backdrop-blur-sm">
+                  <StarIcon className="h-4 w-4 fill-amber-400 stroke-amber-500" />
                 </div>
               )}
             </div>
 
-            {/* File Info */}
             <div className="p-3">
-              <h3 className="font-medium text-gray-900 text-sm truncate mb-1">{file.title}</h3>
-              <div className="flex items-center justify-between text-xs text-gray-500">
-                <span className="uppercase font-medium">{file.type.split("/").pop()}</span>
+              <h3 className="mb-1 truncate text-sm font-medium text-ink">{file.title}</h3>
+              <div className="flex items-center justify-between text-[11px] text-mutedInk">
+                <span className="font-medium uppercase">{file.type.split("/").pop()}</span>
                 <span>{formatFileSize(file.size)}</span>
               </div>
             </div>
           </div>
         ))
       ) : (
-        <div className="col-span-full flex flex-col items-center justify-center py-12 text-gray-500">
-          <ImageIcon className="h-16 w-16 mb-4 text-gray-300" />
-          <p className="text-lg font-medium">{text.list.noImage}</p>
+        <div className="col-span-full flex flex-col items-center justify-center px-4 py-12 text-center text-mutedInk">
+          <ImageIcon className="mb-4 h-16 w-16 text-line" />
+          <p className="text-sm font-medium text-ink">{text.list.noImage}</p>
         </div>
       )}
     </div>
   )
 
   const ListView = () => (
-    <div className="overflow-x-auto w-full max-h-60 sm:max-h-72 pr-2 overflow-y-auto mr-1 scrollbar" style={{ maxHeight: "calc(100vh - 250px)", overflowY: "auto" }}>
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50 sticky top-0 z-10">
+    <div className="max-h-[calc(100vh-320px)] overflow-x-auto overflow-y-auto">
+      <table className="min-w-full divide-y divide-line">
+        <thead className="sticky top-0 z-10 bg-cream">
           <tr>
-            <th scope="col" className="px-1 xl:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"> 
+            <th scope="col" className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk xl:px-6"> 
               {text.list.name}
             </th>
-            <th scope="col" className="px-1 xl:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"> 
+            <th scope="col" className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk xl:px-6"> 
               {text.list.type}
             </th>
-            <th scope="col" className="px-1 xl:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"> 
+            <th scope="col" className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk xl:px-6"> 
               {text.list.fileSize}
             </th>
-            <th scope="col" className="relative px-1 xl:px-6 py-3"> <span className="sr-only">{text.list.edit}</span>
+            <th scope="col" className="relative px-3 py-3 xl:px-6"> <span className="sr-only">{text.list.edit}</span>
             </th>
             {restoreItem && (
-              <th scope="col" className="relative px-1 xl:px-6 py-3">
+              <th scope="col" className="relative px-3 py-3 xl:px-6">
                 <span className="sr-only">{text.trash.restore}</span>
               </th>
             )}
           </tr>
         </thead>
-        <tbody className="cursor-pointer bg-white divide-y divide-gray-300">
+        <tbody className="cursor-pointer divide-y divide-line bg-white">
           {data.length > 0 ? (
             data.map((file: any, index: number) => (
-              <tr key={index} onClick={() => setId(file["id"])} className="hover:bg-gray-50 transition-colors">
-                <td className="px-1 xl:px-6 py-4 whitespace-nowrap">
+              <tr key={index} onClick={() => setId(file["id"])} className="transition-colors hover:bg-cream/70">
+                <td className="whitespace-nowrap px-3 py-3 xl:px-6">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 h-8 w-8 mr-3"> {file.link ? (
-                        <img src={file.link} alt={file.title} className="h-8 w-8 rounded object-cover" />
+                    <div className="mr-3 h-8 w-8 shrink-0"> {file.link ? (
+                        <img src={file.link} alt={file.title} className="h-8 w-8 rounded-lg object-cover" />
                       ) : (
-                        <ImageIcon className="h-8 w-8 text-blue-500" />
+                        <ImageIcon className="h-8 w-8 text-line" />
                       )}
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-ink">
                         {file.title.length > (isMobile ? 10 : 30)
                           ? file.title.substring(0, isMobile ? 10 : 30) + "..."
                           : file.title}
@@ -153,20 +149,20 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
                     </div>
                   </div>
                 </td>
-                <td className="px-1 xl:px-6 py-4 whitespace-nowrap text-sm text-gray-500 uppercase">
+                <td className="whitespace-nowrap px-3 py-3 text-xs uppercase text-mutedInk xl:px-6">
                   {file.type.split("/").pop()}
                 </td>
-                <td className="px-1 xl:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="whitespace-nowrap px-3 py-3 text-sm text-mutedInk xl:px-6">
                   {formatFileSize(file.size)}
                 </td>
-                <td onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="pl-1 pr-14- py-4 whitespace-nowrap text-right text-sm font-medium" >
-                  <button className="text-red-500 hover:text-red-700 p-1 rounded hover:bg-red-50 transition-colors">
+                <td onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="whitespace-nowrap py-3 pl-1 pr-6 text-right text-sm font-medium xl:pr-14" >
+                  <button className="rounded-lg p-1.5 text-red-500 transition-colors hover:bg-red-50 hover:text-red-600" aria-label={text.trash.delete}>
                     <TrashIcon className="h-5 w-5" />
                   </button>
                 </td>
                 {restoreItem && (
-                  <td onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="pr-1 xl:pr-6 pl-1 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <button className="text-green-600 hover:text-green-700 p-1 rounded hover:bg-green-50 transition-colors" title={text.trash.restore}>
+                  <td onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="whitespace-nowrap py-3 pl-1 pr-3 text-right text-sm font-medium xl:pr-6">
+                    <button className="rounded-lg p-1.5 text-leaf transition-colors hover:bg-leaf/10" title={text.trash.restore}>
                       <ArrowPathIcon className="h-5 w-5" />
                     </button>
                   </td>
@@ -175,7 +171,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
             ))
           ) : (
             <tr>
-              <td colSpan={restoreItem ? 5 : 4} className="px-3 xl:px-6 py-4 text-center bg-gray-50 text-gray-600">
+              <td colSpan={restoreItem ? 5 : 4} className="bg-cream px-3 py-8 text-center text-sm text-mutedInk xl:px-6">
                 {text.list.noImage}
               </td>
             </tr>
@@ -188,35 +184,34 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
   return (
     <>
       <section>
-        {/* Header with View Toggle */}
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-medium text-gray-800">{text.trash.title}</h2>
+        <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <h2 className="text-base font-semibold text-ink">{text.trash.title}</h2>
 
-          {/* View Toggle */}
-          <div className="flex items-center bg-gray-100 rounded-lg p-1">
+          <div className="flex self-start rounded-xl border border-line bg-white p-1 sm:self-auto">
             <button
               onClick={() => setViewMode("list")}
-              className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                viewMode === "list" ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
-              }`}
+              className={cn(
+                "flex items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3",
+                viewMode === "list" ? "bg-cream text-ink" : "text-mutedInk hover:text-ink"
+              )}
             >
-              <ListBulletIcon className="h-4 w-4 mr-2" />
+              <ListBulletIcon className="mr-1.5 h-3.5 w-3.5" />
               {text.list.listView}
             </button>
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                viewMode === "grid" ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
-              }`}
+              className={cn(
+                "flex items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3",
+                viewMode === "grid" ? "bg-cream text-ink" : "text-mutedInk hover:text-ink"
+              )}
             >
-              <Squares2X2Icon className="h-4 w-4 mr-2" />
+              <Squares2X2Icon className="mr-1.5 h-3.5 w-3.5" />
               {text.list.gridView}
             </button>
           </div>
         </div>
 
-        {/* Content based on view mode */}
-        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+        <div className="overflow-hidden rounded-2xl border border-line bg-white">
           {viewMode === "list" ? <ListView /> : <GridView />}
         </div>
       </section>
@@ -224,27 +219,27 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-50" onClose={closeModal}>
         <Transition.Child as={Fragment} enter="ease-out duration-300" enterFrom="opacity-0" enterTo="opacity-100" leave="ease-in duration-200" leaveFrom="opacity-100" leaveTo="opacity-0">
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
+          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-auto">
           <div className="flex min-h-full items-center justify-center p-4 text-center">
             <Transition.Child as={Fragment} enter="ease-out duration-300" enterFrom="opacity-0 scale-95" enterTo="opacity-100 scale-100" leave="ease-in duration-200" leaveFrom="opacity-100 scale-100" leaveTo="opacity-0 scale-95" >
-              <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
-                <Dialog.Title as="h3" className="text-lg font-semibold leading-6 text-gray-900">
+              <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl border border-line bg-cream p-6 text-left align-middle shadow-xl transition-all">
+                <Dialog.Title as="h3" className="text-lg font-semibold leading-6 text-ink">
                   {text.trash.confirmDeleteTitle}
                 </Dialog.Title>
                 <div className="mt-2">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-mutedInk">
                     {text.trash.confirmDeleteBody}
                   </p>
                 </div>
 
-                <div className="mt-4 flex justify-end space-x-3">
-                  <button type="button" className="inline-flex justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100" onClick={closeModal}>
+                <div className="mt-5 flex justify-end space-x-3">
+                  <button type="button" className="inline-flex justify-center rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink" onClick={closeModal}>
                     {text.trash.cancel}
                   </button>
-                  <button type="button" className="inline-flex justify-center rounded-md bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 transition" onClick={confirmDelete}>
+                  <button type="button" className="inline-flex justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600" onClick={confirmDelete}>
                     {text.trash.delete}
                   </button>
                 </div>

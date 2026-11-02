@@ -70,20 +70,20 @@ export function TestimonialsSection({text, testimonialsData}: {text: any, testim
 
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100 overflow-hidden">
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-300 to-pink-300 rounded-full opacity-20 -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-purple-400 to-pink-400 rounded-full opacity-20 translate-x-1/2 translate-y-1/2" />
-      <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full opacity-30" />
+    <section className="relative min-h-screen bg-cream overflow-hidden">
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-leaf/20 to-leaf/10 rounded-full opacity-20 -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-leaf/15 to-leaf/5 rounded-full opacity-20 translate-x-1/2 translate-y-1/2" />
+      <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-gradient-to-br from-leaf/10 to-leaf/5 rounded-full opacity-30" />
 
       <div className="relative z-10 container mx-auto px-4 pt-20">
         {/* Header */}
         <div className="text-center mb-20 px-2">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-4">
             {text.testimonials.title[0]}
           </h2>
           <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
             {text.testimonials.title[1]}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">
+            <span className="text-leaf">
               {text.testimonials.title[2]}
             </span>{" "}
             👋
@@ -119,15 +119,15 @@ export function TestimonialCard({ testimonial }: { testimonial: any }) {
         <StarRating rating={testimonial.rating} />
       </div>
 
-      <blockquote className="text-gray-700 text-sm leading-relaxed mb-6 group-hover:text-gray-800 transition-colors duration-200">
+      <blockquote className="text-ink-soft text-sm leading-relaxed mb-6 group-hover:text-ink transition-colors duration-200">
         "{testimonial.quote}"
       </blockquote>
 
       <div className="border-t pt-4">
-        <div className="font-semibold text-gray-900 text-base group-hover:text-gray-800 transition-colors duration-200">
+        <div className="font-semibold text-ink text-base group-hover:text-ink transition-colors duration-200">
           {testimonial.name}
         </div>
-        {testimonial.username && <a href={`https://instagram.com/${testimonial.username}`} className="text-gray-500 text-sm group-hover:text-gray-600 transition-colors duration-200">
+        {testimonial.username && <a href={`https://instagram.com/${testimonial.username}`} className="text-mutedInk text-sm group-hover:text-ink-soft transition-colors duration-200">
           {testimonial.username}
         </a>}
       </div>
@@ -139,8 +139,8 @@ export function TestimonialCard({ testimonial }: { testimonial: any }) {
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-1">
-      <span className="text-lg font-semibold text-gray-900">{rating}</span>
-      <Star className="w-4 h-4 fill-green-500 text-green-500" />
+      <span className="text-lg font-semibold text-ink">{rating}</span>
+      <Star className="w-4 h-4 fill-leaf text-leaf" />
     </div>
   )
 }

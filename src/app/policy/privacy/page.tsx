@@ -1,35 +1,34 @@
 "use client";
 
-import type { Metadata } from "next";
 import Footer from "@/components/main/footer";
 import Header from "@/components/main/header";
 import { PolicyBody } from "@/components/policy/body";
 
 export default function PrivacyPolicyPage() {
     return (
-        <div>
+        <div className="min-h-screen bg-cream text-ink">
             <Header />
-            <div className="font-sans antialiased bg-white text-gray-900">
-                <div className="max-w-4xl mx-auto px-4 py-10 sm:py-20">
+            <div className="font-sans antialiased">
+                <div className="max-w-4xl mx-auto px-4 py-10 sm:py-16">
                     {/* Privacy Policy Badge */}
                     <div className="text-center mb-6 sm:mb-12">
-                        <span className="inline-block bg-purple-100 text-purple-800 text-sm py-2 px-4 rounded-full font-medium">
+                        <span className="inline-flex items-center rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
                             Privacy policy
                         </span>
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-6">
+                    <h1 className="text-4xl lg:text-5xl font-bold text-center text-ink mb-6">
                         Privacy policy
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="text-gray-700 text-center mb-12">
+                    <p className="text-ink-soft text-center mb-12">
                         Learn more about how PikDB collects and uses data and your rights as a PikDB user.
                     </p>
 
                     {/* Updated Date */}
-                    <p className="text-xs font-semibold uppercase text-gray-500 mb-8">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mutedInk mb-8">
                         Updated July 21, 2025
                     </p>
 
@@ -90,7 +89,7 @@ export default function PrivacyPolicyPage() {
                         "<strong>Compliance:</strong> We comply with data protection laws and regulations.",
                     ]} />
 
-                    <p className="text-gray-700 mb-8">
+                    <p className="text-ink-soft mb-8">
                     Despite these protections, no online service is 100% secure. We recommend using strong passwords and enabling additional security features where available.
                     </p>
 

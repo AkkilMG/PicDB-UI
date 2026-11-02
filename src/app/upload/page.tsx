@@ -1,7 +1,5 @@
 "use client";
 
-import NotificationButtons from "@/components/dashboard/notification";
-import Sidenav from "@/components/dashboard/sidenav";
 import QuotaBanner from "@/components/dashboard/quota-banner";
 import Upload from "@/components/upload/upload";
 import UploadResult from "@/components/upload/upload_result";
@@ -122,45 +120,39 @@ export default function UploadPage() {
     };
 
     return (
-        <div className="h-screen bg-gray-50">
-            <NotificationButtons />
+        <div className="space-y-6">
             { (id && !close) && (isMobile
                 ? <UploadMobileResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
                 : <UploadResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
             )}
             {gateOpen && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={() => setGateOpen(false)}>
-                    <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 relative" onClick={(e) => e.stopPropagation()}>
-                        <button className="absolute top-3 right-3 text-gray-400 hover:text-gray-600" onClick={() => setGateOpen(false)} aria-label={gate.close}>
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm" onClick={() => setGateOpen(false)}>
+                    <div className="relative w-full max-w-md rounded-2xl border border-line bg-cream p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+                        <button className="absolute right-3 top-3 rounded-lg p-1 text-mutedInk hover:bg-white hover:text-ink" onClick={() => setGateOpen(false)} aria-label={gate.close}>
                             <X className="h-5 w-5" />
                         </button>
-                        <h2 className="text-xl font-semibold text-gray-900 mb-2">{gate.title}</h2>
-                        <p className="text-sm text-gray-600 mb-1">
+                        <h2 className="mb-2 text-xl font-semibold text-ink">{gate.title}</h2>
+                        <p className="mb-1 text-sm text-ink-soft">
                             {gate.bodyPrefix} <span className="font-medium">{gate.limit}</span>.{" "}
                             {gate.bodySuffix}
                         </p>
-                        <p className="text-sm text-gray-500 mb-6">
+                        <p className="mb-6 text-sm text-mutedInk">
                             {gate.deletedNote}
                         </p>
                         <div className="flex gap-3">
-                            <Link href="/auth/signin" className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-sm font-medium">
+                            <Link href="/signin" className="app-btn-primary flex-1">
                                 <LogIn className="h-4 w-4" />
                                 {gate.signIn}
                             </Link>
-                            <Link href="/auth/signup" className="flex-1 inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 px-4 py-2.5 text-sm font-medium">
+                            <Link href="/signup" className="app-btn-ghost flex-1">
                                 {gate.createAccount}
                             </Link>
                         </div>
                     </div>
                 </div>
             )}
-            <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-                <Sidenav />
-                <main className="flex-1 p-4 md:p-8 bg-gray-50 overflow-y-auto">
-                    <QuotaBanner text={t as any} />
-                    <Upload uploadFile={uploadFile} progress={progress} result={result} setId={setId} />
-                </main>
-            </div>
+            <QuotaBanner text={t as any} />
+            <Upload uploadFile={uploadFile} progress={progress} result={result} setId={setId} />
         </div>
     );
 }

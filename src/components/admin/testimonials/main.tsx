@@ -193,14 +193,14 @@ export default function AdminTestimonials() {
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
-      <Star key={i} className={`h-4 w-4 ${i < rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`} />
+      <Star key={i} className={`h-4 w-4 ${i < rating ? "fill-amberAccent text-amberAccent" : "text-line"}`} />
     ))
   }
 
   const getStatusBadge = (testimonial: Testimonial) => {
     if (!testimonial.reviewed) {
       return (
-        <Badge variant="outline" className="text-orange-600 border-orange-200">
+        <Badge variant="outline" className="border-amberAccent/40 bg-amberAccent/10 text-ink-soft">
           {t.testimonials.pendingReview}
         </Badge>
       )
@@ -209,7 +209,7 @@ export default function AdminTestimonials() {
       return <Badge variant="destructive">{t.testimonials.hidden}</Badge>
     }
     return (
-      <Badge variant="default" className="bg-green-600">
+      <Badge variant="default" className="bg-leaf">
         {t.testimonials.approved}
       </Badge>
     )
@@ -217,7 +217,7 @@ export default function AdminTestimonials() {
 
   if (loading) {
     return (
-      <div className="container mx-auto p-6 max-w-7xl">
+      <div className="space-y-6">
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin" />
           <span className="ml-2">{t.testimonials.loading}</span>
@@ -227,12 +227,12 @@ export default function AdminTestimonials() {
   }
 
   return (
-    <div className="container mx-auto pt-9 px-6 max-w-8xl h-screen">
+    <div className="space-y-6">
       <div className="mb-3">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{t.testimonials.title}</h1>
-            <p className="text-muted-foreground mt-2">{t.testimonials.subtitle}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.testimonials.title}</h1>
+            <p className="text-mutedInk mt-2">{t.testimonials.subtitle}</p>
           </div>
           <Button onClick={fetchTestimonials} variant="outline" size="sm">
             <RefreshCw className="h-4 w-4 mr-2" />
@@ -243,7 +243,7 @@ export default function AdminTestimonials() {
 
       <div className="mb-2">
         <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-mutedInk h-4 w-4" />
           <Input placeholder={t.testimonials.searchPlaceholder} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
         </div>
       </div>
@@ -266,7 +266,7 @@ export default function AdminTestimonials() {
           {filteredTestimonials.length === 0 ? (
             <Card>
               <CardContent className="flex items-center justify-center py-12">
-                <p className="text-muted-foreground">{t.testimonials.noTestimonials}</p>
+                <p className="text-mutedInk">{t.testimonials.noTestimonials}</p>
               </CardContent>
             </Card>
           ) : (
@@ -282,10 +282,10 @@ export default function AdminTestimonials() {
                           <div className={`text-2xl ${testimonial.logoColor}`}>{testimonial.logo}</div>
                           <div>
                             <CardTitle className="text-lg">{testimonial.name}</CardTitle>
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-mutedInk">
                               @{testimonial.username} • {testimonial.company}
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-mutedInk">
                               {testimonial.location} • {formatDate(testimonial.submittedAt)}
                             </p>
                           </div>
@@ -297,14 +297,14 @@ export default function AdminTestimonials() {
                     <CardContent className="space-y-4">
                       <div className="flex items-center gap-1">
                         {renderStars(testimonial.rating)}
-                        <span className="ml-2 text-sm text-muted-foreground">{testimonial.rating}/5</span>
+                        <span className="ml-2 text-sm text-mutedInk">{testimonial.rating}/5</span>
                       </div>
 
-                      <blockquote className="text-sm leading-relaxed border-l-4 border-muted pl-4 italic">
+                      <blockquote className="border-l-4 border-leaf/40 pl-4 text-sm italic leading-relaxed text-ink-soft">
                         "{testimonial.quote}"
                       </blockquote>
 
-                      <div className="flex items-center justify-between pt-4 border-t">
+                      <div className="flex items-center justify-between border-t border-line pt-4">
                         <div className="flex items-center gap-4">
                           <div className="flex items-center gap-2">
                             <Switch checked={!testimonial.hidden} disabled={isUpdating} id={`visibility-${testimonial._id}`}
@@ -343,7 +343,7 @@ export default function AdminTestimonials() {
                                 {t.testimonials.reject}
                               </Button>
                               <Button size="sm" onClick={() => handleReviewAction(testimonial._id, "accept")} 
-                                disabled={isUpdating} className="bg-green-600 hover:bg-green-700">
+                                disabled={isUpdating} className="bg-leaf hover:bg-leaf/90">
                                 {isUpdating ? (
                                   <Loader2 className="h-4 w-4 animate-spin mr-1" />
                                 ) : (

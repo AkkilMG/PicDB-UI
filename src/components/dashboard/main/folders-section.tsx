@@ -11,13 +11,13 @@ const MAX_VISIBLE = 6;
 
 function FolderSkeleton() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
       {Array.from({ length: MAX_VISIBLE }).map((_, i) => (
         <div
           key={i}
-          className="h-[76px] rounded-2xl border border-gray-100 bg-white overflow-hidden relative"
+          className="relative h-[70px] overflow-hidden rounded-2xl border border-line bg-white"
         >
-          <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-gray-100/80 to-transparent" />
+          <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-cream to-transparent" />
         </div>
       ))}
     </div>
@@ -79,22 +79,22 @@ export default function FoldersSection({ text }: FoldersSectionProps) {
   return (
     <section
       className={`mb-6 transition-all duration-500 ease-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`}
     >
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6dbb64] to-emerald-500 shadow-sm">
-            <FolderIcon className="h-4 w-4 text-white" />
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+            <FolderIcon className="h-4 w-4" />
           </span>
           {copy.title}
         </h2>
         <Link
           href="/dashboard/folder"
-          className="group inline-flex items-center gap-0.5 text-sm font-medium text-[#6dbb64] hover:text-[#5aa053] transition-colors"
+          className="group inline-flex items-center gap-0.5 text-xs font-semibold text-leaf transition-colors hover:text-ink"
         >
           {copy.manage}
-          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
 
@@ -103,27 +103,27 @@ export default function FoldersSection({ text }: FoldersSectionProps) {
       ) : folders.length === 0 ? (
         <Link
           href="/dashboard/folder"
-          className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-dashed border-[#6dbb64]/40 bg-gradient-to-r from-[#6dbb64]/5 to-emerald-50/40 p-4 transition-all duration-300 hover:border-[#6dbb64]/70 hover:shadow-lg hover:-translate-y-0.5"
+          className="group flex items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-4 transition-colors hover:border-leaf/50 hover:bg-cream/60"
         >
-          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <FolderPlus className="h-5 w-5 text-[#6dbb64]" />
+          <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+            <FolderPlus className="h-5 w-5" />
           </span>
-          <span className="text-sm font-medium text-gray-600">{copy.empty}</span>
-          <Sparkles className="ml-auto h-4 w-4 text-[#6dbb64] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <span className="text-sm font-medium text-ink-soft">{copy.empty}</span>
+          <Sparkles className="ml-auto h-4 w-4 text-leaf opacity-0 transition-opacity group-hover:opacity-100" />
         </Link>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
           {visibleFolders.map((folder, index) => (
             <Link
               key={folder.path}
               href={`/dashboard/folder${folder.path.slice(2)}`}
               style={{ animationDelay: `${index * 40}ms` }}
-              className="group flex animate-[fadeInUp_0.4s_ease-out_both] items-center gap-2 rounded-2xl border border-gray-200 bg-white p-3 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#6dbb64]/50 hover:shadow-lg"
+              className="group flex animate-[fadeInUp_0.4s_ease-out_both] items-center gap-2 rounded-2xl border border-line bg-white p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-leaf/40 hover:shadow-md"
             >
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#6dbb64]/10 transition-colors duration-300 group-hover:bg-[#6dbb64]/20">
-                <FolderIcon className="h-4 w-4 text-[#6dbb64]" />
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-leaf transition-colors group-hover:bg-leaf/20">
+                <FolderIcon className="h-4 w-4" />
               </span>
-              <span className="truncate text-sm font-medium text-gray-800" title={folder.name}>
+              <span className="truncate text-sm font-medium text-ink" title={folder.name}>
                 {folder.name}
               </span>
             </Link>
@@ -132,9 +132,9 @@ export default function FoldersSection({ text }: FoldersSectionProps) {
           {overflow > 0 && (
             <Link
               href="/dashboard/folder"
-              className="group flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 p-3 text-sm font-semibold text-gray-500 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#6dbb64]/50 hover:bg-[#6dbb64]/5 hover:text-[#6dbb64] hover:shadow-md"
+              className="group flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line bg-white/60 p-3 text-xs font-semibold text-mutedInk transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-leaf/40 hover:bg-cream hover:text-ink"
             >
-              <span className="text-[#6dbb64]">+{overflow}</span>
+              <span className="text-leaf">+{overflow}</span>
               {copy.more}
             </Link>
           )}

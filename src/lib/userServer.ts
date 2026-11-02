@@ -2,6 +2,7 @@ import { ObjectId } from "mongodb";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { ImageEntry, LibraryDoc } from "@/lib/types";
 import { normalizeUsername } from "@/lib/username";
+import type { UserPreferences } from "@/lib/preferences";
 
 export const USER_COLLECTION = "user";
 export const LIBRARY_COLLECTION = "library";
@@ -64,6 +65,7 @@ export interface UserIdentity {
   mergedInto?: string;
   mergedAt?: Date;
   mergedFromUsername?: string;
+  preferences?: UserPreferences;
   createdAt?: Date;
   updatedAt?: Date;
   lastLoginAt?: Date;

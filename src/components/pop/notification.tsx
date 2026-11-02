@@ -23,18 +23,18 @@ export default function NotificationPopup({ isOpen, onClose, data }: Notificatio
   const t = langTextMap[lang] ?? enPop.notification;
   return (
     <Dialog open={isOpen} onOpenChange={onClose} >
-      <DialogContent className="sm:max-w-sm rounded-md">
+      <DialogContent className="rounded-2xl border-line bg-cream sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Bell className="w-5 h-5 text-blue-500" />
-            {data.title}
-          </DialogTitle>
+          <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+            <Bell className="h-5 w-5" />
+          </div>
+          <DialogTitle className="text-ink">{data.title}</DialogTitle>
         </DialogHeader>
-        <div className="py-4">
-          <p className="text-sm text-muted-foreground leading-relaxed">{data.body}</p>
+        <div className="py-2">
+          <p className="text-sm leading-relaxed text-ink-soft">{data.body}</p>
         </div>
         <div className="flex justify-end">
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="outline" onClick={onClose} className="border-line bg-white text-ink hover:bg-cream">
             {t.close}
           </Button>
         </div>

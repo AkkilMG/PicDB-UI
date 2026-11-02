@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Sidenav from '../sidenav';
 import MainDashboardHeader from './header';
 import MainDashboardList from './list';
 import UploadMobileResult from '../../upload/upload_result_mobile';
@@ -112,19 +111,19 @@ export default function Dashboard() {
     <>
       {isClient && (
         <Joyride steps={dashboardSteps} continuous showSkipButton scrollToFirstStep showProgress run={runTutorial}
-          stepIndex={stepIndex} callback={handleJoyrideCallback} styles={{ options: { primaryColor: "#3b82f6", zIndex: 10000 } }} />
+          stepIndex={stepIndex} callback={handleJoyrideCallback} styles={{ options: { primaryColor: "#5b8c3a", zIndex: 10000 } }} />
       )}
 
       {!drawerOpen && (
         <div className="fixed -mr-2 bottom-6 right-2 sm:bottom-6 sm:right-2 z-40 cursor-pointer group" onClick={() => setDrawerOpen(true)}>
-          <div className="w-7 h-16 bg-yellow-500 rounded-l-full shadow-lg flex items-center justify-center hover:bg-yellow-600 transition-colors">
+          <div className="w-7 h-16 bg-amberAccent rounded-l-full shadow-lg flex items-center justify-center hover:bg-amberAccent/90 transition-colors">
             <FaLightbulb className="text-white w-5 h-5 pl-1 group-hover:animate-pulse" />
           </div>
         </div>
       )}
 
       <div className={`fixed bottom-6 transition-all duration-500 ease-in-out z-40 ${ drawerOpen ? 'right-6 sm:right-10' : '-right-full'}`}>
-        <button className="bg-yellow-500 border-yellow-500 text-white px-4 py-4 rounded-full shadow-xl shadow-yellow-400/60 flex items-center group" onClick={() => setRunTutorial(true)}>
+        <button className="bg-amberAccent border-amberAccent text-white px-4 py-4 rounded-full shadow-xl shadow-amberAccent/40 flex items-center group" onClick={() => setRunTutorial(true)}>
           <FaLightbulb className="w-5 h-5 inline-block" />
           <span className="hidden sm:block ml-2 transition-opacity duration-200 font-semibold whitespace-nowrap">
             {data.main.tutorial}
@@ -137,23 +136,20 @@ export default function Dashboard() {
         : <UploadResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
       )}
 
-      <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-        <Sidenav />
-        <main className="flex-1 p-4 md:p-8 overflow-y-auto">
+      <div className="flex flex-col gap-6 xl:flex-row">
+        <div className="min-w-0 flex-1 space-y-6">
           <QuotaBanner text={data} />
           <MainDashboardHeader data={data} searchForImage={searchForImage} />
-          <div className="mt-6">
-            <FoldersSection text={data.folders} />
-          </div>
+          <FoldersSection text={data.folders} />
           {loading ? (
-            <div className="flex items-center justify-center py-16 text-gray-500">
+            <div className="app-card flex items-center justify-center py-16 text-sm text-mutedInk">
               {data.main.loadingLibrary}
             </div>
           ) : (
             <MainDashboardList setStepIndex={setStepIndex} text={data} data={result}
               setId={setId} deleteList={deleteList} favoriteList={favoriteList}/>
           )}
-        </main>
+        </div>
         <Statistics text={data} />
       </div>
     </>

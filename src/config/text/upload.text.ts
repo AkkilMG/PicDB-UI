@@ -9,6 +9,9 @@ export const enUpload = {
     view: "View",
     copied: "Copied",
     copy: "Copy",
+    shareAction: "Share",
+    openDownload: "Open download link",
+    openView: "Open view link",
     close: "Close",
     scan: "Scan this code to download the image",
     downloads: {
@@ -65,6 +68,9 @@ export const esUpload = {
     view: "Ver",
     copied: "Copiado",
     copy: "Copiar",
+    shareAction: "Compartir",
+    openDownload: "Abrir enlace de descarga",
+    openView: "Abrir enlace de vista",
     close: "Cerrar",
     scan: "Escanea este código para descargar la imagen",
     downloads: {
@@ -121,6 +127,9 @@ export const ruUpload = {
     view: "Просмотр",
     copied: "Скопировано",
     copy: "Копировать",
+    shareAction: "Поделиться",
+    openDownload: "Открыть ссылку для скачивания",
+    openView: "Открыть ссылку для просмотра",
     close: "Закрыть",
     scan: "Сканируйте этот код для скачивания изображения",
     downloads: {
@@ -177,6 +186,9 @@ export const hiUpload = {
     view: "देखें",
     copied: "कॉपी किया गया",
     copy: "कॉपी करें",
+    shareAction: "साझा करें",
+    openDownload: "डाउनलोड लिंक खोलें",
+    openView: "व्यू लिंक खोलें",
     close: "बंद करें",
     scan: "छवि डाउनलोड करने के लिए इस कोड को स्कैन करें",
     downloads: {

@@ -28,7 +28,7 @@ export function Toaster() {
                       <Lightbulb className="h-9 w-9 mr-2" />
                     </span>
                   ) : (
-                    <span className="text-green-500 flex items-center">
+                    <span className="text-leaf flex items-center">
                       <SquareCheckBig className="h-9 w-9 mr-2" />
                     </span>
                   )}

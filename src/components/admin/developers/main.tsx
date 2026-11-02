@@ -76,14 +76,14 @@ export default function DevelopersMain() {
       .toUpperCase();
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
-            <Code2 className="h-7 w-7 text-[#6dbb64]" />
+          <h1 className="text-3xl font-bold text-ink flex items-center gap-2">
+            <Code2 className="h-7 w-7 text-leaf" />
             {t.developers.developers}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-ink-soft mt-1">
             {t.developers.subtitle}
           </p>
         </div>
@@ -97,31 +97,31 @@ export default function DevelopersMain() {
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.developers.totalDevelopers}</CardTitle>
-            <Code2 className="h-4 w-4 text-[#6dbb64]" />
+            <Code2 className="h-4 w-4 text-leaf" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-[#6dbb64]">{developers.length}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.developers.flaggedAccounts}</p>
+            <div className="text-2xl font-bold text-leaf">{developers.length}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.developers.flaggedAccounts}</p>
           </CardContent>
         </Card>
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.developers.provider}</CardTitle>
-            <Github className="h-4 w-4 text-gray-700" />
+            <Github className="h-4 w-4 text-ink-soft" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-gray-900">GitHub</div>
-            <p className="text-xs text-gray-600 mt-1">{t.developers.oauthSource}</p>
+            <div className="text-2xl font-bold text-ink">GitHub</div>
+            <p className="text-xs text-ink-soft mt-1">{t.developers.oauthSource}</p>
           </CardContent>
         </Card>
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t.developers.status}</CardTitle>
-            <Users className="h-4 w-4 text-blue-600" />
+            <Users className="h-4 w-4 text-leaf" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{t.developers.active}</div>
-            <p className="text-xs text-gray-600 mt-1">{t.developers.trackedAutomatically}</p>
+            <div className="text-2xl font-bold text-leaf">{t.developers.active}</div>
+            <p className="text-xs text-ink-soft mt-1">{t.developers.trackedAutomatically}</p>
           </CardContent>
         </Card>
       </div>
@@ -135,17 +135,17 @@ export default function DevelopersMain() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex items-center justify-center py-12 text-gray-500">
+            <div className="flex items-center justify-center py-12 text-mutedInk">
               <Loader2 className="h-6 w-6 animate-spin mr-2" />
               {t.developers.loading}
             </div>
           ) : developers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
-                <Code2 className="h-6 w-6 text-gray-400" />
+              <div className="w-12 h-12 rounded-full bg-cream flex items-center justify-center mb-3">
+                <Code2 className="h-6 w-6 text-line" />
               </div>
-              <p className="text-gray-600 font-medium">{t.developers.noDevelopers}</p>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-ink-soft font-medium">{t.developers.noDevelopers}</p>
+              <p className="text-sm text-mutedInk mt-1">
                 {t.developers.noDevelopersDesc}
               </p>
             </div>
@@ -168,26 +168,26 @@ export default function DevelopersMain() {
                           {developer.image ? (
                             <AvatarImage src={developer.image} alt={developer.name} />
                           ) : null}
-                          <AvatarFallback className="bg-[#6dbb64] text-white text-xs font-semibold">
+                          <AvatarFallback className="bg-leaf text-white text-xs font-semibold">
                             {initials(developer.name) || "?"}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="font-medium text-gray-900">{developer.name}</span>
+                        <span className="font-medium text-ink">{developer.name}</span>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <span className="flex items-center gap-2 text-gray-600">
+                      <span className="flex items-center gap-2 text-ink-soft">
                         <Mail className="h-3.5 w-3.5" />
                         {developer.email}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <Badge className="bg-gray-900 text-white gap-1">
+                      <Badge className="bg-ink text-white gap-1">
                         <Github className="h-3 w-3" />
                         {developer.provider}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-gray-600">
+                    <TableCell className="text-ink-soft">
                       {developer.createdAt
                         ? new Date(developer.createdAt).toLocaleDateString()
                         : t.developers.noDate}

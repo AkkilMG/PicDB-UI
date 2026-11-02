@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,9 +14,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Loader2, Eye, EyeOff, Copy, Check } from "lucide-react"
+import { Loader2, Eye, EyeOff, Copy, Check, Users } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
-import { useRouter } from "next/navigation"
 import { useLanguage } from "@/contexts/language-context"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 
@@ -39,7 +38,6 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
   const [savedGroups, setSavedGroups] = useState<any[]>([])
   const [groupName, setGroupName] = useState("")
 
-  const router = useRouter()
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enGroup;
 
@@ -114,8 +112,6 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
   }
 
   const handleJoinGroup = () => {
-    // if (group) router.push(`/dashboard/group-room/${group.id}?code=${group.code}`)
-    
     setPassword("")
     setGroupName("")
     setGroupDetails(null)
@@ -154,10 +150,15 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="rounded-2xl border-line bg-cream sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{groupDetails ? data.modals.createGroup.titleSuccess : data.modals.createGroup.title}</DialogTitle>
-          <DialogDescription>
+          <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
+            {groupDetails ? <Check className="h-5 w-5" /> : <Users className="h-5 w-5" />}
+          </div>
+          <DialogTitle className="text-ink">
+            {groupDetails ? data.modals.createGroup.titleSuccess : data.modals.createGroup.title}
+          </DialogTitle>
+          <DialogDescription className="text-mutedInk">
             {groupDetails
               ? data.modals.createGroup.descriptionSuccess
               : `${data.modals.createGroup.description} ${username}.`}
@@ -178,14 +179,25 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
             <div className="space-y-2">
               <Label htmlFor="password">{data.modals.createGroup.passwordLabel}</Label>
               <div className="relative">
-                <Input id="password" type={showPassword ? "text" : "password"} placeholder={data.modals.createGroup.passwordPlaceholder} 
-                 value={password} onChange={(e) => setPassword(e.target.value)} required />
-                <Button  type="button"  variant="ghost"  size="icon" onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder={data.modals.createGroup.passwordPlaceholder}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-0 top-0 h-full px-3 py-2 text-mutedInk hover:bg-transparent hover:text-ink"
+                >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4 text-gray-400" />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className="h-4 w-4 text-gray-400" />
+                    <Eye className="h-4 w-4" />
                   )}
                 </Button>
               </div>
@@ -209,23 +221,28 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
           </form>
         ) : (
           <div className="space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                <div>
-                  <Label className="text-sm font-medium">{data.modals.createGroup.groupCode}</Label>
-                  <p className="font-mono text-lg">{groupDetails.code}</p>
+            <div className="rounded-xl border border-dashed border-leaf/40 bg-leaf/[0.06] p-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <Label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-leaf">
+                    {data.modals.createGroup.groupCode}
+                  </Label>
+                  <p className="mt-1 font-mono text-lg font-semibold tracking-wider text-ink">{groupDetails.code}</p>
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => copyToClipboard(groupDetails.code, "code")}>
-                  {copiedCode ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => copyToClipboard(groupDetails.code, "code")}
+                  className="h-9 w-9 shrink-0 rounded-full border border-line bg-white text-ink-soft hover:bg-cream hover:text-ink"
+                >
+                  {copiedCode ? <Check className="h-4 w-4 text-leaf" /> : <Copy className="h-4 w-4" />}
                 </Button>
               </div>
             </div>
 
-            <div className="text-sm text-gray-600 bg-blue-50 p-3 rounded-md">
-              <p className="font-medium">{data.modals.createGroup.important}</p>
-              <p>
-                {data.modals.createGroup.shareNote}
-              </p>
+            <div className="rounded-xl border border-amberAccent/30 bg-amberAccent/10 p-3 text-sm text-ink-soft">
+              <p className="font-semibold text-ink">{data.modals.createGroup.important}</p>
+              <p className="mt-1">{data.modals.createGroup.shareNote}</p>
             </div>
 
             <DialogFooter>

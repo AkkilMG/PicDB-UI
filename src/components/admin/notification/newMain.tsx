@@ -4,7 +4,6 @@
 import React, { useEffect, useState } from 'react';
 import { enDashboard, esDashboard, hiDashboard, ruDashboard } from '@/config/text/dashboard.text';
 import ReportForm from './form';
-import AdminSidenav from '../sidenav';
 import { useLanguage } from '@/contexts/language-context';
 
 const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
@@ -27,11 +26,17 @@ export default function Report() {
   return (
     <>
     {!id && <></> }
-    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-      <AdminSidenav />
-      <main className="flex-1 p-4 md:p-8">
-        <ReportForm />
-      </main>
+    <div className="space-y-6">
+      <div>
+        <p className="app-label">Broadcasts</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Send notification
+        </h1>
+        <p className="mt-1 text-sm text-ink-soft">
+          Publish a message to every PikDB user.
+        </p>
+      </div>
+      <ReportForm />
     </div>
     </>
   );

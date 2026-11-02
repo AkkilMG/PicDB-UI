@@ -101,7 +101,7 @@ export function StarRating({ rating, onRatingChange }: StarRatingProps) {
           className={`relative w-12 h-12 transition-all duration-200 ${isHovered ? "scale-110" : "scale-100"}`}
         >
           {/* Background star */}
-          <Star className="w-12 h-12 text-gray-200 absolute transition-colors duration-200" />
+          <Star className="w-12 h-12 text-line absolute transition-colors duration-200" />
 
           {/* Filled portion */}
           <div
@@ -110,7 +110,7 @@ export function StarRating({ rating, onRatingChange }: StarRatingProps) {
           >
             <Star
               className={`w-12 h-12 transition-all duration-300 ${
-                starFill > 0 ? "text-yellow-400 fill-yellow-400 drop-shadow-sm" : "text-gray-200"
+                starFill > 0 ? "text-amberAccent fill-yellow-400 drop-shadow-sm" : "text-line"
               }`}
             />
           </div>
@@ -151,7 +151,7 @@ export function StarRating({ rating, onRatingChange }: StarRatingProps) {
         <div className="text-2xl font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">
           {displayRating.toFixed(2)}
         </div>
-        <div className="text-sm text-gray-500 font-medium">out of 5 stars</div>
+        <div className="text-sm text-mutedInk font-medium">out of 5 stars</div>
       </div>
     </div>
   )
@@ -169,9 +169,9 @@ export function HeroStarRating({ rating }: { rating: number }) {
 
       stars.push(
         <div key={i} className="relative w-6 h-6 transition-all duration-200 scale-100">
-          <Star className="w-6 h-6 text-gray-200 absolute transition-colors duration-200" />
+          <Star className="w-6 h-6 text-line absolute transition-colors duration-200" />
           <div className="absolute overflow-hidden transition-all duration-300 ease-out" style={{ width: `${starFill * 100}%` }}>
-            <Star className={`w-6 h-6 transition-all duration-300 ${ starFill > 0 ? "text-yellow-400 fill-yellow-400 drop-shadow-sm" : "text-gray-200" }`} />
+            <Star className={`w-6 h-6 transition-all duration-300 ${ starFill > 0 ? "text-amberAccent fill-yellow-400 drop-shadow-sm" : "text-line" }`} />
           </div>
         </div>,
       )

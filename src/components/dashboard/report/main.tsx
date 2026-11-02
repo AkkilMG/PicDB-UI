@@ -1,35 +1,18 @@
 "use client";
 
-
-import React, { useEffect, useState } from 'react';
-import Sidenav from '../sidenav';
-import { enReport, esReport, hiReport, ruReport } from '@/config/text/report.text';
-import ReportForm from './form';
-import { useLanguage } from '@/contexts/language-context';
+import { enReport, esReport, hiReport, ruReport } from "@/config/text/report.text";
+import ReportForm from "./form";
+import { useLanguage } from "@/contexts/language-context";
 
 const langTextMap = { en: enReport, es: esReport, ru: ruReport, hi: hiReport } as const;
 
-
 export default function Report() {
-  const [policy, setPolicy] = useState<boolean>(true);
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enReport;
 
-  useEffect(() => {
-      const policyAccepted = localStorage.getItem("policyAccepted") === "true";
-      if (!policyAccepted) {
-          setPolicy(false);
-      } else setPolicy(true)
-  }, []);
-  
   return (
-    <>
-    <div className="flex flex-col md:flex-row h-screen bg-gray-50">
-      <Sidenav />
-      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
-        <ReportForm data={data} />
-      </main>
+    <div className="space-y-6">
+      <ReportForm data={data} />
     </div>
-    </>
   );
 }

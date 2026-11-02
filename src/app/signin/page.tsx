@@ -1,19 +1,14 @@
 "use client";
 
-import type React from "react";
-
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Loader2, Mail, Lock } from "lucide-react";
+import { Loader2, Lock, Mail } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub } from "react-icons/fa";
 import ZohoIcon from "@/components/icons/zoho-icon";
-import PikDBLogo from "@/components/icons/pikdb-logo";
+import AuthShell from "@/components/auth/auth-shell";
 import { useLanguage } from "@/contexts/language-context";
 import { enAuth, esAuth, ruAuth, hiAuth } from "@/config/text/auth.text";
 import { getEmailMethods } from "@/lib/auth";
@@ -21,36 +16,33 @@ import { providerHint } from "@/lib/identity";
 
 const langTextMap = { en: enAuth, es: esAuth, ru: ruAuth, hi: hiAuth } as const;
 
-function SocialButtons({ callbackUrl, social }: { callbackUrl: string; social: any }) {
+function SocialButtons({ callbackUrl, social }: { callbackUrl: string; social: Record<string, string> }) {
   return (
-    <div className="space-y-3">
-      <Button
+    <div className="space-y-2.5">
+      <button
         type="button"
-        variant="outline"
-        className="w-full"
         onClick={() => signIn("google", { callbackUrl })}
+        className="app-btn-ghost w-full"
       >
-        <FcGoogle className="h-5 w-5 mr-2" />
+        <FcGoogle className="h-5 w-5" />
         {social.google}
-      </Button>
-      <Button
+      </button>
+      <button
         type="button"
-        variant="outline"
-        className="w-full"
         onClick={() => signIn("github", { callbackUrl })}
+        className="app-btn-ghost w-full"
       >
-        <FaGithub className="h-5 w-5 mr-2" />
+        <FaGithub className="h-5 w-5" />
         {social.github}
-      </Button>
-      <Button
+      </button>
+      <button
         type="button"
-        variant="outline"
-        className="w-full"
         onClick={() => signIn("zoho", { callbackUrl })}
+        className="app-btn-ghost w-full"
       >
-        <ZohoIcon className="h-5 w-5 mr-2" />
+        <ZohoIcon className="h-5 w-5" />
         {social.zoho}
-      </Button>
+      </button>
     </div>
   );
 }
@@ -67,8 +59,8 @@ function SigninContent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
     if (!email || !password) {
       setError(s.errors.fillAll);
       return;
@@ -96,93 +88,95 @@ function SigninContent() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
-      <Link href="/" className="flex justify-center mb-6">
-        <PikDBLogo tone="light" size={40} />
-      </Link>
-      <h1 className="text-2xl font-semibold text-gray-900 text-center">{s.title}</h1>
-      <p className="text-sm text-gray-500 text-center mt-1 mb-6">
-        {s.subtitle}
-      </p>
-
+    <AuthShell title={s.title} subtitle={s.subtitle} badge={s.badge}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email">{s.email}</Label>
+          <label htmlFor="email" className="app-label">
+            {s.email}
+          </label>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <Input
+            <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" />
+            <input
               id="email"
               type="email"
               placeholder={s.emailPlaceholder}
-              className="pl-10"
+              className="app-input pl-10"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               autoComplete="email"
             />
           </div>
         </div>
+
         <div className="space-y-2">
-          <Label htmlFor="password">{s.password}</Label>
+          <label htmlFor="password" className="app-label">
+            {s.password}
+          </label>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <Input
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" />
+            <input
               id="password"
               type="password"
               placeholder={s.passwordPlaceholder}
-              className="pl-10"
+              className="app-input pl-10"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
             />
           </div>
         </div>
-        <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white" disabled={isSubmitting}>
+
+        {error && (
+          <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+            {error}
+          </p>
+        )}
+
+        <button type="submit" className="app-btn-primary w-full" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               {s.submitting}
             </>
           ) : (
             s.submit
           )}
-        </Button>
+        </button>
       </form>
-
-      {error && <p className="text-sm text-red-500 mt-3 text-center">{error}</p>}
 
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-gray-200" />
+          <span className="w-full border-t border-line" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-2 text-gray-400">{t.or}</span>
+        <div className="relative flex justify-center">
+          <span className="bg-cream px-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-mutedInk">
+            {t.or}
+          </span>
         </div>
       </div>
 
       <SocialButtons callbackUrl={callbackUrl} social={t.social} />
 
-      <p className="text-sm text-gray-500 text-center mt-6">
+      <p className="mt-6 text-center text-sm text-ink-soft">
         {s.noAccount}{" "}
-        <Link href="/auth/signup" className="text-blue-600 hover:underline font-medium">
+        <Link href="/signup" className="font-semibold text-leaf hover:underline">
           {s.signUp}
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }
 
 export default function SigninPage() {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
-          </div>
-        }
-      >
-        <SigninContent />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-cream">
+          <Loader2 className="h-6 w-6 animate-spin text-leaf" />
+        </div>
+      }
+    >
+      <SigninContent />
+    </Suspense>
   );
 }

@@ -10,9 +10,9 @@ export default function Message({ message, color }: { message: string; color: 1 
     const { lang } = useLanguage();
     const t = langTextMap[lang] ?? enPop.message;
     const type = {
-        1: "bg-green-500", // success
+        1: "bg-leaf",      // success
         2: "bg-red-500",   // error
-        3: "bg-teal-400",  // message
+        3: "bg-ink-soft",  // message
     };
     const [isVisible, setIsVisible] = useState(true);
     const handleDismiss = () => {
@@ -25,7 +25,7 @@ export default function Message({ message, color }: { message: string; color: 1 
 
     return (
         <div className="fixed bottom-4 left-4 z-50 w-11/12 md:w-3/4 lg:w-1/3 mx-auto">
-            <div className="bg-gray-800 text-white rounded-xl md:rounded-full lg:rounded-full flex flex-col md:flex-row items-start md:items-center justify-between p-4">
+            <div className="flex flex-col items-start justify-between rounded-xl bg-ink p-4 text-white md:flex-row md:items-center md:rounded-full lg:rounded-full">
                 <div className="flex items-start md:items-center px-4 py-2 flex-grow">
                     <img draggable={false} src="assets/icons/notify.svg" alt="Notify Icon" className="h-8 w-8 mr-4 text-black"/>
                     <div>

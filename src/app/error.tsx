@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/contexts/language-context";
 import { enCommon, esCommon, ruCommon, hiCommon } from "@/config/text/common.text";
+import { RotateCcw } from "lucide-react";
 
 const langTextMap = { en: enCommon, es: esCommon, ru: ruCommon, hi: hiCommon } as const;
 
@@ -16,19 +17,16 @@ export default function Error({
   const t = langTextMap[lang] ?? enCommon;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center px-4">
-        <h1 className="text-6xl font-bold text-gray-900 mb-4">500</h1>
-        <p className="text-xl text-gray-600 mb-8">
-          {t.error.title}
-        </p>
-        <button
-          onClick={reset}
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-        >
+    <main className="flex min-h-screen items-center justify-center bg-cream px-4 text-ink">
+      <div className="app-card w-full max-w-md p-8 text-center sm:p-10">
+        <span className="app-badge-accent">Something went wrong</span>
+        <h1 className="mt-5 text-5xl font-bold tracking-tight text-ink">500</h1>
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{t.error.title}</p>
+        <button onClick={reset} className="app-btn-primary mt-8 w-full">
+          <RotateCcw className="h-4 w-4" />
           {t.error.tryAgain}
         </button>
       </div>
-    </div>
+    </main>
   );
 }

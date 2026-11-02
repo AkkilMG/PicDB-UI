@@ -7,18 +7,18 @@ import { useLanguage } from "@/contexts/language-context";
 import { enHome, esHome, hiHome, ruHome } from "@/config/text/home.text";
 
 const AboutSection = dynamic(() => import("@/components/home/about"), {
-  loading: () => <div className="min-h-screen bg-gray-50" />,
+  loading: () => <div className="min-h-screen bg-cream" />,
 });
 const SavingsCalculator = dynamic(
   () => import("@/components/home/saving").then((m) => ({ default: m.SavingsCalculator })),
-  { loading: () => <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" /> }
+  { loading: () => <div className="min-h-screen bg-cream" /> }
 );
 const TestimonialsSection = dynamic(
   () => import("@/components/home/testimonials").then((m) => ({ default: m.TestimonialsSection })),
-  { loading: () => <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-purple-100" /> }
+  { loading: () => <div className="min-h-screen bg-cream" /> }
 );
 const Footer = dynamic(() => import("@/components/main/footer"), {
-  loading: () => <div className="h-64 bg-black" />,
+  loading: () => <div className="h-64 bg-ink" />,
 });
 const ChatBot = dynamic(() => import("@/components/pop/chatbot-icon"), { ssr: false });
 
@@ -26,7 +26,7 @@ const testimonialsData = [
   {
     id: 1,
     logo: "",
-    logoColor: "text-blue-600",
+    logoColor: "text-leaf",
     rating: 4.9,
     quote: "PikDB is incredibly easy to use and has streamlined our workflow. Uploading and managing images is now effortless for our whole team.",
     name: "Rahul Sharma",
@@ -37,7 +37,7 @@ const testimonialsData = [
   {
     id: 2,
     logo: "",
-    logoColor: "text-green-600",
+    logoColor: "text-leaf",
     rating: 4.8,
     quote: "The free plan is generous and lets us get started without worrying about costs. It's perfect for startups and small businesses.",
     name: "Arjun Rao",
@@ -48,7 +48,7 @@ const testimonialsData = [
   {
     id: 3,
     logo: "",
-    logoColor: "text-purple-700",
+    logoColor: "text-leaf",
     rating: 4.9,
     quote: "Support is always quick to respond and genuinely helpful. Any questions we had were resolved in no time, which is rare these days.",
     name: "Naveen Shetty",
@@ -59,7 +59,7 @@ const testimonialsData = [
   {
     id: 4,
     logo: "",
-    logoColor: "text-pink-600",
+    logoColor: "text-leaf",
     rating: 5.0,
     quote: "It's great to see a product made in India that matches global standards. We're proud to use PikDB for our projects.",
     name: "Rakesh Pai",
@@ -70,7 +70,7 @@ const testimonialsData = [
   {
     id: 5,
     logo: "",
-    logoColor: "text-yellow-600",
+    logoColor: "text-amberAccent",
     rating: 4.7,
     quote: "PikDB is reliable and simple, but also powerful enough for our growing needs. Our team collaboration has improved a lot.",
     name: "Dilan Perera",

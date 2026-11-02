@@ -10,6 +10,20 @@ export default {
   theme: {
   	extend: {
   		colors: {
+  			cream: '#f3f3f2',
+  			ink: {
+  				DEFAULT: '#141414',
+  				soft: '#54555c',
+  			},
+  			line: '#e7e7e5',
+  			leaf: {
+  				DEFAULT: '#5b8c3a',
+  				light: '#8fbf5a',
+  				soft: '#eef5e7',
+  			},
+  			limeAccent: '#d7e86b',
+  			amberAccent: '#f5a742',
+  			mutedInk: '#8b8d94',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

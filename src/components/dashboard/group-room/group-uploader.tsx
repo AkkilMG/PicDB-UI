@@ -6,7 +6,6 @@ import { useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Upload, X, FileImage, Loader2 } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
 
@@ -72,8 +71,8 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
 
       if (result.success) {
         toast({
-          title: "Image uploaded successfully!",
-          description: `${selectedFile.name} has been shared with the group.`,
+          title: data.extra.groupUploader.successTitle,
+          description: data.extra.groupUploader.successDescription.replace("{name}", selectedFile.name),
         })
         setTimeout(() => {
           setSelectedFile(null)
@@ -85,7 +84,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
       } else {
         if (result.code === "GROUP_QUOTA_EXCEEDED") {
           toast({
-            title: data.status?.error || "Upload failed",
+            title: data.status?.error || data.extra.groupUploader.failedTitle,
             description: result.error,
             variant: "destructive",
           })
@@ -99,8 +98,8 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
     } catch (error) {
       console.error("Upload failed:", error)
       toast({
-        title: "Upload failed",
-        description: "There was an error uploading your image.",
+        title: data.extra.groupUploader.failedTitle,
+        description: data.extra.groupUploader.failedDescription,
         variant: "destructive",
       })
       setIsUploading(false)
@@ -123,18 +122,28 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
   }
 
   return (
-    <Card className="w-full max-w-2xl mx-auto border-0 sm:border shadow-none sm:shadow-lg">
-      <CardHeader className="flex flex-row items-center justify-between pb-3 sm:pb-6 px-4 sm:px-6">
-        <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-          <Upload className="h-4 w-4 sm:h-5 sm:w-5" />
-          <span className="hidden sm:inline">{data.modals.upload.title}</span>
-          <span className="sm:hidden">{data.modals.upload.description}</span>
-        </CardTitle>
-        <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8 sm:h-10 sm:w-10">
-          <X className="h-3 w-3 sm:h-4 sm:w-4" />
-        </Button>
-      </CardHeader>
-      <CardContent className="space-y-3 sm:space-y-4 px-4 sm:px-6 pb-4 sm:pb-6">
+    <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-cream shadow-xl">
+      <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3 sm:px-6 sm:py-4">
+        <div className="flex items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+            <Upload className="h-4 w-4" />
+          </span>
+          <h2 className="text-sm font-semibold text-ink sm:text-base">
+            <span className="hidden sm:inline">{data.modals.upload.title}</span>
+            <span className="sm:hidden">{data.modals.upload.description}</span>
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+          aria-label={data.actions?.close || "Close"}
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="space-y-3 p-4 sm:space-y-4 sm:p-6">
         {!selectedFile ? (
           <div>
             <Input
@@ -145,66 +154,66 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
               className="hidden"
               id="image-upload"
             />
-            <label htmlFor="image-upload" className="cursor-pointer block">
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-gray-400 hover:bg-gray-50 transition-colors">
-                <FileImage className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-gray-400 mb-3 sm:mb-4" />
-                <p className="text-base sm:text-lg font-medium text-gray-900 mb-1 sm:mb-2">
+            <label htmlFor="image-upload" className="block cursor-pointer">
+              <div className="rounded-xl border-2 border-dashed border-line bg-white p-6 text-center transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04] sm:p-8">
+                <FileImage className="mx-auto mb-3 h-10 w-10 text-line sm:mb-4 sm:h-12 sm:w-12" />
+                <p className="mb-1 text-base font-medium text-ink sm:mb-2 sm:text-lg">
                   <span className="hidden sm:inline">{data.modals.upload.click}</span>
                   <span className="sm:hidden">{data.modals.upload.tap}</span>
                 </p>
-                <p className="text-xs sm:text-sm text-gray-500">{data.modals.upload.format}</p>
+                <p className="text-xs text-mutedInk sm:text-sm">{data.modals.upload.format}</p>
               </div>
             </label>
           </div>
         ) : (
           <div className="space-y-3 sm:space-y-4">
-            {/* Preview */}
-            <div className="relative">
+            <div className="relative overflow-hidden rounded-xl border border-line bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preview || "/placeholder.svg"}
                 alt="Preview"
-                className="w-full h-48 sm:h-64 object-cover rounded-lg border"
+                className="h-48 w-full object-cover sm:h-64"
               />
             </div>
 
-            {/* File Info */}
-            <div className="bg-gray-50 rounded-lg p-3 sm:p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium text-gray-900 text-sm sm:text-base truncate">{selectedFile.name}</p>
-                  <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                    <span className="block sm:inline">{formatFileSize(selectedFile.size)}</span>
-                    <span className="hidden sm:inline"> • </span>
-                    <span className="block sm:inline">{data.modals.upload.share.replace("{username}", username)}</span>
-                  </p>
-                </div>
-              </div>
+            <div className="rounded-xl border border-line bg-white p-3 sm:p-4">
+              <p className="truncate text-sm font-medium text-ink sm:text-base">{selectedFile.name}</p>
+              <p className="mt-1 text-xs text-mutedInk sm:text-sm">
+                <span className="block sm:inline">{formatFileSize(selectedFile.size)}</span>
+                <span className="hidden sm:inline"> · </span>
+                <span className="block sm:inline">{data.modals.upload.share.replace("{username}", username)}</span>
+              </p>
             </div>
 
-            {/* Progress */}
             {isUploading && (
               <div className="space-y-2">
                 <Progress value={progress} className="h-2" />
-                <p className="text-xs sm:text-sm text-center text-gray-600">{progress}% {data.modals.upload.uploaded}</p>
+                <p className="text-center text-xs text-mutedInk sm:text-sm">
+                  {progress}% {data.modals.upload.uploaded}
+                </p>
               </div>
             )}
 
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
-              <Button variant="outline" onClick={clearSelection} disabled={isUploading} className="flex-1 h-10 sm:h-auto text-sm sm:text-base">
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+              <Button
+                variant="outline"
+                onClick={clearSelection}
+                disabled={isUploading}
+                className="h-10 flex-1 border-line bg-white text-sm text-ink hover:bg-cream sm:h-auto sm:text-base"
+              >
                 <span className="hidden sm:inline">{data.modals.upload.choose}</span>
                 <span className="sm:hidden">{data.modals.upload.change}</span>
               </Button>
-              <Button onClick={handleUpload} disabled={isUploading} className="flex-1 h-10 sm:h-auto text-sm sm:text-base">
+              <Button onClick={handleUpload} disabled={isUploading} className="h-10 flex-1 text-sm sm:h-auto sm:text-base">
                 {isUploading ? (
                   <>
-                    <Loader2 className="mr-2 h-3 w-3 sm:h-4 sm:w-4 animate-spin" />
+                    <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" />
                     <span className="hidden sm:inline">{data.modals.upload.uploading}...</span>
                     <span className="sm:hidden">{data.modals.upload.uploading}</span>
                   </>
                 ) : (
                   <>
-                    <Upload className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+                    <Upload className="mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     <span className="hidden sm:inline">{data.modals.upload.shareImg}</span>
                     <span className="sm:hidden">{data.modals.upload.sharee}</span>
                   </>
@@ -213,7 +222,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
             </div>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

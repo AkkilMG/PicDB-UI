@@ -1,0 +1,114 @@
+"use client";
+
+import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Settings,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+interface ProfileMenuProps {
+  variant: "user" | "admin";
+}
+
+export default function ProfileMenu({ variant }: ProfileMenuProps) {
+  const { data: session, status } = useSession();
+  const user = session?.user as
+    | { name?: string | null; email?: string | null; image?: string | null; role?: string }
+    | undefined;
+
+  if (status === "loading") {
+    return <div className="h-9 w-9 animate-pulse rounded-full bg-white" />;
+  }
+
+  if (!user) {
+    return (
+      <Link
+        href={variant === "admin" ? "/admin" : "/signin"}
+        className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-semibold text-ink transition-colors hover:bg-cream"
+      >
+        <LogIn className="h-3.5 w-3.5" />
+        <span className="hidden sm:inline">Sign in</span>
+      </Link>
+    );
+  }
+
+  const initial = (user.name || user.email || "?").charAt(0).toUpperCase();
+  const homeHref = variant === "admin" ? "/admin/analysis" : "/dashboard";
+  const settingsHref = variant === "admin" ? "/admin/settings" : "/dashboard/settings";
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-2 text-left transition-colors hover:bg-cream"
+          aria-label="Account menu"
+        >
+          {user.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={user.image}
+              alt=""
+              className="h-7 w-7 rounded-full border border-line object-cover"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
+              {initial}
+            </span>
+          )}
+          <span className="hidden max-w-28 truncate text-xs font-semibold text-ink sm:block">
+            {user.name || user.email}
+          </span>
+          <ChevronDown className="hidden h-3.5 w-3.5 text-mutedInk sm:block" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60 rounded-2xl border-line p-2">
+        <DropdownMenuLabel className="px-2 py-2">
+          <p className="truncate text-sm font-semibold text-ink">{user.name || "Account"}</p>
+          <p className="truncate text-[11px] font-normal text-mutedInk">{user.email}</p>
+          {variant === "admin" && (
+            <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-semibold text-leaf">
+              <ShieldCheck className="h-3 w-3" />
+              Admin
+            </span>
+          )}
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator className="bg-line" />
+        <DropdownMenuItem asChild className="rounded-xl px-2 py-2 text-xs font-medium">
+          <Link href={homeHref}>
+            <LayoutDashboard className="h-3.5 w-3.5" />
+            {variant === "admin" ? "Admin dashboard" : "My dashboard"}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className="rounded-xl px-2 py-2 text-xs font-medium">
+          <Link href={settingsHref}>
+            <Settings className="h-3.5 w-3.5" />
+            Settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator className="bg-line" />
+        <DropdownMenuItem
+          className="rounded-xl px-2 py-2 text-xs font-medium text-red-600 focus:text-red-600"
+          onSelect={() => void signOut({ callbackUrl: "/" })}
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

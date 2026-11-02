@@ -1,36 +1,29 @@
-"use client"
+"use client";
 
-import type React from "react"
-
-import { useEffect, useState } from "react"
-import { Check, AlertCircle, Send } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { saveReport } from "@/lib/report"
+import type React from "react";
+import { useState } from "react";
+import { AlertCircle, Check, Loader2, Send } from "lucide-react";
+import { saveReport } from "@/lib/report";
 
 interface FormData {
-  report: string
-  contact: string
-  link: string
+  report: string;
+  contact: string;
+  link: string;
 }
 
-export default function EmailForm({data}: {data: any}) {
+export default function EmailForm({ data }: { data: any }) {
   const [formData, setFormData] = useState<FormData>({
     report: "",
     contact: "",
-    link: ""
-  })
+    link: "",
+  });
 
-  const [otherReason, setOtherReason] = useState<string>("")
-  const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isLinkValid, setIsLinkValid] = useState<boolean | null>(null)
+  const [otherReason, setOtherReason] = useState<string>("");
+  const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLinkValid, setIsLinkValid] = useState<boolean | null>(null);
 
-  // List of report options
-const reportOptions = [
+  const reportOptions = [
     { value: "violent", label: data.options.violent },
     { value: "restricted", label: data.options.restricted },
     { value: "18+", label: data.options.adult },
@@ -40,235 +33,219 @@ const reportOptions = [
     { value: "spam", label: data.options.spam },
     { value: "sensitive", label: data.options.sensitive },
     { value: "privacy", label: data.options.privacy },
-    { value: "others", label: data.options.others }
-]
+    { value: "others", label: data.options.others },
+  ];
 
-  // Email validation function
   const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    return emailRegex.test(email)
-  }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
 
   const validateLink = (link: string): boolean => {
+    const urlRegex =
+      /^https:\/\/(picdb\.Arkynox\.workers\.dev\/(d|download|v|view)\/[A-Za-z0-9]+|picdb-api\.Arkynox\.com\/(d|download|v|view)\/[A-Za-z0-9]+)$/;
+    return urlRegex.test(link);
+  };
 
-    const urlRegex = /^https:\/\/(picdb\.Arkynox\.workers\.dev\/(d|download|v|view)\/[A-Za-z0-9]+|picdb-api\.Arkynox\.com\/(d|download|v|view)\/[A-Za-z0-9]+)$/
-    return urlRegex.test(link)
-  }
-
-  // Handle input changes
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
 
-    // Validate email on change
     if (name === "contact") {
-      if (value === "") {
-        setIsEmailValid(null)
-      } else {
-        setIsEmailValid(validateEmail(value))
-      }
+      setIsEmailValid(value === "" ? null : validateEmail(value));
     }
 
     if (name === "link") {
-      if (value === "") {
-        setIsLinkValid(null)
-      } else {
-        setIsLinkValid(validateLink(value))
-      }
+      setIsLinkValid(value === "" ? null : validateLink(value));
     }
+  };
 
-  }
-
-  // Handle report selection
   const handleReportChange = (value: string) => {
-    setFormData((prev) => ({ ...prev, report: value }))
-  }
+    setFormData((prev) => ({ ...prev, report: value }));
+  };
 
-  // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    // Validate form before submission
     if (!formData.report) {
-      alert("Please select a report")
-      return
+      alert(data.form.errors.selectReport);
+      return;
     }
 
     if (!formData.contact || !isEmailValid) {
-      alert("Please enter a valid contact email")
-      return
+      alert(data.form.errors.invalidContact);
+      return;
     }
 
     if (!formData.link) {
-      alert("Please enter a link")
-      return
+      alert(data.form.errors.enterLink);
+      return;
     }
 
     if (formData.report === "others" && !otherReason) {
-      alert("Please specify the reason for reporting")
-      return
+      alert(data.form.errors.specifyReason);
+      return;
     }
 
     if (formData.report === "others") {
-        setFormData((prev) => ({ ...prev, report: otherReason }))
+      setFormData((prev) => ({ ...prev, report: otherReason }));
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
-      setFormData({
-        report: "",
-        contact: "",
-        link: ""
-      })
-      setIsEmailValid(null)
-
-      var send = await saveReport({ ...formData })
+      const send = await saveReport({ ...formData });
       if (send.success) {
-        alert("notification sent successfully!")
+        alert(data.form.errors.success);
         window.location.href = "/dashboard";
       } else {
-        alert("Failed to send notification. Please try again.")
+        alert(data.form.errors.failed);
       }
 
+      setFormData({ report: "", contact: "", link: "" });
+      setIsEmailValid(null);
+      setIsLinkValid(null);
     } catch (error) {
-      console.log("Error sending notification:", error)
-      alert("Failed to send notification. Please try again.")
+      console.log("Error sending notification:", error);
+      alert(data.form.errors.failed);
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
-    <Card className="shadow-lg bg-white border-slate-200 mt-2 xl:m-6">
+    <div className="app-card overflow-hidden">
       <form onSubmit={handleSubmit}>
-        <CardHeader className="border-b rounded-t-lg">
-          <h2 className="text-xl font-semibold text-slate-800">{data.form.title}</h2>
-        </CardHeader>
+        <div className="border-b border-line px-5 py-4">
+          <h2 className="text-base font-semibold text-ink">{data.form.title}</h2>
+        </div>
 
-        <CardContent className="space-y-6 pt-6">
-          {/* report Dropdown */}
-          <div className="flex gap-4 items-end">
-            <div className="flex-1 space-y-1">
-              <Label htmlFor="report" className="text-sm font-medium">
+        <div className="space-y-5 p-5">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="report" className="app-label">
                 {data.form.type}
-              </Label>
-              <Select value={formData.report} onValueChange={handleReportChange}>
-                <SelectTrigger id="report" className="w-full focus:ring-2 focus:ring-emerald-500">
-                  <SelectValue placeholder="Select report" />
-                </SelectTrigger>
-                <SelectContent>
-                  {reportOptions.map((option) => (
-                    <SelectItem className="hover:bg-slate-50 bg-white border-none" key={option.value} value={option.value}>
-                      {option.label} ({option.value})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              </label>
+              <select
+                id="report"
+                value={formData.report}
+                onChange={(e) => handleReportChange(e.target.value)}
+                className="app-input"
+              >
+                <option value="">{data.form.selectPlaceholder}</option>
+                {reportOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label} ({option.value})
+                  </option>
+                ))}
+              </select>
             </div>
             {formData.report === "others" && (
-              <div className="flex-1 space-y-1">
-                <Label htmlFor="otherReason" className="text-sm font-medium">
+              <div className="space-y-1.5">
+                <label htmlFor="otherReason" className="app-label">
                   {data.form.reason}
-                </Label>
-                <input type="text" id="otherReason" value={otherReason} onChange={(e) => setOtherReason(e.target.value)}
-                  placeholder="Describe the issue..." className="min-h-[38px] w-full rounded-md px-3 focus:ring-2 focus:ring-emerald-500"
+                </label>
+                <input
+                  type="text"
+                  id="otherReason"
+                  value={otherReason}
+                  onChange={(e) => setOtherReason(e.target.value)}
+                  placeholder={data.form.otherPlaceholder}
+                  className="app-input"
                 />
               </div>
             )}
           </div>
 
-          {/* contact Email with validation */}
-          <div className="space-y-2">
-            <Label htmlFor="contact" className="text-sm font-medium">
+          <div className="space-y-1.5">
+            <label htmlFor="contact" className="app-label">
               {data.form.contact}
-            </Label>
+            </label>
             <div className="relative">
-              <Input id="contact" name="contact" type="email" value={formData.contact} 
-                onChange={handleChange} placeholder="contact@example.com"
-                className={`pr-10 ${
-                  isLinkValid === false
-                    ? "border-red-300 focus-visible:ring-red-500"
-                    : isLinkValid === true
-                      ? "border-green-300 focus-visible:ring-green-500"
+              <input
+                id="contact"
+                name="contact"
+                type="email"
+                value={formData.contact}
+                onChange={handleChange}
+                placeholder={data.form.contactPlaceholder}
+                className={`app-input pr-10 ${
+                  isEmailValid === false
+                    ? "border-red-300 focus:border-red-400 focus:ring-red-200"
+                    : isEmailValid === true
+                      ? "border-leaf/60"
                       : ""
                 }`}
               />
               {isEmailValid !== null && (
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
                   {isEmailValid ? (
-                    <Check className="h-5 w-5 text-green-500" />
+                    <Check className="h-4 w-4 text-leaf" />
                   ) : (
-                    <AlertCircle className="h-5 w-5 text-red-500" />
+                    <AlertCircle className="h-4 w-4 text-red-500" />
                   )}
                 </div>
               )}
             </div>
-            {isEmailValid === false && <p className="text-sm text-red-500 mt-1">Please enter a valid email address</p>}
+            {isEmailValid === false && (
+              <p className="text-xs text-red-500">{data.form.invalidEmail}</p>
+            )}
           </div>
 
-          
-
-          {/* link with validation */}
-          <div className="space-y-2">
-            <Label htmlFor="link" className="text-sm font-medium">
+          <div className="space-y-1.5">
+            <label htmlFor="link" className="app-label">
               {data.form.link}
-            </Label>
+            </label>
             <div className="relative">
-              <Input id="link" name="link" type="text" value={formData.link} 
-                onChange={handleChange} placeholder="Enter the link to the content"
-                className={`pr-10 ${
-                  isEmailValid === false
-                    ? "border-red-300 focus-visible:ring-red-500"
-                    : isEmailValid === true
-                      ? "border-green-300 focus-visible:ring-green-500"
+              <input
+                id="link"
+                name="link"
+                type="text"
+                value={formData.link}
+                onChange={handleChange}
+                placeholder={data.form.linkPlaceholder}
+                className={`app-input pr-10 ${
+                  isLinkValid === false
+                    ? "border-red-300 focus:border-red-400 focus:ring-red-200"
+                    : isLinkValid === true
+                      ? "border-leaf/60"
                       : ""
                 }`}
               />
               {isLinkValid !== null && (
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
                   {isLinkValid ? (
-                    <Check className="h-5 w-5 text-green-500" />
+                    <Check className="h-4 w-4 text-leaf" />
                   ) : (
-                    <AlertCircle className="h-5 w-5 text-red-500" />
+                    <AlertCircle className="h-4 w-4 text-red-500" />
                   )}
                 </div>
               )}
             </div>
-            {isLinkValid === false && <p className="text-sm text-red-500 mt-1">Please enter a valid link</p>}
-           </div>
-        </CardContent>
+            {isLinkValid === false && (
+              <p className="text-xs text-red-500">{data.form.invalidLink}</p>
+            )}
+          </div>
+        </div>
 
-        <CardFooter className="flex justify-end border-t p-6 text-lg rounded-b-lg">
-          <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white p-4" disabled={isSubmitting}>
+        <div className="flex justify-end border-t border-line px-5 py-4">
+          <button type="submit" className="app-btn-primary" disabled={isSubmitting}>
             {isSubmitting ? (
               <>
-                <svg
-                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
+                <Loader2 className="h-4 w-4 animate-spin" />
                 {data.form.reporting}
               </>
             ) : (
               <>
-                <Send className="mr-2 h-4 w-4" />
+                <Send className="h-4 w-4" />
                 {data.form.send}
               </>
             )}
-          </Button>
-        </CardFooter>
+          </button>
+        </div>
       </form>
-    </Card>
-  )
+    </div>
+  );
 }

@@ -5,7 +5,13 @@ export const enAuth = {
         zoho: "Continue with Zoho",
     },
     or: "Or",
+    shell: {
+        footer: "Secure sign-in by Arkynox. Your library stays private.",
+        visualTitle: "Your cloud, organized.",
+        visualSubtitle: "Upload, favorite, and share in one place.",
+    },
     signin: {
+        badge: "Welcome back",
         title: "Welcome back",
         subtitle: "Sign in to keep your library synced and remove storage limits.",
         email: "Email",
@@ -23,6 +29,7 @@ export const enAuth = {
         },
     },
     signup: {
+        badge: "Create your library",
         title: "Create your account",
         subtitle: "Sign up to store more than 100MB and access your library anywhere.",
         name: "Name",
@@ -73,7 +80,13 @@ export const esAuth = {
         zoho: "Continuar con Zoho",
     },
     or: "O",
+    shell: {
+        footer: "Inicio de sesión seguro por Arkynox. Tu biblioteca permanece privada.",
+        visualTitle: "Tu nube, organizada.",
+        visualSubtitle: "Sube, marca favoritos y comparte en un solo lugar.",
+    },
     signin: {
+        badge: "Bienvenido de nuevo",
         title: "Bienvenido de nuevo",
         subtitle: "Inicia sesión para mantener tu biblioteca sincronizada y eliminar los límites de almacenamiento.",
         email: "Correo electrónico",
@@ -91,6 +104,7 @@ export const esAuth = {
         },
     },
     signup: {
+        badge: "Crea tu biblioteca",
         title: "Crea tu cuenta",
         subtitle: "Regístrate para almacenar más de 100MB y acceder a tu biblioteca en cualquier lugar.",
         name: "Nombre",
@@ -141,7 +155,13 @@ export const ruAuth = {
         zoho: "Продолжить с Zoho",
     },
     or: "Или",
+    shell: {
+        footer: "Безопасный вход от Arkynox. Ваша библиотека остается приватной.",
+        visualTitle: "Ваше облако, в порядке.",
+        visualSubtitle: "Загружайте, добавляйте в избранное и делитесь в одном месте.",
+    },
     signin: {
+        badge: "С возвращением",
         title: "С возвращением",
         subtitle: "Войдите, чтобы синхронизировать библиотеку и снять ограничения хранилища.",
         email: "Эл. почта",
@@ -159,6 +179,7 @@ export const ruAuth = {
         },
     },
     signup: {
+        badge: "Создайте свою библиотеку",
         title: "Создайте аккаунт",
         subtitle: "Зарегистрируйтесь, чтобы хранить более 100МБ и иметь доступ к библиотеке откуда угодно.",
         name: "Имя",
@@ -209,7 +230,13 @@ export const hiAuth = {
         zoho: "Zoho के साथ जारी रखें",
     },
     or: "या",
+    shell: {
+        footer: "Arkynox द्वारा सुरक्षित साइन-इन। आपकी लाइब्रेरी निजी रहती है।",
+        visualTitle: "आपका क्लाउड, व्यवस्थित।",
+        visualSubtitle: "एक ही स्थान पर अपलोड, पसंदीदा और साझा करें।",
+    },
     signin: {
+        badge: "वापसी पर स्वागत है",
         title: "वापसी पर स्वागत है",
         subtitle: "अपनी लाइब्रेरी सिंक रखने और स्टोरेज सीमाएँ हटाने के लिए साइन इन करें।",
         email: "ईमेल",
@@ -227,6 +254,7 @@ export const hiAuth = {
         },
     },
     signup: {
+        badge: "अपनी लाइब्रेरी बनाएं",
         title: "अपना खाता बनाएं",
         subtitle: "100MB से अधिक संग्रहीत करने और कहीं भी अपनी लाइब्रेरी तक पहुंचने के लिए साइन अप करें।",
         name: "नाम",
