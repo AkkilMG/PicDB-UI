@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { getLibraryUserId, getLibraryDoc, computeTotalBytes } from "@/lib/libraryServer";
-import { joinFolder, parentOf, folderName, ROOT_FOLDER, LibraryDoc } from "@/lib/types";
+import {
+  joinFolder,
+  parentOf,
+  folderName,
+  isReservedRootFolderName,
+  isValidFolderSegment,
+  ROOT_FOLDER,
+  LibraryDoc,
+} from "@/lib/types";
 
 interface FolderMarkerDoc {
   _id?: any;
@@ -19,7 +27,18 @@ function isValidPath(path: unknown): path is string {
   if (typeof path !== "string" || !path.startsWith("://")) return false;
   const rest = path.slice(3);
   if (rest === "") return true;
-  return rest.split("/").every((seg) => seg.length > 0 && seg !== ".." && seg !== ".");
+  return rest.split("/").every(isValidFolderSegment);
+}
+
+function validateFolderName(name: unknown, parent: string): string | null {
+  if (typeof name !== "string") return "Invalid folder name";
+  const trimmed = name.trim();
+  if (!trimmed || trimmed !== name) return "Invalid folder name";
+  if (!isValidFolderSegment(trimmed)) return "Invalid folder name";
+  if (parent === ROOT_FOLDER && isReservedRootFolderName(trimmed)) {
+    return "That name is reserved for a dashboard page";
+  }
+  return null;
 }
 
 // GET - list folder markers directly under a path (default root)
@@ -77,12 +96,13 @@ export async function POST(request: NextRequest) {
 
   try {
     const { parent, name } = await request.json();
-    if (typeof name !== "string" || !name.trim() || name.includes("/")) {
-      return NextResponse.json({ success: false, error: "Invalid folder name" }, { status: 400 });
-    }
     const parentPath = parent || ROOT_FOLDER;
     if (!isValidPath(parentPath)) {
       return NextResponse.json({ success: false, error: "Invalid parent path" }, { status: 400 });
+    }
+    const nameError = validateFolderName(name, parentPath);
+    if (nameError) {
+      return NextResponse.json({ success: false, error: nameError }, { status: 400 });
     }
 
     const path = joinFolder(parentPath, name.trim());
@@ -117,11 +137,13 @@ export async function PUT(request: NextRequest) {
     if (!isValidPath(path) || path === ROOT_FOLDER) {
       return NextResponse.json({ success: false, error: "Invalid path" }, { status: 400 });
     }
-    if (typeof newName !== "string" || !newName.trim() || newName.includes("/")) {
-      return NextResponse.json({ success: false, error: "Invalid folder name" }, { status: 400 });
+    const parent = parentOf(path);
+    const nameError = validateFolderName(newName, parent);
+    if (nameError) {
+      return NextResponse.json({ success: false, error: nameError }, { status: 400 });
     }
 
-    const newPath = joinFolder(parentOf(path), newName.trim());
+    const newPath = joinFolder(parent, newName.trim());
     if (newPath === path) return NextResponse.json({ success: true, noop: true });
 
     const db = await getMongoClient();

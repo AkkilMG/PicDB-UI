@@ -43,6 +43,7 @@ interface LibraryContextValue {
   purge: (id: string) => Promise<void>;
   toggleFavorite: (id: string) => Promise<void>;
   moveImage: (id: string, folder: string) => Promise<void>;
+  renameImage: (id: string, title: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -240,6 +241,21 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     [identity]
   );
 
+  const renameImage = useCallback(
+    async (id: string, title: string) => {
+      if (!identity) return;
+      const nextTitle = title.trim();
+      if (!nextTitle) return;
+      setImages((prev) => prev.map((i) => (i.id === id ? { ...i, title: nextTitle } : i)));
+      await fetch("/api/library/items", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, title: nextTitle }),
+      }).catch(() => {});
+    },
+    [identity]
+  );
+
   const value = useMemo(
     () => ({
       loading: identityLoading || loading,
@@ -254,9 +270,10 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       purge,
       toggleFavorite,
       moveImage,
+      renameImage,
       refresh,
     }),
-    [identityLoading, loading, identity, images, trash, storageUsed, quotaExceeded, addImage, softDelete, restore, purge, toggleFavorite, moveImage, refresh]
+    [identityLoading, loading, identity, images, trash, storageUsed, quotaExceeded, addImage, softDelete, restore, purge, toggleFavorite, moveImage, renameImage, refresh]
   );
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

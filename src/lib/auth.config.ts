@@ -12,8 +12,7 @@ export const authConfig = {
   callbacks: {
     authorized({ auth, request }) {
       const { pathname } = request.nextUrl;
-      if (pathname === "/admin") return true;
-      if (pathname.startsWith("/admin/")) {
+      if (pathname.startsWith("/admin")) {
         const role = (auth?.user as any)?.role;
         return !!auth && role === "admin";
       }

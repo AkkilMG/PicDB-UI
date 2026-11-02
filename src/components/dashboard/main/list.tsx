@@ -6,6 +6,7 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   List as ListIcon,
+  Pencil,
   Star,
   Trash2,
 } from "lucide-react";
@@ -20,6 +21,7 @@ interface MainDashboardListProps {
   deleteList: any;
   favoriteList: any;
   moveList?: any;
+  renameList?: any;
   setStepIndex?: any;
   emptyText?: string;
 }
@@ -31,6 +33,7 @@ export default function MainDashboardList({
   deleteList,
   favoriteList,
   moveList,
+  renameList,
   setStepIndex,
   emptyText,
 }: MainDashboardListProps) {
@@ -68,7 +71,7 @@ export default function MainDashboardList({
         data.map((file: any, index: number) => (
           <div
             key={index}
-            className="group collection-item relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group collection collection-item relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             onClick={() => setId(file["id"])}
           >
             <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-leaf-soft">
@@ -101,6 +104,18 @@ export default function MainDashboardList({
                     className={cn("h-4 w-4", file.favorite ? "fill-amberAccent text-amberAccent" : "text-ink-soft")}
                   />
                 </button>
+                {renameList && (
+                  <button
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      renameList(file["id"]);
+                    }}
+                    className="rename rounded-full bg-white/95 p-2 shadow-sm transition hover:bg-white"
+                    title={text.list.rename ?? "Rename"}
+                  >
+                    <Pencil className="h-4 w-4 text-ink-soft" />
+                  </button>
+                )}
                 {moveList && (
                   <button
                     onClick={(event) => {
@@ -171,6 +186,11 @@ export default function MainDashboardList({
             <th scope="col" className="px-3 py-3">
               <span className="sr-only">{text.list.edit}</span>
             </th>
+            {renameList && (
+              <th scope="col" className="px-3 py-3">
+                <span className="sr-only">{text.list.rename ?? "Rename"}</span>
+              </th>
+            )}
             {moveList && (
               <th scope="col" className="px-3 py-3">
                 <span className="sr-only">{text.list.move}</span>
@@ -239,6 +259,22 @@ export default function MainDashboardList({
                     />
                   </button>
                 </td>
+                {renameList && (
+                  <td
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      renameList(file["id"]);
+                    }}
+                    className="px-3 py-3 text-right"
+                  >
+                    <button
+                      className="rename rounded-lg p-1.5 text-ink-soft transition hover:bg-cream"
+                      title={text.list.rename ?? "Rename"}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                  </td>
+                )}
                 {moveList && (
                   <td
                     onClick={(event) => {
@@ -260,7 +296,7 @@ export default function MainDashboardList({
           ) : (
             <tr>
               <td
-                colSpan={moveList ? 6 : 5}
+                colSpan={5 + (renameList ? 1 : 0) + (moveList ? 1 : 0)}
                 className="px-4 py-10 text-center text-sm text-mutedInk"
               >
                 {emptyText ?? text.list.noImage}
@@ -274,11 +310,13 @@ export default function MainDashboardList({
 
   return (
     <>
-      <section className="app-card overflow-hidden">
+      <section className="app-card list-grid overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-line px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-base font-semibold text-ink">{text.list.title}</h2>
-            <p className="text-[11px] text-mutedInk">{data.length} items</p>
+            <p className="text-[11px] text-mutedInk">
+              {data.length} {text.list.items ?? "items"}
+            </p>
           </div>
           <div className="flex items-center rounded-xl bg-cream p-1">
             <button

@@ -4,9 +4,34 @@ import { generateToken } from '@/lib/auth';
 import { getMongoClient } from '@/lib/mongoConnect';
 import { normalizeEmail, providerListLabel } from '@/lib/identity';
 import { cookies } from 'next/headers';
+import { checkRateLimit } from '@/lib/rateLimit';
+import { resolveRequestMeta } from '@/lib/requestContext';
+import { recordSecurityEvent } from '@/lib/securityEvents';
+import { requireHuman, issueTurnstileTicket } from '@/lib/turnstile';
 
 export async function POST(request: Request) {
-  const { email, password } = await request.json();
+  // Turnstile human verification.
+  const human = await requireHuman(request as any, "signin");
+  if (!human.ok) {
+    return NextResponse.json({ success: false, message: human.error }, { status: 403 });
+  }
+
+  // H6/H7 hotfix: rate-limit login attempts per IP to defeat credential stuffing.
+  const meta = await resolveRequestMeta(request as any);
+  const ipRl = await checkRateLimit(`auth:signin:ip:${meta.ip}`, 10, 60 * 1000, { failOpen: true });
+  if (!ipRl.allowed) {
+    await recordSecurityEvent({
+      type: "auth.rate_limited",
+      ip: meta.ip,
+      meta: { endpoint: "/api/auth/signin" },
+    });
+    return NextResponse.json(
+      { success: false, message: "Too many login attempts. Try again in a minute." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(ipRl.windowMs / 1000)) } }
+    );
+  }
+
+  const { email, password } = await (request as any).json();
   const normalizedEmail = normalizeEmail(email);
   if (!normalizedEmail || !password) {
     return NextResponse.json(
@@ -18,23 +43,26 @@ export async function POST(request: Request) {
   const db = await getMongoClient();
   const user = await db.collection('user').findOne({ email: normalizedEmail });
 
-  const providers = user?.providers && typeof user.providers === "object"
-    ? Object.keys(user.providers)
-    : [];
-
-  if (user && !user.password && providers.length) {
-    const label = providerListLabel(providers);
+  // Equalize the response to reduce enumeration signal.
+  if (!user || !user.password) {
+    await recordSecurityEvent({
+      type: "auth.invalid_credentials",
+      ip: meta.ip,
+      meta: { email: normalizedEmail },
+    });
     return NextResponse.json(
-      {
-        success: false,
-        message: `This email is already registered with ${label}. Please sign in with ${label} instead.`,
-        providers,
-      },
+      { success: false, message: 'Invalid credentials' },
       { status: 401 }
     );
   }
 
-  if (!user || !(await bcrypt.compare(password, user.password))) {
+  const validPassword = await bcrypt.compare(password, user.password);
+  if (!validPassword) {
+    await recordSecurityEvent({
+      type: "auth.invalid_credentials",
+      ip: meta.ip,
+      meta: { email: normalizedEmail },
+    });
     return NextResponse.json(
       { success: false, message: 'Invalid credentials' },
       { status: 401 }
@@ -46,5 +74,8 @@ export async function POST(request: Request) {
     httpOnly: true, secure: true, sameSite: 'strict', path: '/',
   });
 
-  return NextResponse.json({ success: true });
+  // Issue a signed ticket so the user skips Turnstile for 30 minutes.
+  const res = NextResponse.json({ success: true });
+  await issueTurnstileTicket(res, "signin", meta.ip);
+  return res;
 }

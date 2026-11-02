@@ -18,4 +18,7 @@ export const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 export const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
 export const ZOHO_CLIENT_ID = process.env.ZOHO_CLIENT_ID;
 export const ZOHO_CLIENT_SECRET = process.env.ZOHO_CLIENT_SECRET;
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+export const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || "";
+export const TURNSTILE_TICKET_SECRET = process.env.TURNSTILE_TICKET_SECRET || JWT_SECRET || "dev-ticket-secret";
 // export const NODE_ENV = process.env.NODE_ENV || 'development',

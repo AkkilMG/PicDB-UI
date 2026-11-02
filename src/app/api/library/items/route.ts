@@ -97,12 +97,23 @@ export async function PATCH(request: NextRequest) {
   const userId = identity.user._id.toString();
 
   try {
-    const { id, favorite, folder } = await request.json();
+    const { id, favorite, folder, title } = await request.json();
     if (!id) {
       return NextResponse.json({ success: false, error: "Image id is required" }, { status: 400 });
     }
     if (folder !== undefined && !validFolder(folder)) {
       return NextResponse.json({ success: false, error: "Invalid folder path" }, { status: 400 });
+    }
+    if (title !== undefined) {
+      if (
+        typeof title !== "string" ||
+        !title.trim() ||
+        title.trim().length > 180 ||
+        title !== title.trim() ||
+        /[\u0000-\u001f]/.test(title)
+      ) {
+        return NextResponse.json({ success: false, error: "Invalid image title" }, { status: 400 });
+      }
     }
 
     const db = await getMongoClient();
@@ -112,6 +123,7 @@ export async function PATCH(request: NextRequest) {
       const next = { ...img };
       if (typeof favorite === "boolean") next.favorite = favorite;
       if (folder !== undefined) next.folder = folder;
+      if (title !== undefined) next.title = title;
       return next;
     });
 

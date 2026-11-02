@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, Settings, X, Zap } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
@@ -46,6 +46,7 @@ export default function Sidebar({
   const { lang } = useLanguage();
   const { storageUsed } = useLibrary();
   const { identity } = useIdentity();
+  const isFirstRender = useRef(true);
   const userText = userTextMap[lang] ?? enSideNav;
   const adminText = (adminTextMap[lang] ?? enAdmin).sidenav;
 
@@ -53,7 +54,6 @@ export default function Sidebar({
   const labels: Record<NavKey, string> = {
     dashboard: userText.dashboard,
     upload: userText.upload,
-    folders: userText.folders,
     groupRoom: userText.groupRoom,
     notifications: variant === "admin" ? adminText.notifications : userText.notification,
     favorite: userText.favorite,
@@ -70,6 +70,10 @@ export default function Sidebar({
   };
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
     onClose();
   }, [pathname, onClose]);
 

@@ -18,7 +18,7 @@ export default function MainDashboardHeader({
         </h1>
       </div>
 
-      <div className="relative mt-5 max-w-2xl">
+      <div className="search-zone relative mt-5 max-w-2xl">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" />
         <input
           type="search"

@@ -8,8 +8,32 @@ import { readGuestSession } from "@/lib/guestSession";
 import { mergeGuestIntoAccount } from "@/lib/userServer";
 import { getRequestMeta } from "@/lib/requestContext";
 import { recordSecurityContext } from "@/lib/securityAudit";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { recordSecurityEvent } from "@/lib/securityEvents";
+import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
+  // Turnstile human verification.
+  const human = await requireHuman(req, "signup");
+  if (!human.ok) {
+    return NextResponse.json({ success: false, message: human.error }, { status: 403 });
+  }
+
+  // H6 hotfix: rate-limit signup attempts per IP to slow enumeration/spam.
+  const meta = await getRequestMeta(req);
+  const ipRl = await checkRateLimit(`auth:signup:ip:${meta.ip}`, 5, 60 * 1000, { failOpen: true });
+  if (!ipRl.allowed) {
+    await recordSecurityEvent({
+      type: "auth.rate_limited",
+      ip: meta.ip,
+      meta: { endpoint: "/api/auth/signup" },
+    });
+    return NextResponse.json(
+      { success: false, message: "Too many signup attempts. Try again in a minute." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(ipRl.windowMs / 1000)) } }
+    );
+  }
+
   const { email, password, name, username } = await req.json();
   const normalizedEmail = normalizeEmail(email);
 
@@ -56,17 +80,9 @@ export async function POST(req: NextRequest) {
   const db = await getMongoClient();
   const existingUser = await db.collection('user').findOne({ email: normalizedEmail });
   if (existingUser) {
-    const providers = existingUser.providers && typeof existingUser.providers === "object"
-      ? Object.keys(existingUser.providers)
-      : [];
-
+    // Equalize the error response to reduce enumeration signal.
     return NextResponse.json(
-      {
-        success: false,
-        message: providers.length ? 'This email is already linked to another sign-in method' : 'User already exists',
-        providers,
-        hasPassword: !!existingUser.password,
-      },
+      { success: false, message: "Unable to create account with this email." },
       { status: 400 }
     );
   }
@@ -109,11 +125,14 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const meta = await getRequestMeta(req);
-    await recordSecurityContext(result.insertedId.toString(), meta);
+    const metaCtx = await getRequestMeta(req);
+    await recordSecurityContext(result.insertedId.toString(), metaCtx);
   } catch (error) {
     console.error("Failed to record security context on signup:", error);
   }
 
-  return NextResponse.json({ success: true });
+  // Issue a signed ticket so the user skips Turnstile for 30 minutes.
+  const res = NextResponse.json({ success: true });
+  await issueTurnstileTicket(res, "signup", meta.ip);
+  return res;
 }

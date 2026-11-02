@@ -1,29 +1,30 @@
 import { getMongoClient } from "@/lib/mongoConnect";
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server";
 import { resolveIdentity, hasUsername } from "@/lib/identityServer";
 
 export async function GET(request: NextRequest) {
   try {
-    const identity = await resolveIdentity()
+    const identity = await resolveIdentity();
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username first" }, { status: 401 })
+      return NextResponse.json({ success: false, error: "Sign in or choose a username first" }, { status: 401 });
     }
     if (!hasUsername(identity.user)) {
-      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 });
     }
 
-    const uid = identity.user._id.toString()
+    const uid = identity.user._id.toString();
     const db = await getMongoClient();
-    const group = db.collection<any>("groups")
-    const groupInfo = await group.aggregate([
-      { $match: { "members.id": uid } }
-    ]).toArray();
+    const group = db.collection<any>("groups");
+    const groupInfo = await group
+      .aggregate([{ $match: { "members.id": uid } }])
+      .toArray();
 
+    // H8 hotfix: never send the bcrypt password hash to the client. The UI
+    // never uses it, and it was previously feeding the C1 IDOR chain.
     const groups = groupInfo.map((g: any) => ({
       id: g._id.toString(),
       name: g.name,
       code: g.code,
-      password: g.password,
       joinedAt:
         g.members.find((m: any) => m.id === uid)?.joinedAt?.toISOString?.() ||
         g.createdAt?.toISOString?.() ||
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
     }));
     return NextResponse.json({ success: true, groups }, { status: 200 });
   } catch (error) {
-    console.error("Error fetching group:", error)
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 })
+    console.error("Error fetching group:", error);
+    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
   }
 }

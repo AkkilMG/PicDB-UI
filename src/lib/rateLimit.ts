@@ -6,17 +6,25 @@ interface RateLimitDoc {
   resetAt: Date;
 }
 
+export interface RateLimitOptions {
+  /** If true, a DB error causes the request to be allowed (default: true for backward compat). */
+  failOpen?: boolean;
+}
+
 export interface RateLimitResult {
   allowed: boolean;
   remaining: number;
   resetAt: Date;
+  windowMs: number;
 }
 
 export async function checkRateLimit(
   key: string,
   limit: number,
-  windowMs: number
+  windowMs: number,
+  options: RateLimitOptions = {}
 ): Promise<RateLimitResult> {
+  const { failOpen = true } = options;
   const db = await getMongoClient();
   const collection = db.collection<RateLimitDoc>("rate_limits");
   const now = new Date();
@@ -34,6 +42,7 @@ export async function checkRateLimit(
         allowed: existing.count <= limit,
         remaining: Math.max(0, limit - existing.count),
         resetAt: existing.resetAt,
+        windowMs: existing.resetAt.getTime() - now.getTime(),
       };
     }
 
@@ -43,9 +52,16 @@ export async function checkRateLimit(
       { upsert: true }
     );
 
-    return { allowed: true, remaining: limit - 1, resetAt };
+    return { allowed: true, remaining: limit - 1, resetAt, windowMs };
   } catch (error) {
     console.error("Rate limit error:", error);
-    return { allowed: true, remaining: limit, resetAt };
+    // Fail-closed on explicit request (e.g. auth/group-join endpoints),
+    // fail-open elsewhere to avoid breaking the app on transient DB errors.
+    return {
+      allowed: failOpen,
+      remaining: failOpen ? limit : 0,
+      resetAt,
+      windowMs,
+    };
   }
 }

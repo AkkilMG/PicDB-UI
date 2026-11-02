@@ -6,6 +6,18 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  redirects: async () => [
+    {
+      source: "/dashboard/folder",
+      destination: "/dashboard",
+      permanent: true,
+    },
+    {
+      source: "/dashboard/folder/:path*",
+      destination: "/dashboard/:path*",
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: "/:path*",

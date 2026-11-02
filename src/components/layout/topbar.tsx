@@ -39,7 +39,6 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
   const labels: Record<NavKey, string> = {
     dashboard: userText.dashboard,
     upload: userText.upload,
-    folders: userText.folders,
     groupRoom: userText.groupRoom,
     notifications: userText.notification,
     favorite: userText.favorite,

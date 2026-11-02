@@ -6,15 +6,18 @@ import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identit
 import { enforceIdentity } from "@/lib/enforcement"
 import { getIdentityUsage } from "@/lib/userServer"
 import bcrypt from "bcrypt";
+import { randomInt } from "node:crypto";
+import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
+import { resolveRequestMeta } from "@/lib/requestContext";
 
-// Helper function to generate a 6-character group code
+// Helper function to generate a 6-character group code using crypto-secure randomness.
 function generateGroupCode(): string {
-  const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-  let result = ""
+  const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let result = "";
   for (let i = 0; i < 6; i++) {
-    result += characters.charAt(Math.floor(Math.random() * characters.length))
+    result += characters.charAt(randomInt(characters.length));
   }
-  return result
+  return result;
 }
 
 // Helper function to ensure unique group code
@@ -48,6 +51,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
     }
 
+    // Turnstile human verification.
+    const human = await requireHuman(request, "group-create")
+    if (!human.ok) {
+      return NextResponse.json({ success: false, error: human.error }, { status: 403 })
+    }
+
     const { password, groupName } = await request.json()
     const username = identity.user.username as string
     const uid = identity.user._id.toString()
@@ -72,13 +81,16 @@ export async function POST(request: NextRequest) {
 
     const saved = await groups.insertOne(newGroup)
     const usage = await getIdentityUsage(identity.user._id)
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       groupId: saved.insertedId.toString(),
       groupCode,
       groupName: groupName || "Image Group",
       identity: buildPublicIdentity(identity, usage),
     })
+    const meta = await resolveRequestMeta(request)
+    await issueTurnstileTicket(res, "group-create", meta.ip)
+    return res
   } catch (error) {
     console.error("Error creating group:", error)
     return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 })

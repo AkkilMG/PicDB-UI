@@ -4,7 +4,6 @@ import {
   CloudUpload,
   Code2,
   Flag,
-  FolderClosed,
   LayoutDashboard,
   MessageSquareHeart,
   Send,
@@ -19,7 +18,6 @@ import {
 export type NavKey =
   | "dashboard"
   | "upload"
-  | "folders"
   | "groupRoom"
   | "notifications"
   | "favorite"
@@ -43,9 +41,7 @@ export interface NavItem {
 export const userSidebarNav: NavItem[] = [
   { key: "dashboard", href: "/dashboard", icon: LayoutDashboard },
   { key: "upload", href: "/upload", icon: CloudUpload },
-  { key: "folders", href: "/dashboard/folder", icon: FolderClosed },
   { key: "groupRoom", href: "/dashboard/group-room", icon: Users },
-  { key: "notifications", href: "/dashboard/notification", icon: Bell },
 ];
 
 export const userQuickLinks: NavItem[] = [

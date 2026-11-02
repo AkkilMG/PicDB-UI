@@ -73,6 +73,51 @@ export function isAncestor(ancestor: string, descendant: string): boolean {
   return descendant.startsWith(ancestor.endsWith("/") ? ancestor : ancestor + "/");
 }
 
+/**
+ * Build a canonical URL for a virtual folder path.
+ * Each segment is encoded individually so spaces, unicode and reserved
+ * characters survive the round-trip through the catch-all route.
+ */
+export function folderHref(path: string): string {
+  if (!path || path === ROOT_FOLDER) return "/dashboard";
+  const withoutRoot = path.startsWith(ROOT_FOLDER) ? path.slice(ROOT_FOLDER.length) : path;
+  const encoded = withoutRoot
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+  return encoded ? `/dashboard/${encoded}` : "/dashboard";
+}
+
+/** Folder names that would collide with static dashboard routes. */
+export const RESERVED_ROOT_FOLDER_NAMES = new Set([
+  "dashboard",
+  "favorite",
+  "folder",
+  "group-room",
+  "notification",
+  "report",
+  "settings",
+  "trash",
+  "upload",
+]);
+
+export function isReservedRootFolderName(name: string): boolean {
+  return RESERVED_ROOT_FOLDER_NAMES.has(name.trim().toLowerCase());
+}
+
+export function isValidFolderSegment(segment: string): boolean {
+  return (
+    segment.length > 0 &&
+    segment.length <= 64 &&
+    segment !== "." &&
+    segment !== ".." &&
+    !segment.includes("/") &&
+    !segment.includes("\\") &&
+    !/[\u0000-\u001f]/.test(segment)
+  );
+}
+
 export interface GroupDetails {
   id: string
   name: string
