@@ -241,7 +241,7 @@ const en: HomeText = {
     ],
     phoneAlt: "PikDB upload screen",
     sealedTitle: "Sealed. Only you hold the link.",
-    linkLabel: "pikdb.com/i/9xK2q",
+    linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
     heading: "“Why do even worry?”",
@@ -411,7 +411,7 @@ const es: HomeText = {
     ],
     phoneAlt: "Pantalla de subida de PikDB",
     sealedTitle: "Sellada. Solo tú tienes el enlace.",
-    linkLabel: "pikdb.com/i/9xK2q",
+    linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
     heading: "«¿Por qué preocuparse?»",
@@ -581,7 +581,7 @@ const ru: HomeText = {
     ],
     phoneAlt: "Экран загрузки PikDB",
     sealedTitle: "Запечатано. Ссылка только у вас.",
-    linkLabel: "pikdb.com/i/9xK2q",
+    linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
     heading: "«Зачем вообще беспокоиться?»",
@@ -751,7 +751,7 @@ const hi: HomeText = {
     ],
     phoneAlt: "PikDB अपलोड स्क्रीन",
     sealedTitle: "सील हो गया। लिंक सिर्फ आपके पास है।",
-    linkLabel: "pikdb.com/i/9xK2q",
+    linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
     heading: "“चिंता करने की भी ज़रूरत क्यों?”",
