@@ -3,7 +3,20 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
+import { Briefcase, Code, GraduationCap, Leaf, Luggage, Palette, ShoppingBag, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+export const PERSONA_ICON: Record<string, ComponentType<{ className?: string }>> = {
+  student: GraduationCap,
+  family: Users,
+  creator: Palette,
+  dev: Code,
+  travel: Luggage,
+  senior: Leaf,
+  pro: Briefcase,
+  shop: ShoppingBag,
+};
 
 const PALETTES: [string, string, string][] = [
   ["#FFD84D", "#FF8A5B", "#3B2F63"],

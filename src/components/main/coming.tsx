@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { Upload, ImageIcon, Cloud, Sparkles, Camera, Folder, Zap } from "lucide-react"
+import { Upload, ImageIcon, Cloud, Sparkles, Camera, Folder, Zap, Bug } from "lucide-react"
 
 export default function ComingSoonPage() {
   return (
@@ -67,7 +67,9 @@ export default function ComingSoonPage() {
               {'"We\'re cooking up the perfect image storage solution..."'}
             </p>
             <p className="text-lg text-ink-soft italic">
-              {"(Yeah, we tried to add a feature and wrote a bug instead. Classic! 🐛)"}
+              {"(Yeah, we tried to add a feature and wrote a bug instead. Classic! "}
+              <Bug className="inline h-4 w-4 align-text-bottom text-ink-soft" />
+              {")"}
             </p>
             <div className="mt-6 flex justify-center">
               <div className="px-4 py-2 bg-line/50 rounded-full text-sm text-ink-soft">

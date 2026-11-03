@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { Sparkles, UsersRound } from "lucide-react";
 import type { HomeText } from "@/config/text/home.text";
 import { cn } from "@/lib/utils";
 import { createArt } from "@/components/home/home-utils";
@@ -239,10 +239,15 @@ export default function TrySection({ text }: { text: HomeText }) {
 
         <div className="pk-card flex min-h-[320px] flex-col rounded-[2rem] p-5">
           <div className="flex items-center gap-3 border-b border-ink/10 pb-4">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-sky2 text-lg">👵</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-sky2">
+              <UsersRound className="h-5 w-5 text-ink/70" />
+            </span>
             <div className="leading-tight text-ink">
               <b>{text.try.chatName}</b>
-              <p className="text-xs text-emerald-500">● {text.try.chatOnline}</p>
+              <p className="flex items-center gap-1.5 text-xs text-emerald-500">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+                {text.try.chatOnline}
+              </p>
             </div>
           </div>
 

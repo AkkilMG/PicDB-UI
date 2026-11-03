@@ -18,7 +18,7 @@ type ThreadMessage =
 
 const COPY = {
   en: {
-    greeting: "Hi! I'm Etherea 👋",
+    greeting: "Hi! I'm Etherea",
     help: "How can I help you?",
     placeholder: "Type your message...",
     reset: "Start a new chat",
@@ -32,7 +32,7 @@ const COPY = {
     goDocs: "Go to docs",
   },
   es: {
-    greeting: "¡Hola! Soy Etherea 👋",
+    greeting: "¡Hola! Soy Etherea",
     help: "¿Cómo puedo ayudarte?",
     placeholder: "Escribe tu mensaje...",
     reset: "Iniciar un nuevo chat",
@@ -46,7 +46,7 @@ const COPY = {
     goDocs: "Ir a los documentos",
   },
   ru: {
-    greeting: "Привет! Я Etherea 👋",
+    greeting: "Привет! Я Etherea",
     help: "Чем я могу помочь?",
     placeholder: "Введите ваше сообщение...",
     reset: "Начать новый чат",
@@ -60,7 +60,7 @@ const COPY = {
     goDocs: "Перейти к документам",
   },
   hi: {
-    greeting: "नमस्ते! मैं Etherea हूँ 👋",
+    greeting: "नमस्ते! मैं Etherea हूँ",
     help: "मैं आपकी कैसे मदद कर सकता हूँ?",
     placeholder: "अपना संदेश लिखें...",
     reset: "नई चैट शुरू करें",

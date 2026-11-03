@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { HomeText } from "@/config/text/home.text";
 import { cn } from "@/lib/utils";
-import { Art, Reveal } from "@/components/home/home-utils";
+import { Art, Reveal, PERSONA_ICON } from "@/components/home/home-utils";
 
 export default function PeopleSection({ text }: { text: HomeText }) {
   const [active, setActive] = useState(0);
@@ -37,8 +37,11 @@ export default function PeopleSection({ text }: { text: HomeText }) {
                   index === active && "on"
                 )}
               >
-                <span className="text-xl" aria-hidden>
-                  {item.emoji}
+                <span className="grid h-7 w-7 place-items-center text-ink/70" aria-hidden>
+                  {(() => {
+                    const Icon = PERSONA_ICON[item.id];
+                    return Icon ? <Icon className="h-4 w-4" /> : null;
+                  })()}
                 </span>
                 {item.label}
               </button>
@@ -47,8 +50,12 @@ export default function PeopleSection({ text }: { text: HomeText }) {
 
           <div className="pk-card grid min-h-[340px] items-center gap-8 rounded-[2rem] p-8 md:grid-cols-[1fr_auto] md:p-10">
             <div key={persona.id} className="pk-msg">
-              <p className="pk-hand text-3xl text-sky">
-                {persona.emoji} {persona.label}
+              <p className="pk-hand text-3xl text-sky flex items-center gap-2">
+                {(() => {
+                  const Icon = PERSONA_ICON[persona.id];
+                  return Icon ? <Icon className="h-6 w-6" /> : null;
+                })()}
+                {persona.label}
               </p>
               <p className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink sm:text-4xl">
                 “{persona.quote}”

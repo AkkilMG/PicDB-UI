@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { HomeText } from "@/config/text/home.text";
 import { cn } from "@/lib/utils";
-import { Art } from "@/components/home/home-utils";
+import { Art, PERSONA_ICON } from "@/components/home/home-utils";
 
 const TRUST_ICONS = [BadgeCheck, UserX, Lock, Ban];
 
@@ -97,7 +97,12 @@ export default function Hero({ text }: { text: HomeText }) {
                   index === active && "on"
                 )}
               >
-                <span aria-hidden>{persona.emoji}</span>
+                <span aria-hidden>
+                  {(() => {
+                    const Icon = PERSONA_ICON[persona.id];
+                    return Icon ? <Icon className="h-4 w-4" /> : null;
+                  })()}
+                </span>
                 {persona.label}
               </button>
             ))}
