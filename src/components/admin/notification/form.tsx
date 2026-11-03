@@ -109,7 +109,7 @@ export default function EmailForm() {
               value={formData.body}
               onChange={handleChange}
               placeholder={t.notificationForm.bodyPlaceholder}
-              className="min-h-[120px] border-line bg-white"
+              className="min-h-[120px] border-line bg-surface"
             />
           </div>
         </div>

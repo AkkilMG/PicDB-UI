@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import HomeClient from "@/components/home/home-client";
+import { getApprovedTestimonials } from "@/lib/testimonials";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "PikDB - Free Picture Storage",
+  title: "PikDB — Never see “Storage Full” again. Free picture storage.",
   description:
-    "PikDB is a free, anonymous and fast picture storage web application. Store, organize, and access your images easily from any device.",
+    "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up. Web and Android. By Arkynox.",
   openGraph: {
-    title: "PikDB - Free Picture Storage",
-    description: "Store your images anonymously with PikDB",
+    title: "PikDB — Free, anonymous picture storage",
+    description:
+      "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
     url: "https://www.pikdb.com",
     siteName: "PikDB",
     images: [
@@ -22,12 +26,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PikDB - Free Picture Storage",
-    description: "Store your images anonymously with PikDB",
+    title: "PikDB — Never see “Storage Full” again",
+    description:
+      "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
     images: ["https://www.pikdb.com/assets/seo/website.png"],
   },
 };
 
-export default function Home() {
-  return <HomeClient />;
+export default async function Home() {
+  // Server-only read of reviewed testimonials; fails closed to an empty list.
+  const approvedTestimonials = await getApprovedTestimonials();
+  return <HomeClient approvedTestimonials={approvedTestimonials} />;
 }

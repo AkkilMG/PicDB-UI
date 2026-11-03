@@ -202,7 +202,7 @@ export default function Upload({
           className="group fixed bottom-6 right-2 z-40 -mr-2 cursor-pointer sm:right-2"
           onClick={() => setDrawerOpen(true)}
         >
-          <div className="flex h-16 w-7 items-center justify-center rounded-l-full bg-amberAccent text-ink shadow-lg transition-colors hover:bg-amberAccent/80">
+          <div className="flex h-16 w-7 items-center justify-center rounded-l-full bg-amberAccent text-[#141414] shadow-lg transition-colors hover:bg-amberAccent/80">
             <FaLightbulb className="h-5 w-5 pl-1 group-hover:animate-pulse" />
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function Upload({
         }`}
       >
         <button
-          className="group flex items-center rounded-full border border-amberAccent bg-amberAccent px-4 py-4 text-ink shadow-xl shadow-amberAccent/30"
+          className="group flex items-center rounded-full border border-amberAccent bg-amberAccent px-4 py-4 text-[#141414] shadow-xl shadow-amberAccent/30"
           onClick={() => setRunTutorial(true)}
         >
           <FaLightbulb className="h-5 w-5" />
@@ -243,7 +243,7 @@ export default function Upload({
             className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-cream/50 px-4 py-10 text-center transition-colors hover:border-leaf/50 hover:bg-cream"
             onClick={() => document.getElementById("file")?.click()}
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-leaf shadow-sm">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface text-leaf shadow-sm">
               <CloudUpload className="h-7 w-7" />
             </span>
             <p className="mt-3 text-sm text-ink-soft">{data.main["desc"]}.</p>
@@ -267,7 +267,7 @@ export default function Upload({
               {queuedFiles.map((file) => (
                 <li
                   key={file.id}
-                  className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amberAccent/20 text-[10px] font-bold uppercase text-amber-700">
                     {file.name.split(".").pop()}
@@ -307,7 +307,7 @@ export default function Upload({
                   <li
                     key={`result-${index}`}
                     onClick={() => setId(file["id"])}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5 transition-colors hover:bg-cream/60"
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 transition-colors hover:bg-cream/60"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-[10px] font-bold uppercase text-leaf">
                       {file.title.split(".").pop()}

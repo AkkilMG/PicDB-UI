@@ -46,7 +46,7 @@ function LinkDeviceContent() {
       subtitle="Use a one-time pairing token generated from your signed-in device."
       badge="Device pairing"
     >
-      <div className="space-y-4 rounded-2xl border border-line bg-white p-5">
+      <div className="space-y-4 rounded-2xl border border-line bg-surface p-5">
         {token ? (
           <div className="break-all rounded-xl bg-cream px-3 py-2 text-xs text-ink-soft">{token}</div>
         ) : (

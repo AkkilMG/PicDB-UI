@@ -419,7 +419,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         }`}
       >
         <button
-          className="flex items-center rounded-full bg-amberAccent px-4 py-4 text-white shadow-xl shadow-amberAccent/40 transition-colors hover:bg-amberAccent/90"
+          className="flex items-center rounded-full bg-amberAccent px-4 py-4 text-[#141414] shadow-xl shadow-amberAccent/40 transition-colors hover:bg-amberAccent/90"
           onClick={() => setRunTutorial(true)}
         >
           <FaLightbulb className="inline-block h-5 w-5" />
@@ -463,7 +463,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
           <button
             type="button"
             onClick={() => setStorageOpen(true)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-white text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
             aria-label={data.statistics.open ?? "Open storage details"}
             title={data.statistics.details ?? "Storage details"}
           >
@@ -550,7 +550,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-12 w-full rounded-2xl border border-line bg-white pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+          className="h-12 w-full rounded-2xl border border-line bg-surface pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-4 focus:ring-leaf/10"
           placeholder={data.header.search}
         />
       </div>
@@ -583,7 +583,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
             {Array.from({ length: 5 }).map((_, index) => (
               <div
                 key={index}
-                className="relative h-36 overflow-hidden rounded-2xl border border-line bg-white"
+                className="relative h-36 overflow-hidden rounded-2xl border border-line bg-surface"
               >
                 <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-cream to-transparent" />
               </div>
@@ -595,7 +595,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
               <div
                 key={folder.path}
                 style={{ animationDelay: `${index * 35}ms` }}
-                className="group relative animate-[fadeInUp_0.4s_ease-out_both] rounded-2xl border border-line bg-white p-3 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-leaf/40 hover:shadow-md"
+                className="group relative animate-[fadeInUp_0.4s_ease-out_both] rounded-2xl border border-line bg-surface p-3 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-leaf/40 hover:shadow-md"
               >
                 <Link href={folderHref(folder.path)} className="block">
                   <div className="mb-3 flex h-16 items-center justify-center rounded-xl bg-gradient-to-br from-leaf/15 to-leaf/5">
@@ -644,7 +644,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
           <button
             type="button"
             onClick={openCreateModal}
-            className="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-line bg-white p-4 text-left transition-colors hover:border-leaf/50 hover:bg-cream/60"
+            className="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-line bg-surface p-4 text-left transition-colors hover:border-leaf/50 hover:bg-cream/60"
           >
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-leaf/10 text-leaf">
               <FolderPlus className="h-5 w-5" />

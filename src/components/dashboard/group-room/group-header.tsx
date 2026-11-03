@@ -71,7 +71,7 @@ export function GroupHeader({
             <ArrowLeft className="h-4 w-4" />
           </button>
 
-          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-ink text-limeAccent sm:h-9 sm:w-9">
+          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#172033] text-limeAccent sm:h-9 sm:w-9">
             <Hash className="h-4 w-4" />
           </span>
 
@@ -82,7 +82,7 @@ export function GroupHeader({
                   value={groupName}
                   onChange={(e) => setGroupName(e.target.value)}
                   placeholder={data.extra.groupHeader.namePlaceholder}
-                  className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-white px-2 text-sm text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/20"
+                  className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 text-sm text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/20"
                 />
                 <button
                   type="button"
@@ -132,7 +132,7 @@ export function GroupHeader({
           <button
             type="button"
             onClick={onLeaveGroup}
-            className="flex h-8 items-center gap-1 rounded-xl border border-red-200 bg-white px-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 sm:h-9 sm:px-3"
+            className="flex h-8 items-center gap-1 rounded-xl border border-red-200 bg-surface px-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 sm:h-9 sm:px-3"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{data.extra.groupHeader.leave}</span>
@@ -147,10 +147,10 @@ export function GroupHeader({
             placeholder={data.header.search}
             value={searchTerm}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="h-9 w-full rounded-xl border border-line bg-cream/60 pl-9 pr-3 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:bg-white focus:ring-2 focus:ring-leaf/20"
+            className="h-9 w-full rounded-xl border border-line bg-cream/60 pl-9 pr-3 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:bg-surface focus:ring-2 focus:ring-leaf/20"
           />
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-ink-soft">
+        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-soft">
           <Users className="h-3 w-3" />
           {groupDetails?.memberCount || 1}
         </span>

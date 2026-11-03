@@ -168,7 +168,7 @@ export default function DevelopersMain() {
                           {developer.image ? (
                             <AvatarImage src={developer.image} alt={developer.name} />
                           ) : null}
-                          <AvatarFallback className="bg-leaf text-white text-xs font-semibold">
+                          <AvatarFallback className="bg-leaf text-bg text-xs font-semibold">
                             {initials(developer.name) || "?"}
                           </AvatarFallback>
                         </Avatar>
@@ -182,7 +182,7 @@ export default function DevelopersMain() {
                       </span>
                     </TableCell>
                     <TableCell>
-                      <Badge className="bg-ink text-white gap-1">
+                      <Badge className="bg-ink text-bg gap-1">
                         <Github className="h-3 w-3" />
                         {developer.provider}
                       </Badge>

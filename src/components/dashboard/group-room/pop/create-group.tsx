@@ -233,7 +233,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
                   variant="ghost"
                   size="icon"
                   onClick={() => copyToClipboard(groupDetails.code, "code")}
-                  className="h-9 w-9 shrink-0 rounded-full border border-line bg-white text-ink-soft hover:bg-cream hover:text-ink"
+                  className="h-9 w-9 shrink-0 rounded-full border border-line bg-surface text-ink-soft hover:bg-cream hover:text-ink"
                 >
                   {copiedCode ? <Check className="h-4 w-4 text-leaf" /> : <Copy className="h-4 w-4" />}
                 </Button>

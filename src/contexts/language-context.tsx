@@ -27,6 +27,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = useCallback((newLang: Lang) => {
     setLang(newLang);
     localStorage.setItem("lang", newLang);
+    if (typeof document !== "undefined") document.documentElement.lang = newLang;
     window.dispatchEvent(new Event("language-changed"));
   }, []);
 

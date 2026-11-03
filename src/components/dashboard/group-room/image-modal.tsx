@@ -22,9 +22,9 @@ export function ImageModal({ data, image, onClose }: ImageModalProps) {
       <DialogContent className="mx-auto max-h-[95vh] w-[95vw] max-w-4xl overflow-hidden border-line bg-cream p-0 sm:max-h-[90vh] sm:w-full">
         <DialogTitle className="sr-only">{image.title}</DialogTitle>
         <div className="flex max-h-[95vh] flex-col sm:max-h-[90vh]">
-          <div className="flex flex-col gap-3 border-b border-line bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 sm:p-4">
+          <div className="flex flex-col gap-3 border-b border-line bg-surface p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0 sm:p-4">
             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white sm:h-8 sm:w-8">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-bg sm:h-8 sm:w-8">
                 {image.username.charAt(0).toUpperCase()}
               </span>
               <div className="min-w-0 flex-1">
@@ -37,7 +37,7 @@ export function ImageModal({ data, image, onClose }: ImageModalProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 self-end rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink sm:h-9 sm:self-auto sm:px-3 sm:text-sm"
+              className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 self-end rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink sm:h-9 sm:self-auto sm:px-3 sm:text-sm"
             >
               <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span className="hidden sm:inline">{data.modals.image.download}</span>
@@ -53,7 +53,7 @@ export function ImageModal({ data, image, onClose }: ImageModalProps) {
             />
           </div>
 
-          <div className="border-t border-line bg-white p-3 sm:p-4">
+          <div className="border-t border-line bg-surface p-3 sm:p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
               <div className="flex flex-col gap-2 text-xs text-mutedInk sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
                 <div className="flex items-center gap-1">

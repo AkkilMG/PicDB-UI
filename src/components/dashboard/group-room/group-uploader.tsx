@@ -123,7 +123,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
 
   return (
     <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-cream shadow-xl">
-      <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3 sm:px-6 sm:py-4">
+      <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
             <Upload className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
         <button
           type="button"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
           aria-label={data.actions?.close || "Close"}
         >
           <X className="h-4 w-4" />
@@ -155,7 +155,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
               id="image-upload"
             />
             <label htmlFor="image-upload" className="block cursor-pointer">
-              <div className="rounded-xl border-2 border-dashed border-line bg-white p-6 text-center transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04] sm:p-8">
+              <div className="rounded-xl border-2 border-dashed border-line bg-surface p-6 text-center transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04] sm:p-8">
                 <FileImage className="mx-auto mb-3 h-10 w-10 text-line sm:mb-4 sm:h-12 sm:w-12" />
                 <p className="mb-1 text-base font-medium text-ink sm:mb-2 sm:text-lg">
                   <span className="hidden sm:inline">{data.modals.upload.click}</span>
@@ -167,7 +167,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
           </div>
         ) : (
           <div className="space-y-3 sm:space-y-4">
-            <div className="relative overflow-hidden rounded-xl border border-line bg-white">
+            <div className="relative overflow-hidden rounded-xl border border-line bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preview || "/placeholder.svg"}
@@ -176,7 +176,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
               />
             </div>
 
-            <div className="rounded-xl border border-line bg-white p-3 sm:p-4">
+            <div className="rounded-xl border border-line bg-surface p-3 sm:p-4">
               <p className="truncate text-sm font-medium text-ink sm:text-base">{selectedFile.name}</p>
               <p className="mt-1 text-xs text-mutedInk sm:text-sm">
                 <span className="block sm:inline">{formatFileSize(selectedFile.size)}</span>
@@ -199,7 +199,7 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
                 variant="outline"
                 onClick={clearSelection}
                 disabled={isUploading}
-                className="h-10 flex-1 border-line bg-white text-sm text-ink hover:bg-cream sm:h-auto sm:text-base"
+                className="h-10 flex-1 border-line bg-surface text-sm text-ink hover:bg-cream sm:h-auto sm:text-base"
               >
                 <span className="hidden sm:inline">{data.modals.upload.choose}</span>
                 <span className="sm:hidden">{data.modals.upload.change}</span>

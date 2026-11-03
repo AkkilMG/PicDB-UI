@@ -88,7 +88,7 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
         <button
           type="button"
           onClick={onMenuOpen}
-          className="rounded-xl border border-line bg-white p-2 text-ink-soft hover:text-ink lg:hidden"
+          className="rounded-xl border border-line bg-surface p-2 text-ink-soft hover:text-ink lg:hidden"
           aria-label={userText.openNavigation}
         >
           <Menu className="h-4 w-4" />
@@ -105,7 +105,7 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
               value={search.value}
               onChange={(event) => search.onChange(event.target.value)}
               placeholder={search.placeholder || userText.quickSearch}
-              className="h-9 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[13px] text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-2 focus:ring-leaf/20"
+              className="h-9 w-full rounded-xl border border-line bg-surface pl-9 pr-3 text-[13px] text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-2 focus:ring-leaf/20"
             />
           </label>
         ) : (
@@ -122,7 +122,7 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
                 href={item.href}
                 title={labels[item.key]}
                 className={cn(
-                  "inline-flex h-9 items-center rounded-full border border-line bg-white text-[11px] font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink",
+                  "inline-flex h-9 items-center rounded-full border border-line bg-surface text-[11px] font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink",
                   isIconOnly ? "w-9 justify-center px-0" : "gap-1.5 px-2.5 xl:px-3"
                 )}
               >
@@ -138,7 +138,7 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
                 aria-label="Change language"
               >
                 <Languages className="h-4 w-4" />
@@ -165,7 +165,7 @@ export default function Topbar({ variant, onMenuOpen, search }: TopbarProps) {
           <Link
             href={settingsHref}
             title={labels.settings}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
           >
             <Settings className="h-4 w-4" />
           </Link>

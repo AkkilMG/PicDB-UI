@@ -103,7 +103,7 @@ export function ImageUploader({ onUpload }: ImageUploaderProps) {
   return (
     <div className="space-y-3">
       {preview && (
-        <div className="rounded-xl border border-line bg-white p-3">
+        <div className="rounded-xl border border-line bg-surface p-3">
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -150,7 +150,7 @@ export function ImageUploader({ onUpload }: ImageUploaderProps) {
               id="image-upload"
             />
             <label htmlFor="image-upload" className="flex-1 cursor-pointer">
-              <div className="flex items-center gap-3 rounded-xl border-2 border-dashed border-line bg-white p-3 transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04]">
+              <div className="flex items-center gap-3 rounded-xl border-2 border-dashed border-line bg-surface p-3 transition-colors hover:border-leaf/50 hover:bg-leaf/[0.04]">
                 <ImagePlus className="h-5 w-5 text-line" />
                 <span className="text-sm text-mutedInk">{t.extra.imageUploader.clickToSelect}</span>
               </div>

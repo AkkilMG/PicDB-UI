@@ -25,7 +25,7 @@ export default function Message({ message, color }: { message: string; color: 1 
 
     return (
         <div className="fixed bottom-4 left-4 z-50 w-11/12 md:w-3/4 lg:w-1/3 mx-auto">
-            <div className="flex flex-col items-start justify-between rounded-xl bg-ink p-4 text-white md:flex-row md:items-center md:rounded-full lg:rounded-full">
+            <div className="flex flex-col items-start justify-between rounded-xl bg-[#172033] p-4 text-[#FFF8E1] md:flex-row md:items-center md:rounded-full lg:rounded-full">
                 <div className="flex items-start md:items-center px-4 py-2 flex-grow">
                     <img draggable={false} src="assets/icons/notify.svg" alt="Notify Icon" className="h-8 w-8 mr-4 text-black"/>
                     <div>

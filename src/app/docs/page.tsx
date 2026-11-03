@@ -87,7 +87,7 @@ export default function DocsPage() {
               <Link
                 key={section.id}
                 href={section.href}
-                className="app-card group flex flex-col p-6 transition-colors hover:border-leaf/40 hover:bg-white"
+                className="app-card group flex flex-col p-6 transition-colors hover:border-leaf/40 hover:bg-surface"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-leaf-soft text-leaf">
                   <Icon className="h-5 w-5" />

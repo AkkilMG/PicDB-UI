@@ -40,12 +40,12 @@ export default function NotificationBell({ variant = "user" }: { variant?: "user
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+          className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
           aria-label="Notifications"
         >
           <Bell className="h-4 w-4" />
           {unreadCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amberAccent px-1 text-[10px] font-bold text-ink">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amberAccent px-1 text-[10px] font-bold text-[#141414]">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
@@ -88,7 +88,7 @@ export default function NotificationBell({ variant = "user" }: { variant?: "user
                   key={item._id}
                   className={cn(
                     "group flex items-start gap-2 border-b border-line/70 px-4 py-3 last:border-0",
-                    isRead ? "bg-white" : "bg-cream/50"
+                    isRead ? "bg-surface" : "bg-cream/50"
                   )}
                 >
                   {!isRead && (
@@ -107,7 +107,7 @@ export default function NotificationBell({ variant = "user" }: { variant?: "user
                     <button
                       type="button"
                       onClick={() => void markOneRead(item._id)}
-                      className="shrink-0 rounded-lg p-1 text-mutedInk opacity-0 transition-opacity hover:bg-white hover:text-ink group-hover:opacity-100"
+                      className="shrink-0 rounded-lg p-1 text-mutedInk opacity-0 transition-opacity hover:bg-surface hover:text-ink group-hover:opacity-100"
                       aria-label="Mark as read"
                       title="Mark as read"
                     >

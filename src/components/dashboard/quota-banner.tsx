@@ -38,7 +38,7 @@ export default function QuotaBanner({ text }: { text?: any }) {
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <span
             className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${
-              quotaExceeded ? "bg-red-100 text-red-600" : "bg-white text-amber-600"
+              quotaExceeded ? "bg-red-100 text-red-600" : "bg-surface text-amber-600"
             }`}
           >
             <AlertTriangle className="h-5 w-5" />
@@ -65,7 +65,7 @@ export default function QuotaBanner({ text }: { text?: any }) {
         </div>
         <Link
           href="/signin"
-          className={`inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors ${
+          className={`inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bg shadow-sm transition-colors ${
             quotaExceeded ? "bg-red-600 hover:bg-red-700" : "bg-ink hover:bg-ink/90"
           }`}
         >

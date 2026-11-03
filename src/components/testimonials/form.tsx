@@ -173,7 +173,7 @@ export default function TestimonialForm() {
                 id="quote"
                 placeholder="Tell us about your experience... (max 150 chars)"
                 maxLength={150}
-                className={`min-h-[140px] resize-none border-line bg-white text-ink placeholder:text-mutedInk ${errors.quote ? "border-red-400" : ""}`}
+                className={`min-h-[140px] resize-none border-line bg-surface text-ink placeholder:text-mutedInk ${errors.quote ? "border-red-400" : ""}`}
                 {...quoteProps}
               />
               {errors.quote && <p className="text-sm text-red-500">{errors.quote.message}</p>}
@@ -216,7 +216,7 @@ export default function TestimonialForm() {
                   </span>
                   <Input
                     id="username"
-                    className="rounded-l-none border-line bg-white text-ink placeholder:text-mutedInk"
+                    className="rounded-l-none border-line bg-surface text-ink placeholder:text-mutedInk"
                     placeholder="username"
                     {...usernameProps}
                   />
@@ -245,7 +245,9 @@ export default function TestimonialForm() {
                           watch("logoColor") === color.value ? "border-ink" : "border-white"
                         }`}
                       >
-                        <span className="text-[10px] font-medium text-white">{color.label.split(" ")[0]}</span>
+                        <span className="rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                          {color.label.split(" ")[0]}
+                        </span>
                       </div>
                     </label>
                   ))}
@@ -285,7 +287,7 @@ export default function TestimonialForm() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction
-              className="bg-ink text-white transition-colors hover:bg-ink-soft"
+              className="bg-ink text-bg transition-colors hover:bg-ink-soft"
               onClick={() => setShowThankYou(false)}
             >
               Okay
@@ -307,7 +309,7 @@ function InputWithLabel({ id, label, icon, error, fieldProps }: any) {
       <Input
         id={id}
         placeholder={label}
-        className={`border-line bg-white text-ink placeholder:text-mutedInk ${error ? "border-red-400" : ""}`}
+        className={`border-line bg-surface text-ink placeholder:text-mutedInk ${error ? "border-red-400" : ""}`}
         {...fieldProps}
       />
       {error && <p className="text-sm text-red-500">{error.message}</p>}

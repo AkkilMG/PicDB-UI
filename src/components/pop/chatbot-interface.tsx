@@ -188,7 +188,7 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
   const allMessages = useMemo(() => [...thread, ...aiThread], [thread, aiThread])
 
   const BotAvatar = () => (
-    <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-line">
+    <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface shadow-sm ring-1 ring-line">
       <Image src="/assets/icons/Etherea.webp" alt="Etherea" width={28} height={28} className="h-7 w-7 object-cover" />
     </div>
   )
@@ -196,14 +196,14 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
   return (
     <div className="flex h-[520px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-line bg-cream shadow-2xl animate-in slide-in-from-bottom-5 duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between bg-ink px-4 py-3 text-white">
+      <div className="flex items-center justify-between bg-ink px-4 py-3 text-bg">
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white/20 ring-2 ring-white/30">
             <Image src="/assets/icons/Etherea.webp" alt="Etherea" width={36} height={36} className="h-9 w-9 object-cover" />
           </div>
           <div className="leading-tight">
             <p className="text-sm font-semibold">Etherea</p>
-            <p className="flex items-center gap-1 text-[11px] text-white/80">
+            <p className="flex items-center gap-1 text-[11px] text-bg/80">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-limeAccent animate-pulse" />
               {t.assistant}
             </p>
@@ -211,11 +211,11 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
         </div>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" onClick={resetChat} title={t.reset}
-            className="h-8 w-8 text-white hover:bg-white/20">
+            className="h-8 w-8 text-bg hover:bg-bg/20">
             <RotateCw className="h-4 w-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={onClose}
-            className="h-8 w-8 text-white hover:bg-white/20">
+            className="h-8 w-8 text-bg hover:bg-bg/20">
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -231,8 +231,8 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
               <div
                 className={`max-w-[80%] animate-in slide-in-from-bottom-2 px-3.5 py-2.5 text-sm shadow-sm duration-300 ${
                   isUser
-                    ? "rounded-2xl rounded-br-md bg-leaf text-white"
-                    : "rounded-2xl rounded-bl-md bg-white text-ink ring-1 ring-line"
+                    ? "rounded-2xl rounded-br-md bg-leaf text-bg"
+                    : "rounded-2xl rounded-bl-md bg-surface text-ink ring-1 ring-line"
                 }`}
               >
                 <p className="whitespace-pre-wrap">{message.content}</p>
@@ -262,7 +262,7 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
         {isBusy && (
           <div className="flex items-end gap-2 justify-start">
             <BotAvatar />
-            <div className="flex space-x-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-line">
+            <div className="flex space-x-1 rounded-2xl rounded-bl-md bg-surface px-3.5 py-3 shadow-sm ring-1 ring-line">
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-leaf" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-leaf" style={{ animationDelay: "0.1s" }} />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-leaf" style={{ animationDelay: "0.2s" }} />
@@ -274,7 +274,7 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* Input */}
-      <div className="border-t border-line bg-white p-3">
+      <div className="border-t border-line bg-surface p-3">
         <form
           onSubmit={(e) => {
             e.preventDefault()

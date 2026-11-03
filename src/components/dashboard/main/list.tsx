@@ -71,7 +71,7 @@ export default function MainDashboardList({
         data.map((file: any, index: number) => (
           <div
             key={index}
-            className="group collection collection-item relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group collection collection-item relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             onClick={() => setId(file["id"])}
           >
             <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-leaf-soft">
@@ -92,13 +92,13 @@ export default function MainDashboardList({
                 <ImageIcon className="h-10 w-10 text-leaf/40" />
               )}
 
-              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-ink/0 opacity-0 transition-all duration-200 group-hover:bg-ink/25 group-hover:opacity-100">
+              <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/25 group-hover:opacity-100">
                 <button
                   onClick={(event) => {
                     event.stopPropagation();
                     favoriteList(file["id"]);
                   }}
-                  className="favorite rounded-full bg-white/95 p-2 shadow-sm transition hover:bg-white"
+                  className="favorite rounded-full bg-surface/95 p-2 shadow-sm transition hover:bg-surface"
                 >
                   <Star
                     className={cn("h-4 w-4", file.favorite ? "fill-amberAccent text-amberAccent" : "text-ink-soft")}
@@ -110,7 +110,7 @@ export default function MainDashboardList({
                       event.stopPropagation();
                       renameList(file["id"]);
                     }}
-                    className="rename rounded-full bg-white/95 p-2 shadow-sm transition hover:bg-white"
+                    className="rename rounded-full bg-surface/95 p-2 shadow-sm transition hover:bg-surface"
                     title={text.list.rename ?? "Rename"}
                   >
                     <Pencil className="h-4 w-4 text-ink-soft" />
@@ -122,7 +122,7 @@ export default function MainDashboardList({
                       event.stopPropagation();
                       moveList(file["id"]);
                     }}
-                    className="move rounded-full bg-white/95 p-2 shadow-sm transition hover:bg-white"
+                    className="move rounded-full bg-surface/95 p-2 shadow-sm transition hover:bg-surface"
                     title={text.list.moveToFolder}
                   >
                     <FolderInput className="h-4 w-4 text-ink-soft" />
@@ -133,14 +133,14 @@ export default function MainDashboardList({
                     event.stopPropagation();
                     openModal(file["id"]);
                   }}
-                  className="delete rounded-full bg-white/95 p-2 shadow-sm transition hover:bg-white"
+                  className="delete rounded-full bg-surface/95 p-2 shadow-sm transition hover:bg-surface"
                 >
                   <Trash2 className="h-4 w-4 text-red-500" />
                 </button>
               </div>
 
               {file.favorite && (
-                <div className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 shadow-sm">
+                <div className="absolute right-2 top-2 rounded-full bg-surface/90 p-1.5 shadow-sm">
                   <Star className="h-3.5 w-3.5 fill-amberAccent text-amberAccent" />
                 </div>
               )}
@@ -198,7 +198,7 @@ export default function MainDashboardList({
             )}
           </tr>
         </thead>
-        <tbody className="cursor-pointer divide-y divide-line/70 bg-white">
+        <tbody className="cursor-pointer divide-y divide-line/70 bg-surface">
           {data.length > 0 ? (
             data.map((file: any, index: number) => (
               <tr
@@ -323,7 +323,7 @@ export default function MainDashboardList({
               onClick={() => setViewMode("list")}
               className={cn(
                 "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition",
-                viewMode === "list" ? "bg-white text-ink shadow-sm" : "text-mutedInk hover:text-ink"
+                viewMode === "list" ? "bg-surface text-ink shadow-sm" : "text-mutedInk hover:text-ink"
               )}
             >
               <ListIcon className="h-3.5 w-3.5" />
@@ -333,7 +333,7 @@ export default function MainDashboardList({
               onClick={() => setViewMode("grid")}
               className={cn(
                 "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition",
-                viewMode === "grid" ? "bg-white text-ink shadow-sm" : "text-mutedInk hover:text-ink"
+                viewMode === "grid" ? "bg-surface text-ink shadow-sm" : "text-mutedInk hover:text-ink"
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -356,7 +356,7 @@ export default function MainDashboardList({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-y-auto">

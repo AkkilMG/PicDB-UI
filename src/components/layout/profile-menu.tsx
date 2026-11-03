@@ -30,14 +30,14 @@ export default function ProfileMenu({ variant }: ProfileMenuProps) {
     | undefined;
 
   if (status === "loading") {
-    return <div className="h-9 w-9 animate-pulse rounded-full bg-white" />;
+    return <div className="h-9 w-9 animate-pulse rounded-full bg-surface" />;
   }
 
   if (!user) {
     return (
       <Link
         href={variant === "admin" ? "/admin" : "/signin"}
-        className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-semibold text-ink transition-colors hover:bg-cream"
+        className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-cream"
       >
         <LogIn className="h-3.5 w-3.5" />
         <span className="hidden sm:inline">Sign in</span>
@@ -54,7 +54,7 @@ export default function ProfileMenu({ variant }: ProfileMenuProps) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-2 text-left transition-colors hover:bg-cream"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-2 text-left transition-colors hover:bg-cream"
           aria-label="Account menu"
         >
           {user.image ? (
@@ -66,7 +66,7 @@ export default function ProfileMenu({ variant }: ProfileMenuProps) {
               referrerPolicy="no-referrer"
             />
           ) : (
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-semibold text-bg">
               {initial}
             </span>
           )}

@@ -17,6 +17,7 @@ import {
   Sparkles,
   Sun,
   Trash2,
+  Type,
   User,
   X,
 } from "lucide-react";
@@ -69,7 +70,7 @@ type PermissionKey = (typeof PERMISSION_ITEMS)[number]["key"];
 const STATUS_STYLES: Record<PermissionValue, string> = {
   granted: "bg-leaf-soft text-leaf",
   denied: "bg-red-50 text-red-600",
-  prompt: "bg-amberAccent/15 text-[#8a6a24]",
+  prompt: "bg-amberAccent/15 text-amber-600",
   unsupported: "bg-cream text-mutedInk",
   unknown: "bg-cream text-mutedInk",
 };
@@ -470,7 +471,7 @@ export default function SettingsPage() {
                           "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
                           preferences.language === language.value
                             ? "border-leaf bg-leaf-soft text-leaf"
-                            : "border-line bg-white text-ink-soft hover:text-ink"
+                            : "border-line bg-surface text-ink-soft hover:text-ink"
                         )}
                       >
                         {language.label}
@@ -488,17 +489,46 @@ export default function SettingsPage() {
                     </div>
                   </div>
                   <div className="flex rounded-lg bg-cream p-1">
-                    {(["light", "system"] as const).map((theme) => (
+                    {(["light", "dark", "system"] as const).map((theme) => (
                       <button
                         key={theme}
                         type="button"
                         onClick={() => void updatePreferences({ theme })}
                         className={cn(
                           "rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize transition",
-                          preferences.theme === theme ? "bg-white text-ink shadow-sm" : "text-mutedInk"
+                          preferences.theme === theme ? "bg-surface text-ink shadow-sm" : "text-mutedInk"
                         )}
                       >
-                        {theme === "light" ? t.themeLight : t.themeSystem}
+                        {theme === "light" ? t.themeLight : theme === "dark" ? t.themeDark : t.themeSystem}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                  <div className="flex items-center gap-2">
+                    <Type className="h-4 w-4 text-ink-soft" />
+                    <div>
+                      <p className="text-xs font-semibold text-ink">{t.textSize}</p>
+                      <p className="text-[11px] text-mutedInk">{t.textSizeDescription}</p>
+                    </div>
+                  </div>
+                  <div className="flex rounded-lg bg-cream p-1">
+                    {([
+                      ["normal", t.textSizeNormal],
+                      ["large", t.textSizeLarge],
+                      ["xlarge", t.textSizeXLarge],
+                    ] as const).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => void updatePreferences({ textSize: value })}
+                        className={cn(
+                          "rounded-md px-2.5 py-1 text-[11px] font-semibold transition",
+                          preferences.textSize === value ? "bg-surface text-ink shadow-sm" : "text-mutedInk"
+                        )}
+                      >
+                        {label}
                       </button>
                     ))}
                   </div>
@@ -575,7 +605,7 @@ export default function SettingsPage() {
                     <button
                       type="button"
                       onClick={() => void handleConnectGoogle()}
-                      className="rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-leaf/90"
+                      className="rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-leaf/90"
                     >
                       {t.connectGoogle}
                     </button>
@@ -772,7 +802,7 @@ export default function SettingsPage() {
                 id="token-expiry"
                 value={tokenExpiry}
                 onChange={(e) => setTokenExpiry(e.target.value)}
-                className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-leaf"
+                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-leaf"
               >
                 {Object.entries(t.expiresInOptions).map(([value, label]) => (
                   <option key={value} value={value}>{label}</option>
@@ -819,7 +849,7 @@ export default function SettingsPage() {
           {generatedToken && (
             <div className="space-y-3">
               <div className="rounded-lg bg-cream p-3">
-                <code className="block break-all rounded bg-white px-3 py-2 font-mono text-xs text-ink select-all">
+                <code className="block break-all rounded bg-surface px-3 py-2 font-mono text-xs text-ink select-all">
                   {generatedToken}
                 </code>
               </div>
@@ -830,7 +860,7 @@ export default function SettingsPage() {
                   "flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition",
                   tokenCopied
                     ? "border-leaf bg-leaf-soft text-leaf"
-                    : "border-line bg-white text-ink hover:bg-cream"
+                    : "border-line bg-surface text-ink hover:bg-cream"
                 )}
               >
                 {tokenCopied ? (

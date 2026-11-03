@@ -87,8 +87,8 @@ export function GroupDashboard({
 
           {/* Upload Section */}
           {showUploader && (
-            <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/30 p-4 backdrop-blur-sm">
-              <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-line bg-white p-4 shadow-xl sm:max-w-lg sm:p-6 lg:max-w-xl">
+            <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm">
+              <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-xl sm:max-w-lg sm:p-6 lg:max-w-xl">
                 <GroupUploader data={data} onUpload={handleImageUpload} username={username} onClose={() => setShowUploader(false)} />
               </div>
             </div>
@@ -102,7 +102,7 @@ export function GroupDashboard({
         </main>
 
         {/* Group Info Sidebar - Hidden on mobile */}
-        <aside className="hidden rounded-2xl border border-line bg-white lg:block lg:w-80">
+        <aside className="hidden rounded-2xl border border-line bg-surface lg:block lg:w-80">
           <GroupInfo data={data} groupDetails={{ ...(groupDetails || {}), name: groupName }} members={members} 
             onUpdateGroupName={handleUpdateGroupName} />
         </aside>

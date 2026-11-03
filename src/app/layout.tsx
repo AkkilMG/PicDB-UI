@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Geist_Mono, Lexend } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -7,15 +7,44 @@ import RootClient from "@/components/root-client";
 import { LanguageProvider } from "@/contexts/language-context";
 import { keywords } from "@/config/seo.config";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const lexend = Lexend({
+  variable: "--font-lexend",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "800"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-hand",
   subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const THEME_BOOTSTRAP = `(function(){try{
+var raw=localStorage.getItem('pikdb_preferences');
+var p=raw?JSON.parse(raw):null;
+var theme=(p&&p.theme)||localStorage.getItem('pk-theme')||'light';
+var size=(p&&p.textSize)||localStorage.getItem('pk-fs')||'normal';
+var dark=theme==='dark'||(theme==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+var root=document.documentElement;
+root.classList.toggle('dark',dark);
+root.dataset.theme=dark?'dark':'light';
+root.style.fontSize=size==='xlarge'?'20px':size==='large'?'18px':'16px';
+root.lang=localStorage.getItem('lang')||'en';
+}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -67,8 +96,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
@@ -97,7 +127,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased scrollbar`}
+        className={`${lexend.variable} ${display.variable} ${caveat.variable} ${geistMono.variable} antialiased scrollbar`}
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-3V7FC6JL7R"

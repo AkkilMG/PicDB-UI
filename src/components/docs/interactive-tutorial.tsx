@@ -111,9 +111,9 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
             onClick={() => scrollToStep(index)}
           >
             {completedSteps.includes(index) ? (
-              <CheckCircle className="w-4 h-4 text-white absolute -top-1 -left-1" />
+              <CheckCircle className="w-4 h-4 text-bg absolute -top-1 -left-1" />
             ) : (
-              <Circle className="w-4 h-4 text-white absolute -top-1 -left-1" />
+              <Circle className="w-4 h-4 text-bg absolute -top-1 -left-1" />
             )}
           </div>
         ))}
@@ -131,7 +131,7 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
       </div>
 
       {/* Progress Header */}
-      <div className="sticky top-0 z-20 bg-white/90 backdrop-blur-sm border-b shadow-sm">
+      <div className="sticky top-0 z-20 bg-surface/90 backdrop-blur-sm border-b shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -179,10 +179,10 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
               <CardContent className="p-0">
                 <div className="grid lg:grid-cols-2 gap-0">
                   {/* Content Side */}
-                  <div className="p-8 lg:p-12 bg-gradient-to-br from-white to-leaf-soft">
+                  <div className="p-8 lg:p-12 bg-gradient-to-br from-surface to-leaf-soft">
                     <div className="flex items-center space-x-4 mb-6">
                       <div
-                        className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl transition-all duration-500 ${
+                        className={`w-12 h-12 rounded-full flex items-center justify-center text-bg font-bold text-xl transition-all duration-500 ${
                           completedSteps.includes(index)
                             ? "bg-leaf-light animate-pulse"
                             : index === activeStep
@@ -262,14 +262,14 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
                       />
 
                       {/* Floating Step Indicator */}
-                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-r from-leaf to-leaf-light rounded-full flex items-center justify-center text-white font-bold shadow-lg animate-pulse">
+                      <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-r from-leaf to-leaf-light rounded-full flex items-center justify-center text-bg font-bold shadow-lg animate-pulse">
                         {item.content.stepNumber}
                       </div>
 
                       {/* Completion Checkmark */}
                       {completedSteps.includes(index) && (
                         <div className="absolute -top-2 -right-2 w-8 h-8 bg-leaf-light rounded-full flex items-center justify-center animate-bounce">
-                          <CheckCircle className="w-5 h-5 text-white" />
+                          <CheckCircle className="w-5 h-5 text-bg" />
                         </div>
                       )}
                     </div>
@@ -283,7 +283,7 @@ export default function InteractiveTutorial({ content, title }: InteractiveTutor
 
       {/* Floating Navigation */}
       <div className="fixed bottom-8 right-8 z-20">
-        <Card className="bg-white/90 backdrop-blur-sm shadow-2xl border-0">
+        <Card className="bg-surface/90 backdrop-blur-sm shadow-2xl border-0">
           <CardContent className="p-4">
             <div className="flex flex-col space-y-2">
               <Button

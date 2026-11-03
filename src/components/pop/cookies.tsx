@@ -30,7 +30,7 @@ export default function Cookies() {
 
     return (
         <div className="fixed bottom-4 left-4 z-50 w-11/12 md:w-3/4 lg:w-1/2 mx-auto">
-            <div className="flex flex-col items-start justify-between rounded-xl bg-ink p-4 text-white md:flex-row md:items-center md:rounded-full lg:rounded-full">
+            <div className="flex flex-col items-start justify-between rounded-xl bg-[#172033] p-4 text-[#FFF8E1] md:flex-row md:items-center md:rounded-full lg:rounded-full">
                 <div className="flex flex-grow items-start px-4 py-2 md:items-center md:py-3">
                     <Image draggable={false} src="/assets/icons/cookies.svg" alt="Cookie Icon" width={32} height={32} className="mr-4 h-8 w-8 text-limeAccent" />
                     <div>
@@ -44,7 +44,7 @@ export default function Cookies() {
                     </div>
                 </div>
                 <button onClick={handleDismiss}
-                    className="mt-2 flex w-full items-center justify-center rounded-full bg-limeAccent px-4 py-2 text-sm font-semibold text-ink md:mt-0 md:w-auto md:px-6 md:py-2 md:text-base">
+                    className="mt-2 flex w-full items-center justify-center rounded-full bg-limeAccent px-4 py-2 text-sm font-semibold text-[#141414] md:mt-0 md:w-auto md:px-6 md:py-2 md:text-base">
                     <Image draggable={false} src="/assets/icons/tick.svg" alt="Checkmark" width={16} height={16} className="h-4 w-4 mr-1" />
                     {data.okay}
                 </button>

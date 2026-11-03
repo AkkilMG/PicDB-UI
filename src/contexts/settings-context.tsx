@@ -35,7 +35,14 @@ function readLocalPreferences(): UserPreferences {
   if (typeof window === "undefined") return DEFAULT_PREFERENCES;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? normalizePreferences(JSON.parse(raw)) : DEFAULT_PREFERENCES;
+    const parsed = raw ? normalizePreferences(JSON.parse(raw)) : DEFAULT_PREFERENCES;
+    // `lang` predates the preferences object; keep it authoritative so
+    // existing visitors don't get their language reset on first load.
+    const legacyLang = window.localStorage.getItem("lang");
+    if (legacyLang && ["en", "es", "ru", "hi"].includes(legacyLang)) {
+      return { ...parsed, language: legacyLang as UserPreferences["language"] };
+    }
+    return parsed;
   } catch {
     return DEFAULT_PREFERENCES;
   }
@@ -44,9 +51,27 @@ function readLocalPreferences(): UserPreferences {
 function writeLocalPreferences(preferences: UserPreferences) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+    window.localStorage.setItem("lang", preferences.language);
+    window.localStorage.setItem("pk-theme", preferences.theme);
+    window.localStorage.setItem("pk-fs", preferences.textSize);
   } catch {
     // Ignore storage failures (private mode, quota, etc.).
   }
+}
+
+const TEXT_SIZE_PX: Record<UserPreferences["textSize"], string> = {
+  normal: "16px",
+  large: "18px",
+  xlarge: "20px",
+};
+
+function resolveDark(theme: UserPreferences["theme"]) {
+  if (theme === "dark") return true;
+  if (theme === "system") {
+    return typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+  }
+  return false;
 }
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
@@ -69,15 +94,35 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (typeof document !== "undefined") {
-        const prefersDark =
-          typeof window !== "undefined" &&
-          window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-        const shouldUseDark = next.theme === "system" && prefersDark;
-        document.documentElement.classList.toggle("dark", shouldUseDark);
+        const dark = resolveDark(next.theme);
+        const root = document.documentElement;
+        root.classList.toggle("dark", dark);
+        root.dataset.theme = dark ? "dark" : "light";
+        root.style.fontSize = TEXT_SIZE_PX[next.textSize] ?? TEXT_SIZE_PX.normal;
+        root.lang = next.language;
+        try {
+          window.localStorage.setItem("pk-theme", next.theme);
+          window.localStorage.setItem("pk-fs", next.textSize);
+        } catch {
+          // Ignore storage failures.
+        }
       }
     },
     [lang, setLanguage]
   );
+
+  // React to OS theme changes while the user is on "system".
+  useEffect(() => {
+    if (typeof window === "undefined" || preferences.theme !== "system") return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const dark = mql.matches;
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    };
+    mql.addEventListener("change", apply);
+    return () => mql.removeEventListener("change", apply);
+  }, [preferences.theme]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -85,8 +130,13 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/settings", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load preferences");
       const data = await res.json();
-      const next = normalizePreferences(data?.preferences);
-      setPersisted(data?.persisted === true);
+      const persisted = data?.persisted === true;
+      // Guests have no server-side preferences, so keep their device choices
+      // instead of resetting theme, language and text size to the defaults.
+      const next = persisted
+        ? normalizePreferences(data?.preferences)
+        : readLocalPreferences();
+      setPersisted(persisted);
       applyPreferences(next);
     } catch {
       const local = readLocalPreferences();

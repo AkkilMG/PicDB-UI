@@ -22,9 +22,13 @@ export interface PermissionPreferences {
   persistentStorage?: PermissionValue;
 }
 
+export type AppTheme = "light" | "dark" | "system";
+export type AppTextSize = "normal" | "large" | "xlarge";
+
 export interface UserPreferences {
   language: AppLanguage;
-  theme: "light" | "system";
+  theme: AppTheme;
+  textSize: AppTextSize;
   sidebarCompact: boolean;
   notifications: NotificationPreferences;
   permissions: PermissionPreferences;
@@ -34,6 +38,7 @@ export interface UserPreferences {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   language: "en",
   theme: "light",
+  textSize: "normal",
   sidebarCompact: false,
   notifications: {
     browserEnabled: false,
@@ -44,6 +49,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
 };
 
 const LANGUAGES: AppLanguage[] = ["en", "es", "ru", "hi"];
+const THEMES: AppTheme[] = ["light", "dark", "system"];
+const TEXT_SIZES: AppTextSize[] = ["normal", "large", "xlarge"];
 const PERMISSION_VALUES: PermissionValue[] = [
   "granted",
   "denied",
@@ -59,6 +66,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function readLanguage(value: unknown): AppLanguage | undefined {
   return typeof value === "string" && LANGUAGES.includes(value as AppLanguage)
     ? (value as AppLanguage)
+    : undefined;
+}
+
+function readTheme(value: unknown): AppTheme | undefined {
+  return typeof value === "string" && THEMES.includes(value as AppTheme)
+    ? (value as AppTheme)
+    : undefined;
+}
+
+function readTextSize(value: unknown): AppTextSize | undefined {
+  return typeof value === "string" && TEXT_SIZES.includes(value as AppTextSize)
+    ? (value as AppTextSize)
     : undefined;
 }
 
@@ -86,7 +105,8 @@ export function normalizePreferences(raw: unknown): UserPreferences {
 
   return {
     language: readLanguage(raw.language) ?? DEFAULT_PREFERENCES.language,
-    theme: raw.theme === "system" ? "system" : "light",
+    theme: readTheme(raw.theme) ?? DEFAULT_PREFERENCES.theme,
+    textSize: readTextSize(raw.textSize) ?? DEFAULT_PREFERENCES.textSize,
     sidebarCompact: readBoolean(raw.sidebarCompact) ?? DEFAULT_PREFERENCES.sidebarCompact,
     notifications: {
       browserEnabled:
@@ -126,7 +146,11 @@ export function mergePreferences(
   const language = readLanguage(patch.language);
   if (language) next.language = language;
 
-  if (patch.theme === "light" || patch.theme === "system") next.theme = patch.theme;
+  const theme = readTheme(patch.theme);
+  if (theme) next.theme = theme;
+
+  const textSize = readTextSize(patch.textSize);
+  if (textSize) next.textSize = textSize;
 
   const compact = readBoolean(patch.sidebarCompact);
   if (compact !== undefined) next.sidebarCompact = compact;

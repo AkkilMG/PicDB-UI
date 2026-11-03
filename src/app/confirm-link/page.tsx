@@ -29,7 +29,7 @@ export default async function ConfirmLinkPage({ searchParams }: ConfirmLinkPageP
           cancelHref={payload.callbackUrl.startsWith("/admin") ? "/admin" : "/signin"}
         />
       ) : (
-        <div className="space-y-4 rounded-2xl border border-line bg-white p-5 text-center">
+        <div className="space-y-4 rounded-2xl border border-line bg-surface p-5 text-center">
           <p className="text-sm text-red-500">
             This confirmation link is invalid or has expired.
           </p>

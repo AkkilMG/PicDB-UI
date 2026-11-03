@@ -34,7 +34,7 @@ export default function NotificationPopup({ isOpen, onClose, data }: Notificatio
           <p className="text-sm leading-relaxed text-ink-soft">{data.body}</p>
         </div>
         <div className="flex justify-end">
-          <Button variant="outline" onClick={onClose} className="border-line bg-white text-ink hover:bg-cream">
+          <Button variant="outline" onClick={onClose} className="border-line bg-surface text-ink hover:bg-cream">
             {t.close}
           </Button>
         </div>

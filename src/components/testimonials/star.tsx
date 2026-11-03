@@ -137,7 +137,7 @@ export function StarRating({ rating, onRatingChange }: StarRatingProps) {
     <div className="flex flex-col items-center space-y-6">
       <div
         ref={containerRef}
-        className="flex items-center space-x-1 cursor-pointer select-none p-4 rounded-2xl bg-white/50 backdrop-blur-sm border border-white/30 shadow-lg hover:shadow-xl transition-all duration-300"
+        className="flex items-center space-x-1 cursor-pointer select-none p-4 rounded-2xl bg-surface/50 backdrop-blur-sm border border-line shadow-lg hover:shadow-xl transition-all duration-300"
         onMouseMove={handleMouseMove}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
@@ -181,7 +181,7 @@ export function HeroStarRating({ rating }: { rating: number }) {
 
   return (
     <div className="flex flex-col items-center space-y-6">
-      <div className="flex items-center space-x-1 select-none rounded-2xl bg-white/50 backdrop-blur-sm border border-white/30 transition-all duration-300">
+      <div className="flex items-center space-x-1 select-none rounded-2xl bg-surface/50 backdrop-blur-sm border border-line transition-all duration-300">
         {renderStars()} <span className="text-black text-medium">({displayRating.toFixed(2)}/5)</span>
       </div>
 

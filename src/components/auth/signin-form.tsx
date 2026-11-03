@@ -141,7 +141,7 @@ export default function SigninForm() {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-xl border border-line bg-white px-3 py-2 text-xs text-ink-soft">
+            <div className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink-soft">
               Signing in as <span className="font-semibold text-ink">{email}</span>
               <button
                 type="button"

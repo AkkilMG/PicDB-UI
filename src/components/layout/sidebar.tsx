@@ -86,7 +86,7 @@ export default function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -116,7 +116,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-ink-soft hover:bg-white lg:hidden"
+            className="rounded-lg p-1.5 text-ink-soft hover:bg-surface lg:hidden"
             aria-label={userText.closeNavigation}
           >
             <X className="h-5 w-5" />
@@ -152,7 +152,7 @@ export default function Sidebar({
 
         <div className="mt-4 space-y-3">
           {variant === "user" ? (
-            <div className={cn("rounded-2xl bg-white p-3 shadow-sm", compact && "lg:hidden")}>
+            <div className={cn("rounded-2xl bg-surface p-3 shadow-sm", compact && "lg:hidden")}>
               <div className="flex items-center justify-between">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedInk">
                   {userText.storage}
@@ -171,12 +171,12 @@ export default function Sidebar({
               </p>
             </div>
           ) : (
-            <div className={cn("rounded-2xl bg-ink p-4 text-white", compact && "lg:hidden")}>
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-limeAccent text-ink">
+            <div className={cn("rounded-2xl bg-ink p-4 text-bg", compact && "lg:hidden")}>
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-limeAccent text-[#141414]">
                 <Zap className="h-3.5 w-3.5" />
               </div>
               <p className="mt-2 text-sm font-semibold">{userText.adminPanel}</p>
-              <p className="mt-0.5 text-[11px] text-white/60">
+              <p className="mt-0.5 text-[11px] text-bg/60">
                 {userText.adminPanelDescription}
               </p>
             </div>
@@ -188,7 +188,7 @@ export default function Sidebar({
             className={cn(
               "app-sidebar-link",
               compact && "lg:justify-center lg:px-0",
-              isNavActive(pathname, settingsHref) && "bg-white text-ink shadow-sm"
+              isNavActive(pathname, settingsHref) && "bg-surface text-ink shadow-sm"
             )}
           >
             <Settings className="h-[18px] w-[18px] shrink-0" />
@@ -198,7 +198,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onToggleCompact}
-            className="hidden w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-[11px] font-semibold text-ink-soft transition-colors hover:text-ink lg:flex"
+            className="hidden w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-[11px] font-semibold text-ink-soft transition-colors hover:text-ink lg:flex"
             aria-label={compact ? userText.expand : userText.collapse}
           >
             {compact ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}

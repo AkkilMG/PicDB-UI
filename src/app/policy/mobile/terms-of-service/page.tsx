@@ -101,19 +101,19 @@ export default function MobileTermsOfServicePage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-2 gap-3 mb-10">
-                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                        <div className="flex items-start gap-2 bg-surface border border-line rounded-lg p-3 text-sm">
                             <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Use PikDB only for <strong>lawful purposes</strong> following Indian law and your local laws</span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                        <div className="flex items-start gap-2 bg-surface border border-line rounded-lg p-3 text-sm">
                             <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Respect others' <strong>copyrights and intellectual property</strong></span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                        <div className="flex items-start gap-2 bg-surface border border-line rounded-lg p-3 text-sm">
                             <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Follow all <strong>applicable laws</strong> including Indian law</span>
                         </div>
-                        <div className="flex items-start gap-2 bg-white border border-line rounded-lg p-3 text-sm">
+                        <div className="flex items-start gap-2 bg-surface border border-line rounded-lg p-3 text-sm">
                             <span className="text-leaf font-bold mt-0.5">&#10003;</span>
                             <span>Be <strong>responsible</strong> for everything you upload</span>
                         </div>
@@ -398,13 +398,13 @@ export default function MobileTermsOfServicePage() {
                         </h4>
                         <p className="text-ink text-sm mb-3">As an India-based company, these Indian laws directly govern us:</p>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Information Technology Act, 2000</strong><br/><span className="text-xs text-ink-soft">India's primary law for online activities, data protection, and cybercrime</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-ink-soft">Rules for reasonable security practices and data handling</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-ink-soft">Sections 292-294 (obscenity), 499 (defamation), 509 (insult to modesty of women)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Protection of Children from Sexual Offences — zero tolerance</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-ink-soft">For copyright infringement takedown requests</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protection of children from exploitation and abuse</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Indecent Representation of Women (Prohibition) Act, 1986</strong><br/><span className="text-xs text-ink-soft">Prohibits indecent portrayal of women in media</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Information Technology Act, 2000</strong><br/><span className="text-xs text-ink-soft">India's primary law for online activities, data protection, and cybercrime</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-ink-soft">Rules for reasonable security practices and data handling</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-ink-soft">Sections 292-294 (obscenity), 499 (defamation), 509 (insult to modesty of women)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Protection of Children from Sexual Offences — zero tolerance</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-ink-soft">For copyright infringement takedown requests</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protection of children from exploitation and abuse</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Indecent Representation of Women (Prohibition) Act, 1986</strong><br/><span className="text-xs text-ink-soft">Prohibits indecent portrayal of women in media</span></div>
                         </div>
                     </div>
 
@@ -413,14 +413,14 @@ export default function MobileTermsOfServicePage() {
                         <h4 className="font-bold text-ink text-lg mb-3">&#128118; Children's Safety Laws — Global Reference</h4>
                         <p className="text-ink text-sm mb-3">We take children's safety seriously. Here are the laws from around the world that protect children online:</p>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Strict prohibition of child sexual abuse material. Violators face severe criminal penalties.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — IT Act, Sec 67B</strong><br/><span className="text-xs text-ink-soft">Specifically criminalizes child pornography in electronic form.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>India — Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protects children from exploitation, abuse, and neglect.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>US — COPPA</strong><br/><span className="text-xs text-ink-soft">Children's Online Privacy Protection Act — restricts data collection from children under 13.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>EU — GDPR Article 8</strong><br/><span className="text-xs text-ink-soft">Requires parental consent for children under 16 for data processing.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>UK — Children's Code</strong><br/><span className="text-xs text-ink-soft">Age Appropriate Design Code — sets standards for online services accessible to children.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Brazil — LGPD Article 14</strong><br/><span className="text-xs text-ink-soft">Requires specific treatment and protection of children's data.</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-red-200"><strong>Australia — Online Safety Act 2021</strong><br/><span className="text-xs text-ink-soft">Protects children from cyberbullying, harmful content, and online abuse.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>India — POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Strict prohibition of child sexual abuse material. Violators face severe criminal penalties.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>India — IT Act, Sec 67B</strong><br/><span className="text-xs text-ink-soft">Specifically criminalizes child pornography in electronic form.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>India — Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protects children from exploitation, abuse, and neglect.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>US — COPPA</strong><br/><span className="text-xs text-ink-soft">Children's Online Privacy Protection Act — restricts data collection from children under 13.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>EU — GDPR Article 8</strong><br/><span className="text-xs text-ink-soft">Requires parental consent for children under 16 for data processing.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>UK — Children's Code</strong><br/><span className="text-xs text-ink-soft">Age Appropriate Design Code — sets standards for online services accessible to children.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>Brazil — LGPD Article 14</strong><br/><span className="text-xs text-ink-soft">Requires specific treatment and protection of children's data.</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-red-200"><strong>Australia — Online Safety Act 2021</strong><br/><span className="text-xs text-ink-soft">Protects children from cyberbullying, harmful content, and online abuse.</span></div>
                         </div>
                     </div>
 
@@ -431,27 +431,27 @@ export default function MobileTermsOfServicePage() {
                         </h4>
                         <p className="text-leaf text-sm mb-3">We acknowledge these laws from around the world. Takedown requests from any jurisdiction can be filed at desk.arkynox.com.</p>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127482; EU — GDPR</strong><br/><span className="text-xs text-ink-soft">General Data Protection Regulation — comprehensive data protection and privacy rights</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-ink-soft">CCPA, COPPA, DMCA, Section 230 — privacy, children's safety, copyright, platform immunity</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127463;&#127479; Japan — APPI</strong><br/><span className="text-xs text-ink-soft">Act on the Protection of Personal Information (Act No. 57 of 2003, amended)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-ink-soft">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127473; Brazil — LGPD</strong><br/><span className="text-xs text-ink-soft">Lei Geral de Proteção de Dados (Law No. 13,709/2018) — comprehensive data protection</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127468; South Africa — POPIA</strong><br/><span className="text-xs text-ink-soft">Protection of Personal Information Act, 2013</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127468; Germany — BDSG</strong><br/><span className="text-xs text-ink-soft">Federal Data Protection Act — supplements GDPR in Germany</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-ink-soft">Loi Informatique et Libertés — French data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127480; Spain — LOPDGDD</strong><br/><span className="text-xs text-ink-soft">Organic Law on Data Protection and Digital Rights</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127473; Russia — 152-FZ</strong><br/><span className="text-xs text-ink-soft">Federal Law on Personal Data — Russia's primary data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127481; Turkey — KVKK</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Law No. 6698</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127528; Netherlands — UAVG</strong><br/><span className="text-xs text-ink-soft">Dutch GDPR Implementation Act</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Indonesia — PDP Law</strong><br/><span className="text-xs text-ink-soft">Law No. 27 of 2022 on Personal Data Protection</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127479; Thailand — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-ink-soft">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127475; Kenya — DPA 2019</strong><br/><span className="text-xs text-ink-soft">Data Protection Act, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Nigeria — NDPR</strong><br/><span className="text-xs text-ink-soft">Nigeria Data Protection Regulation, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127469; Sri Lanka — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act No. 9 of 2022</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-ink-soft">Iranian Cybercrime Law and data protection regulations</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-ink-soft">Applicable Yemeni laws on electronic content and data</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127475; Kazakhstan</strong><br/><span className="text-xs text-ink-soft">Law on Personal Data and Its Protection (No. 94-V)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127482; EU — GDPR</strong><br/><span className="text-xs text-ink-soft">General Data Protection Regulation — comprehensive data protection and privacy rights</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-ink-soft">CCPA, COPPA, DMCA, Section 230 — privacy, children's safety, copyright, platform immunity</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127463;&#127479; Japan — APPI</strong><br/><span className="text-xs text-ink-soft">Act on the Protection of Personal Information (Act No. 57 of 2003, amended)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-ink-soft">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127473; Brazil — LGPD</strong><br/><span className="text-xs text-ink-soft">Lei Geral de Proteção de Dados (Law No. 13,709/2018) — comprehensive data protection</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127468; South Africa — POPIA</strong><br/><span className="text-xs text-ink-soft">Protection of Personal Information Act, 2013</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127468; Germany — BDSG</strong><br/><span className="text-xs text-ink-soft">Federal Data Protection Act — supplements GDPR in Germany</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-ink-soft">Loi Informatique et Libertés — French data protection law</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127480; Spain — LOPDGDD</strong><br/><span className="text-xs text-ink-soft">Organic Law on Data Protection and Digital Rights</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127473; Russia — 152-FZ</strong><br/><span className="text-xs text-ink-soft">Federal Law on Personal Data — Russia's primary data protection law</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127481; Turkey — KVKK</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Law No. 6698</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127528; Netherlands — UAVG</strong><br/><span className="text-xs text-ink-soft">Dutch GDPR Implementation Act</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Indonesia — PDP Law</strong><br/><span className="text-xs text-ink-soft">Law No. 27 of 2022 on Personal Data Protection</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127479; Thailand — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act, 2019</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-ink-soft">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127475; Kenya — DPA 2019</strong><br/><span className="text-xs text-ink-soft">Data Protection Act, 2019</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Nigeria — NDPR</strong><br/><span className="text-xs text-ink-soft">Nigeria Data Protection Regulation, 2019</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127469; Sri Lanka — PDPA</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act No. 9 of 2022</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-ink-soft">Iranian Cybercrime Law and data protection regulations</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-ink-soft">Applicable Yemeni laws on electronic content and data</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127475; Kazakhstan</strong><br/><span className="text-xs text-ink-soft">Law on Personal Data and Its Protection (No. 94-V)</span></div>
                         </div>
                     </div>
 

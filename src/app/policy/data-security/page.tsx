@@ -3,7 +3,7 @@ import Header from "@/components/main/header";
 
 export default function DataSecurityPolicyPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <Header />
       <section className="container mx-auto px-4 py-12 max-w-4xl">
         <h1 className="text-3xl font-bold text-ink mb-6">Data Security Policy</h1>

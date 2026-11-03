@@ -98,7 +98,7 @@ export default function MoveImageDialog({ imageId, onClose, onMove, text }: Move
         <div className="max-h-80 space-y-1 overflow-y-auto py-2">
           <button
             type="button"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => move(ROOT_FOLDER)}
             disabled={moving || image?.folder === ROOT_FOLDER}
           >
@@ -125,7 +125,7 @@ export default function MoveImageDialog({ imageId, onClose, onMove, text }: Move
                 key={folder.path}
                 type="button"
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white",
+                  "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-surface",
                   moving && "cursor-not-allowed opacity-50"
                 )}
                 onClick={() => move(folder.path)}
@@ -139,7 +139,7 @@ export default function MoveImageDialog({ imageId, onClose, onMove, text }: Move
                   <p className="truncate text-xs text-mutedInk">{folder.path}</p>
                 </div>
                 {folder.path === image?.folder && (
-                  <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mutedInk">
+                  <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mutedInk">
                     {md.current}
                   </span>
                 )}

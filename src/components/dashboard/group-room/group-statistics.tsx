@@ -47,7 +47,7 @@ export function GroupInfo({ data, groupDetails, members = [], onUpdateGroupName 
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-mutedInk transition-colors hover:bg-cream hover:text-ink"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-mutedInk transition-colors hover:bg-cream hover:text-ink"
               aria-label={data.actions?.rename || "Rename"}
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export function GroupInfo({ data, groupDetails, members = [], onUpdateGroupName 
             <div className="space-y-1">
               {members.map((member) => (
                 <div key={member.id} className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-cream">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-bg">
                     {member.username.charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0 flex-1">

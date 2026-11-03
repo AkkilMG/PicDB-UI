@@ -126,9 +126,9 @@ export default function UploadPage() {
                 : <UploadResult view={view} link={link} title={title} close={{ close, setClose: handleClose }} />
             )}
             {gateOpen && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm" onClick={() => setGateOpen(false)}>
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={() => setGateOpen(false)}>
                     <div className="relative w-full max-w-md rounded-2xl border border-line bg-cream p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
-                        <button className="absolute right-3 top-3 rounded-lg p-1 text-mutedInk hover:bg-white hover:text-ink" onClick={() => setGateOpen(false)} aria-label={gate.close}>
+                        <button className="absolute right-3 top-3 rounded-lg p-1 text-mutedInk hover:bg-surface hover:text-ink" onClick={() => setGateOpen(false)} aria-label={gate.close}>
                             <X className="h-5 w-5" />
                         </button>
                         <h2 className="mb-2 text-xl font-semibold text-ink">{gate.title}</h2>

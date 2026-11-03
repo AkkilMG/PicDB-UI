@@ -20,15 +20,15 @@ export default function ComingSoonPage() {
             <div className="w-full h-full bg-gradient-to-br from-leaf/10 to-leaf/5 rounded-3xl flex items-center justify-center shadow-lg animate-pulse-slow">
               <div className="relative">
                 <Cloud className="w-16 h-16 text-ink-soft animate-bounce-gentle" />
-                <div className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md animate-spin-slow">
+                <div className="absolute -top-2 -right-2 w-6 h-6 bg-surface rounded-full flex items-center justify-center shadow-md animate-spin-slow">
                   <Upload className="w-3 h-3 text-ink-soft" />
                 </div>
               </div>
             </div>
-            <div className="absolute -top-4 -left-4 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center animate-float">
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-surface rounded-full shadow-lg flex items-center justify-center animate-float">
               <ImageIcon className="w-4 h-4 text-ink-soft" />
             </div>
-            <div className="absolute -bottom-4 -right-4 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center animate-float-delayed">
+            <div className="absolute -bottom-4 -right-4 w-8 h-8 bg-surface rounded-full shadow-lg flex items-center justify-center animate-float-delayed">
               <Camera className="w-4 h-4 text-ink-soft" />
             </div>
           </div>
@@ -51,7 +51,7 @@ export default function ComingSoonPage() {
         </div>
 
         <div className="animate-fade-in-up" style={{ animationDelay: "1.2s" }}>
-          <div className="bg-gradient-to-br from-white to-cream rounded-3xl p-8 max-w-3xl mx-auto border border-line shadow-lg relative overflow-hidden">
+          <div className="bg-gradient-to-br from-surface to-cream rounded-3xl p-8 max-w-3xl mx-auto border border-line shadow-lg relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-line to-transparent"></div>
             <div className="flex items-center justify-center mb-6">
               <div className="relative">

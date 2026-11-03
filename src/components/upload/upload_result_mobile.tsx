@@ -40,7 +40,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
   const fileType = title.split(".").pop()?.toUpperCase() || "IMG";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-3 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm">
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-cream p-4 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -51,7 +51,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
               <h2 className="truncate text-sm font-semibold text-ink">
                 {title.length > 26 ? title.substring(0, 26) + "..." : title}
               </h2>
-              <span className="mt-0.5 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mutedInk">
+              <span className="mt-0.5 inline-flex rounded-full bg-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mutedInk">
                 {fileType}
               </span>
             </div>
@@ -59,19 +59,19 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
           <button
             type="button"
             onClick={() => close.setClose(true)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
             aria-label={data.close}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-4 flex rounded-xl border border-line bg-white p-1">
+        <div className="mt-4 flex rounded-xl border border-line bg-surface p-1">
           <button
             type="button"
             onClick={() => setShowSection("download")}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              showSection === "download" ? "bg-ink text-white" : "text-ink-soft hover:bg-cream"
+              showSection === "download" ? "bg-ink text-bg" : "text-ink-soft hover:bg-cream"
             }`}
           >
             <Download className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
             type="button"
             onClick={() => setShowSection("view")}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              showSection === "view" ? "bg-ink text-white" : "text-ink-soft hover:bg-cream"
+              showSection === "view" ? "bg-ink text-bg" : "text-ink-soft hover:bg-cream"
             }`}
           >
             <Eye className="h-3.5 w-3.5" />
@@ -95,7 +95,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
             <p className="mt-1 text-xs text-mutedInk">{data.downloads.description}</p>
 
             <label className="app-label mt-4 block">{data.downloads.link}</label>
-            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-surface p-1">
               <input
                 type="text"
                 value={link}
@@ -121,7 +121,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
             </div>
 
             <div className="mt-4 flex flex-col items-center">
-              <div className="rounded-xl border border-line bg-white p-3">
+              <div className="rounded-xl border border-line bg-surface p-3">
                 {link && <QRCodeSVG value={link} size={128} level="Q" />}
               </div>
               <p className="mt-2 text-center text-xs text-mutedInk">{data.scan}</p>
@@ -132,7 +132,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
             <h3 className="text-sm font-semibold text-ink">{data.views.title}</h3>
             <p className="mt-1 text-xs text-mutedInk">{data.views.description}</p>
 
-            <div className="mt-3 flex justify-center overflow-hidden rounded-xl border border-line bg-white p-2">
+            <div className="mt-3 flex justify-center overflow-hidden rounded-xl border border-line bg-surface p-2">
               {link && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -145,7 +145,7 @@ export default function UploadMobileResult({ view, link, title, close }: UploadR
             </div>
 
             <label className="app-label mt-4 block">{data.views.link}</label>
-            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-surface p-1">
               <input
                 type="text"
                 value={view}

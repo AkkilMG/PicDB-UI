@@ -22,7 +22,7 @@ export default function MainDashboardHeader({
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" />
         <input
           type="search"
-          className="h-12 w-full rounded-2xl border border-line bg-white pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+          className="h-12 w-full rounded-2xl border border-line bg-surface pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-mutedInk focus:border-leaf focus:ring-4 focus:ring-leaf/10"
           placeholder={data.header.search}
           onChange={(event) => searchForImage(event.target.value)}
         />

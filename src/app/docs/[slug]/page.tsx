@@ -427,7 +427,7 @@ export default async function DocPage({ params }: PageProps) {
             className="animate-in fade-in slide-in-from-bottom-4 duration-700"
             style={{ animationDelay: `${index * 100}ms` }}
           >
-            <p className="text-gray-700 leading-relaxed mb-6 text-lg">{item.content}</p>
+            <p className="text-ink-soft leading-relaxed mb-6 text-lg">{item.content}</p>
           </div>
         )
 
@@ -460,7 +460,7 @@ export default async function DocPage({ params }: PageProps) {
               {item.content.map((listItem: string, listIndex: number) => (
                 <li
                   key={listIndex}
-                  className="flex items-start space-x-3 text-gray-700 text-lg animate-in fade-in slide-in-from-left-2 duration-500"
+                  className="flex items-start space-x-3 text-ink-soft text-lg animate-in fade-in slide-in-from-left-2 duration-500"
                   style={{ animationDelay: `${index * 100 + listIndex * 50}ms` }}
                 >
                   <div className="flex-shrink-0 w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-3"></div>
@@ -524,18 +524,18 @@ export default async function DocPage({ params }: PageProps) {
 
       case "step":
         return (
-          <div key={index} className="mb-8 p-6 rounded-lg shadow-md bg-white animate-in fade-in slide-in-from-bottom-4 duration-700"
+          <div key={index} className="mb-8 p-6 rounded-lg shadow-md bg-surface animate-in fade-in slide-in-from-bottom-4 duration-700"
             style={{ animationDelay: `${index * 100}ms` }}
           >
             <h3 className="text-xl font-semibold text-blue-700 mb-2">
               Step {item.content.stepNumber}: {item.content.title}
             </h3>
-            <p className="text-gray-700 mb-4">{item.content.description}</p>
+            <p className="text-ink-soft mb-4">{item.content.description}</p>
             <img src={item.content.image || "/placeholder.svg"} alt={item.content.title} className="rounded-md mb-4" />
             {item.content.tips && item.content.tips.length > 0 && (
               <div>
-                <h4 className="text-lg font-medium text-gray-800 mb-2">Tips:</h4>
-                <ul className="list-disc list-inside text-gray-600">
+                <h4 className="text-lg font-medium text-ink mb-2">Tips:</h4>
+                <ul className="list-disc list-inside text-ink-soft">
                   {item.content.tips.map((tip: string, tipIndex: number) => (
                     <li key={tipIndex}>{tip}</li>
                   ))}
@@ -564,7 +564,7 @@ export default async function DocPage({ params }: PageProps) {
           <Button
             variant="ghost"
             asChild
-            className="hover:bg-blue-50 transition-all duration-300 hover:scale-105 shadow-md bg-white/80 backdrop-blur-sm"
+            className="hover:bg-blue-50 transition-all duration-300 hover:scale-105 shadow-md bg-surface/80 backdrop-blur-sm"
           >
             <Link href="/docs">
               <ArrowLeft className="mr-2 w-4 h-4" />
@@ -574,7 +574,7 @@ export default async function DocPage({ params }: PageProps) {
         </div>
 
         {/* Enhanced Content Card */}
-        <Card className="max-w-4xl mx-auto bg-white/90 backdrop-blur-sm shadow-2xl border-0 hover:shadow-3xl transition-all duration-500 relative overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-1000">
+        <Card className="max-w-4xl mx-auto bg-surface/90 backdrop-blur-sm shadow-2xl border-0 hover:shadow-3xl transition-all duration-500 relative overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
           <CardContent className="p-8 lg:p-12 relative z-10">
             {/* Enhanced Header */}
@@ -589,7 +589,7 @@ export default async function DocPage({ params }: PageProps) {
                   </h1>
                   <div className="flex items-center space-x-2 mt-2">
                     <Sparkles className="w-4 h-4 text-purple-500" />
-                    <p className="text-xl text-gray-600">{docData.description}</p>
+                    <p className="text-xl text-ink-soft">{docData.description}</p>
                   </div>
                 </div>
               </div>

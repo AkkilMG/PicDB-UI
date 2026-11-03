@@ -35,7 +35,7 @@ export function GroupImageList({
         messages.map((message) => (
           <div
             key={message.id}
-            className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             onClick={() => onImageClick(message)}
           >
             <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-cream">
@@ -46,14 +46,14 @@ export function GroupImageList({
                 className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
               />
 
-              <div className="absolute inset-0 flex items-center justify-center bg-ink/0 opacity-0 transition-all duration-200 group-hover:bg-ink/20 group-hover:opacity-100">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/20 group-hover:opacity-100">
                 <div className="flex gap-2">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       onImageClick(message);
                     }}
-                    className="rounded-full bg-white/90 p-2 text-ink backdrop-blur-sm transition-colors hover:bg-white"
+                    className="rounded-full bg-surface/90 p-2 text-ink backdrop-blur-sm transition-colors hover:bg-surface"
                     aria-label="View image"
                   >
                     <Eye className="h-4 w-4" />
@@ -63,7 +63,7 @@ export function GroupImageList({
                       e.stopPropagation();
                       window.open(message.downloadUrl, "_blank");
                     }}
-                    className="rounded-full bg-white/90 p-2 text-ink backdrop-blur-sm transition-colors hover:bg-white"
+                    className="rounded-full bg-surface/90 p-2 text-ink backdrop-blur-sm transition-colors hover:bg-surface"
                     aria-label="Download image"
                   >
                     <Download className="h-4 w-4" />
@@ -75,8 +75,8 @@ export function GroupImageList({
                 className={cn(
                   "absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold",
                   message.username === username
-                    ? "bg-ink text-white"
-                    : "bg-white/90 text-ink backdrop-blur-sm"
+                    ? "bg-ink text-bg"
+                    : "bg-surface/90 text-ink backdrop-blur-sm"
                 )}
               >
                 {message.username === username ? data.extra.groupImageList.you : message.username}
@@ -103,7 +103,7 @@ export function GroupImageList({
   );
 
   const ListView = () => (
-    <div className="max-h-[calc(100vh-320px)] overflow-y-auto rounded-2xl border border-line bg-white">
+    <div className="max-h-[calc(100vh-320px)] overflow-y-auto rounded-2xl border border-line bg-surface">
       <table className="min-w-full divide-y divide-line">
         <thead className="sticky top-0 z-10 bg-cream">
           <tr>
@@ -194,7 +194,7 @@ export function GroupImageList({
         <h2 className="text-base font-semibold text-ink">
           {data.modals.groupList.shared} ({messages.length})
         </h2>
-        <div className="flex self-start rounded-xl border border-line bg-white p-1 sm:self-auto">
+        <div className="flex self-start rounded-xl border border-line bg-surface p-1 sm:self-auto">
           <button
             onClick={() => setViewMode("list")}
             className={cn(

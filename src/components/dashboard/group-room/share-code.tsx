@@ -39,7 +39,7 @@ export function ShareCode({ groupCode }: ShareCodeProps) {
       <DialogTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink sm:h-9 sm:px-3"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-cream hover:text-ink sm:h-9 sm:px-3"
         >
           <Share2 className="h-3.5 w-3.5 text-leaf" />
           <span className="hidden sm:inline">{t.extra.shareCode.shareAccess}</span>
@@ -70,7 +70,7 @@ export function ShareCode({ groupCode }: ShareCodeProps) {
                 variant="ghost"
                 size="icon"
                 onClick={handleCopyCode}
-                className="h-10 w-10 shrink-0 rounded-full border border-line bg-white text-ink-soft shadow-sm transition-colors hover:bg-cream hover:text-ink"
+                className="h-10 w-10 shrink-0 rounded-full border border-line bg-surface text-ink-soft shadow-sm transition-colors hover:bg-cream hover:text-ink"
                 aria-label={t.extra.shareCode.groupCode}
               >
                 {copiedCode ? (

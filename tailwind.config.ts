@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+/** Colour helper backed by CSS custom properties (supports Tailwind opacity). */
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
     darkMode: ["class"],
     content: [
@@ -10,20 +13,31 @@ export default {
   theme: {
   	extend: {
   		colors: {
-  			cream: '#f3f3f2',
+  			// Public-site / marketing palette
+  			bg: v("pk-bg"),
+  			sf: v("pk-sf"),
+  			mut: v("pk-mut"),
+  			sun: v("pk-sun"),
+  			sun2: v("pk-sun2"),
+  			sky: v("pk-sky"),
+  			sky2: v("pk-sky2"),
+  			red: v("pk-red"),
+  			// App palette (kept compatible with the existing dashboard)
+  			surface: v("app-surface"),
+  			cream: v("app-cream"),
   			ink: {
-  				DEFAULT: '#141414',
-  				soft: '#54555c',
+  				DEFAULT: v("app-ink"),
+  				soft: v("app-ink-soft"),
   			},
-  			line: '#e7e7e5',
+  			line: v("app-line"),
   			leaf: {
-  				DEFAULT: '#5b8c3a',
-  				light: '#8fbf5a',
-  				soft: '#eef5e7',
+  				DEFAULT: v("app-leaf"),
+  				light: v("app-leaf-light"),
+  				soft: v("app-leaf-soft"),
   			},
-  			limeAccent: '#d7e86b',
-  			amberAccent: '#f5a742',
-  			mutedInk: '#8b8d94',
+  			limeAccent: v("app-lime"),
+  			amberAccent: v("app-amber"),
+  			mutedInk: v("app-muted"),
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -82,11 +96,27 @@ export default {
   		},
     		fontFamily: {
     			sans: [
-    				'var(--font-geist-sans)',
+    				'var(--font-lexend)',
+    				'Lexend',
+    				'ui-sans-serif',
+    				'system-ui',
     				'sans-serif'
+    			],
+    			display: [
+    				'var(--font-display)',
+    				'"Bricolage Grotesque"',
+    				'ui-sans-serif',
+    				'system-ui',
+    				'sans-serif'
+    			],
+    			hand: [
+    				'var(--font-hand)',
+    				'Caveat',
+    				'cursive'
     			],
     			mono: [
     				'var(--font-geist-mono)',
+    				'ui-monospace',
     				'monospace'
     			]
     		}

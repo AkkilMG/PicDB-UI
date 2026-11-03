@@ -1,102 +1,121 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import HeroSection from "@/components/home/hero";
-import Header from "@/components/main/header";
 import { useLanguage } from "@/contexts/language-context";
 import { enHome, esHome, hiHome, ruHome } from "@/config/text/home.text";
+import type { HomeText } from "@/config/text/home.text";
+import type { HomeTestimonial } from "@/lib/testimonials";
+import Header from "@/components/main/header";
+import Footer from "@/components/main/footer";
+import Hero from "@/components/home/hero";
+import Ribbon from "@/components/home/ribbon";
+import TrySection from "@/components/home/try-section";
+import PeopleSection from "@/components/home/people";
+import HowItWorks from "@/components/home/how-it-works";
+import SecureSection from "@/components/home/secure";
+import Features from "@/components/home/features";
+import { SavingsCalculator } from "@/components/home/saving";
+import AndroidSection from "@/components/home/android";
+import LoveSection from "@/components/home/love";
+import Faq from "@/components/home/faq";
+import FinalCta from "@/components/home/final-cta";
+import StickyCta from "@/components/home/sticky-cta";
+import EthereaChat from "@/components/home/etherea-chat";
 
-const AboutSection = dynamic(() => import("@/components/home/about"), {
-  loading: () => <div className="min-h-screen bg-cream" />,
-});
-const SavingsCalculator = dynamic(
-  () => import("@/components/home/saving").then((m) => ({ default: m.SavingsCalculator })),
-  { loading: () => <div className="min-h-screen bg-cream" /> }
-);
-const TestimonialsSection = dynamic(
-  () => import("@/components/home/testimonials").then((m) => ({ default: m.TestimonialsSection })),
-  { loading: () => <div className="min-h-screen bg-cream" /> }
-);
-const Footer = dynamic(() => import("@/components/main/footer"), {
-  loading: () => <div className="h-64 bg-ink" />,
-});
-const ChatBot = dynamic(() => import("@/components/pop/chatbot-icon"), { ssr: false });
+const langTextMap: Record<"en" | "es" | "ru" | "hi", HomeText> = {
+  en: enHome,
+  es: esHome,
+  ru: ruHome,
+  hi: hiHome,
+};
 
-const testimonialsData = [
+/**
+ * Seeded marketing copy from the previous landing page. None of these were
+ * submitted through the testimonial form, so they stay labelled as
+ * illustrative instead of being presented as verified reviews.
+ */
+const SEEDED_TESTIMONIALS: HomeTestimonial[] = [
   {
-    id: 1,
-    logo: "",
-    logoColor: "text-leaf",
-    rating: 4.9,
-    quote: "PikDB is incredibly easy to use and has streamlined our workflow. Uploading and managing images is now effortless for our whole team.",
+    id: "seed-1",
+    rating: 5,
+    quote:
+      "PikDB is incredibly easy to use and has streamlined our workflow. Uploading and managing images is now effortless for our whole team.",
     name: "Rahul Sharma",
-    username: "",
     location: "Delhi, India",
     company: "Delhi Digital Services",
+    illustrative: true,
   },
   {
-    id: 2,
-    logo: "",
-    logoColor: "text-leaf",
-    rating: 4.8,
-    quote: "The free plan is generous and lets us get started without worrying about costs. It's perfect for startups and small businesses.",
+    id: "seed-2",
+    rating: 5,
+    quote:
+      "The free plan is generous and lets us get started without worrying about costs. It's perfect for startups and small businesses.",
     name: "Arjun Rao",
-    username: "",
     location: "Bengaluru, India",
     company: "StartupLab",
+    illustrative: true,
   },
   {
-    id: 3,
-    logo: "",
-    logoColor: "text-leaf",
-    rating: 4.9,
-    quote: "Support is always quick to respond and genuinely helpful. Any questions we had were resolved in no time, which is rare these days.",
+    id: "seed-3",
+    rating: 5,
+    quote:
+      "Support is always quick to respond and genuinely helpful. Any questions we had were resolved in no time, which is rare these days.",
     name: "Naveen Shetty",
-    username: "",
     location: "Mangaluru, India",
     company: "Creative Studios",
+    illustrative: true,
   },
   {
-    id: 4,
-    logo: "",
-    logoColor: "text-leaf",
-    rating: 5.0,
-    quote: "It's great to see a product made in India that matches global standards. We're proud to use PikDB for our projects.",
+    id: "seed-4",
+    rating: 5,
+    quote:
+      "It's great to see a product made in India that matches global standards. We're proud to use PikDB for our projects.",
     name: "Rakesh Pai",
-    username: "",
     location: "Mangaluru, India",
     company: "Design Agency",
+    illustrative: true,
   },
   {
-    id: 5,
-    logo: "",
-    logoColor: "text-amberAccent",
-    rating: 4.7,
-    quote: "PikDB is reliable and simple, but also powerful enough for our growing needs. Our team collaboration has improved a lot.",
+    id: "seed-5",
+    rating: 5,
+    quote:
+      "PikDB is reliable and simple, but also powerful enough for our growing needs. Our team collaboration has improved a lot.",
     name: "Dilan Perera",
-    username: "",
     location: "Colombo, Sri Lanka",
     company: "SL Media Solutions",
+    illustrative: true,
   },
 ];
 
-const langTextMap = { en: enHome, es: esHome, ru: ruHome, hi: hiHome };
-
-export default function HomeClient() {
+export default function HomeClient({
+  approvedTestimonials = [],
+}: {
+  approvedTestimonials?: HomeTestimonial[];
+}) {
   const { lang } = useLanguage();
   const data = langTextMap[lang] ?? enHome;
 
+  const testimonials = [...approvedTestimonials, ...SEEDED_TESTIMONIALS];
+
   return (
-    <>
-      <ChatBot />
+    <div className="min-h-screen bg-bg text-ink">
       <Header />
-      <div>
-        <HeroSection testimonialsData={testimonialsData} />
-      </div>
-      <AboutSection />
-      <SavingsCalculator text={data} />
-      <TestimonialsSection text={data} testimonialsData={testimonialsData} />
+      <main>
+        <Hero text={data} />
+        <Ribbon items={data.ribbon} />
+        <TrySection text={data} />
+        <PeopleSection text={data} />
+        <HowItWorks text={data} />
+        <SecureSection text={data} />
+        <Features text={data} />
+        <SavingsCalculator text={data.saving} />
+        <AndroidSection text={data} />
+        <LoveSection text={data} testimonials={testimonials} />
+        <Faq text={data} />
+        <FinalCta text={data} />
+      </main>
       <Footer />
-    </>
+      <StickyCta text={data} />
+      <EthereaChat text={data.chat} />
+    </div>
   );
 }

@@ -33,7 +33,7 @@ export default function StorageDrawer({ open, onClose, text }: StorageDrawerProp
     <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
       <div
         className={cn(
-          "absolute inset-0 bg-ink/30 backdrop-blur-sm transition-opacity duration-300",
+          "absolute inset-0 bg-black/30 backdrop-blur-sm transition-opacity duration-300",
           open ? "pointer-events-auto opacity-100" : "opacity-0"
         )}
         onClick={onClose}
@@ -60,7 +60,7 @@ export default function StorageDrawer({ open, onClose, text }: StorageDrawerProp
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-line bg-white p-2 text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
+            className="rounded-xl border border-line bg-surface p-2 text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
             aria-label={text.statistics.close ?? "Close storage details"}
           >
             <X className="h-4 w-4" />

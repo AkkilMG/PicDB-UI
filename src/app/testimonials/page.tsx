@@ -9,7 +9,7 @@ export default function Testimonials() {
         <div className="mb-12 text-center">
           <Link
             href="/"
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft"
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft"
           >
             <Sparkles className="h-3.5 w-3.5 text-leaf" />
             PikDB

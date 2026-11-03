@@ -56,7 +56,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
   const fileType = title.split(".").pop()?.toUpperCase() || "IMG";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
       <div className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-line bg-cream p-4 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -67,7 +67,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
               <h2 className="truncate text-base font-semibold text-ink sm:text-lg" title={title}>
                 {title.length > 50 ? title.substring(0, 50) + "..." : title}
               </h2>
-              <span className="mt-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mutedInk">
+              <span className="mt-1 inline-flex rounded-full bg-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mutedInk">
                 {fileType}
               </span>
             </div>
@@ -75,7 +75,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
           <button
             type="button"
             onClick={() => close.setClose(true)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink-soft transition-colors hover:bg-cream hover:text-ink"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:bg-cream hover:text-ink"
             aria-label={data.close}
           >
             <X className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
             <p className="mt-1 text-xs text-mutedInk">{data.downloads.description}</p>
 
             <label className="app-label mt-4 block">{data.downloads.link}</label>
-            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-surface p-1">
               <input
                 type="text"
                 value={link}
@@ -125,7 +125,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
             </div>
 
             <div className="mt-5 flex flex-col items-center">
-              <div className="rounded-2xl border border-line bg-white p-3">
+              <div className="rounded-2xl border border-line bg-surface p-3">
                 {link && <QRCodeSVG value={link} size={140} level="Q" />}
               </div>
               <p className="mt-2 text-center text-xs text-mutedInk">{data.scan}</p>
@@ -139,7 +139,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
             </div>
             <p className="mt-1 text-xs text-mutedInk">{data.views.description}</p>
 
-            <div className="mt-4 flex justify-center overflow-hidden rounded-xl border border-line bg-white p-2">
+            <div className="mt-4 flex justify-center overflow-hidden rounded-xl border border-line bg-surface p-2">
               {link && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -152,7 +152,7 @@ export default function UploadResult({ view, link, title, close }: UploadResultP
             </div>
 
             <label className="app-label mt-4 block">{data.views.link}</label>
-            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-white p-1">
+            <div className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-surface p-1">
               <input
                 type="text"
                 value={view}

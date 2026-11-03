@@ -121,7 +121,7 @@ export function GroupsList({ data, groups, onRemoveGroup }: GroupsListProps) {
               </div>
               <button
                 type="button"
-                className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-white hover:text-ink"
+                className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg text-mutedInk transition-colors hover:bg-surface hover:text-ink"
                 onClick={(e) => handleCopyCode(group.code, e)}
                 aria-label="Copy group code"
               >

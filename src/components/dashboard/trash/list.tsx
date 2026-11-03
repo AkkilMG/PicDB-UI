@@ -45,7 +45,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
     <div className="grid max-h-[calc(100vh-320px)] grid-cols-1 gap-3 overflow-y-auto p-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {data.length > 0 ? (
         data.map((file: any, index: number) => (
-          <div key={index} className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" onClick={() => setId(file["id"])}>
+          <div key={index} className="group relative cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" onClick={() => setId(file["id"])}>
             <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-cream">
               {file.link ? (
                 <>
@@ -67,21 +67,21 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
                 <ImageIcon className="h-12 w-12 text-line" />
               )}
 
-              <div className="absolute inset-0 flex items-center justify-center bg-ink/0 opacity-0 transition-all duration-200 group-hover:bg-ink/20 group-hover:opacity-100">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/20 group-hover:opacity-100">
                 <div className="flex space-x-2">
                   {restoreItem && (
-                    <button onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="rounded-full bg-white/90 p-2 text-leaf backdrop-blur-sm transition-colors hover:bg-white" title={text.trash.restore}>
+                    <button onClick={(e) => { e.stopPropagation(); restoreItem(file["id"]); }} className="rounded-full bg-surface/90 p-2 text-leaf backdrop-blur-sm transition-colors hover:bg-surface" title={text.trash.restore}>
                       <ArrowPathIcon className="h-4 w-4" />
                     </button>
                   )}
-                  <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="rounded-full bg-white/90 p-2 text-red-500 backdrop-blur-sm transition-colors hover:bg-white">
+                  <button onClick={(e) => { e.stopPropagation(); openModal(file["id"]); }} className="rounded-full bg-surface/90 p-2 text-red-500 backdrop-blur-sm transition-colors hover:bg-surface">
                     <TrashIcon className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
               {file.favorite && (
-                <div className="absolute right-2 top-2 rounded-full bg-white/90 p-1 backdrop-blur-sm">
+                <div className="absolute right-2 top-2 rounded-full bg-surface/90 p-1 backdrop-blur-sm">
                   <StarIcon className="h-4 w-4 fill-amber-400 stroke-amber-500" />
                 </div>
               )}
@@ -128,7 +128,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
             )}
           </tr>
         </thead>
-        <tbody className="cursor-pointer divide-y divide-line bg-white">
+        <tbody className="cursor-pointer divide-y divide-line bg-surface">
           {data.length > 0 ? (
             data.map((file: any, index: number) => (
               <tr key={index} onClick={() => setId(file["id"])} className="transition-colors hover:bg-cream/70">
@@ -187,7 +187,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <h2 className="text-base font-semibold text-ink">{text.trash.title}</h2>
 
-          <div className="flex self-start rounded-xl border border-line bg-white p-1 sm:self-auto">
+          <div className="flex self-start rounded-xl border border-line bg-surface p-1 sm:self-auto">
             <button
               onClick={() => setViewMode("list")}
               className={cn(
@@ -211,7 +211,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           {viewMode === "list" ? <ListView /> : <GridView />}
         </div>
       </section>
@@ -219,7 +219,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-50" onClose={closeModal}>
         <Transition.Child as={Fragment} enter="ease-out duration-300" enterFrom="opacity-0" enterTo="opacity-100" leave="ease-in duration-200" leaveFrom="opacity-100" leaveTo="opacity-0">
-          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm" />
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-auto">
@@ -236,7 +236,7 @@ export default function MainDashboardList({ text, data, setId, deleteList, resto
                 </div>
 
                 <div className="mt-5 flex justify-end space-x-3">
-                  <button type="button" className="inline-flex justify-center rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink" onClick={closeModal}>
+                  <button type="button" className="inline-flex justify-center rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-cream hover:text-ink" onClick={closeModal}>
                     {text.trash.cancel}
                   </button>
                   <button type="button" className="inline-flex justify-center rounded-xl bg-red-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600" onClick={confirmDelete}>

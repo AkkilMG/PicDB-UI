@@ -362,19 +362,19 @@ export default function MobilePrivacyPolicyPage() {
                     ]} />
 
                     <div className="grid sm:grid-cols-2 gap-4 mb-10">
-                        <div className="border border-line rounded-lg p-4 bg-white">
+                        <div className="border border-line rounded-lg p-4 bg-surface">
                             <h4 className="font-bold text-ink">&#128065; Right to Access</h4>
                             <p className="text-ink-soft text-sm mt-1">Ask us what data we have related to your content.</p>
                         </div>
-                        <div className="border border-line rounded-lg p-4 bg-white">
+                        <div className="border border-line rounded-lg p-4 bg-surface">
                             <h4 className="font-bold text-ink">&#128465; Right to Delete</h4>
                             <p className="text-ink-soft text-sm mt-1">Request permanent deletion of content via desk.arkynox.com.</p>
                         </div>
-                        <div className="border border-line rounded-lg p-4 bg-white">
+                        <div className="border border-line rounded-lg p-4 bg-surface">
                             <h4 className="font-bold text-ink">&#128221; Right to File Complaint</h4>
                             <p className="text-ink-soft text-sm mt-1">Report content that violates your rights or the law.</p>
                         </div>
-                        <div className="border border-line rounded-lg p-4 bg-white">
+                        <div className="border border-line rounded-lg p-4 bg-surface">
                             <h4 className="font-bold text-ink">&#128682; Right to Opt-Out</h4>
                             <p className="text-ink-soft text-sm mt-1">Unsubscribe from any communications we send.</p>
                         </div>
@@ -398,12 +398,12 @@ export default function MobilePrivacyPolicyPage() {
                         </h4>
                         <p className="text-ink text-sm mb-3">As an India-based company, these laws directly govern our platform:</p>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>IT Act, 2000</strong><br/><span className="text-xs text-ink-soft">Information Technology Act — governs all online activities, data protection, and cybercrime</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-ink-soft">Reasonable Security Practices and Procedures for handling data</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-ink-soft">Sections 292-294 (obscenity), Section 499 (defamation), Section 509 (insult to modesty)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Protection of Children from Sexual Offences — zero tolerance policy</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-ink-soft">For copyright infringement takedown requests</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-amberAccent/30"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protection of children from exploitation</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>IT Act, 2000</strong><br/><span className="text-xs text-ink-soft">Information Technology Act — governs all online activities, data protection, and cybercrime</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>IT Rules, 2011</strong><br/><span className="text-xs text-ink-soft">Reasonable Security Practices and Procedures for handling data</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Indian Penal Code, 1860</strong><br/><span className="text-xs text-ink-soft">Sections 292-294 (obscenity), Section 499 (defamation), Section 509 (insult to modesty)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>POCSO Act, 2012</strong><br/><span className="text-xs text-ink-soft">Protection of Children from Sexual Offences — zero tolerance policy</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Copyright Act, 1957</strong><br/><span className="text-xs text-ink-soft">For copyright infringement takedown requests</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-amberAccent/30"><strong>Juvenile Justice Act, 2015</strong><br/><span className="text-xs text-ink-soft">Protection of children from exploitation</span></div>
                         </div>
                     </div>
 
@@ -414,27 +414,27 @@ export default function MobilePrivacyPolicyPage() {
                         </h4>
                         <p className="text-leaf text-sm mb-3">We acknowledge these laws. Our obligations are determined by Indian law, but we accept takedown requests from all jurisdictions via desk.arkynox.com.</p>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127482; European Union</strong><br/><span className="text-xs text-ink-soft">GDPR (General Data Protection Regulation) — data protection and privacy rights</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-ink-soft">CCPA, COPPA, DMCA, Section 230 — privacy, children, copyright, platform immunity</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127463;&#127479; Japan</strong><br/><span className="text-xs text-ink-soft">APPI (Act on the Protection of Personal Information)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-ink-soft">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127473; Brazil</strong><br/><span className="text-xs text-ink-soft">LGPD (Lei Geral de Proteção de Dados) — comprehensive data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127468; South Africa</strong><br/><span className="text-xs text-ink-soft">POPIA (Protection of Personal Information Act, 2013)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127468; Germany</strong><br/><span className="text-xs text-ink-soft">BDSG (Federal Data Protection Act) — supplements GDPR</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-ink-soft">Loi Informatique et Libertés — French data protection law</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127480; Spain</strong><br/><span className="text-xs text-ink-soft">LOPDGDD (Organic Law on Data Protection and Digital Rights)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127473; Russia</strong><br/><span className="text-xs text-ink-soft">Federal Law No. 152-FZ on Personal Data</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127481; Turkey</strong><br/><span className="text-xs text-ink-soft">KVKK (Personal Data Protection Law No. 6698)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127528; Netherlands</strong><br/><span className="text-xs text-ink-soft">Dutch GDPR Implementation Act (UAVG)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Indonesia</strong><br/><span className="text-xs text-ink-soft">Law No. 27 of 2022 on Personal Data Protection (PDP Law)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127479; Thailand</strong><br/><span className="text-xs text-ink-soft">PDPA (Personal Data Protection Act, 2019)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-ink-soft">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127475; Kenya</strong><br/><span className="text-xs text-ink-soft">Data Protection Act, 2019</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Nigeria</strong><br/><span className="text-xs text-ink-soft">NDPR (Nigeria Data Protection Regulation, 2019)</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127469; Sri Lanka</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act No. 9 of 2022</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-ink-soft">Iranian data protection and cybercrime laws</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-ink-soft">Applicable Yemeni laws on data and content</span></div>
-                            <div className="bg-white rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#473;&#127475; Kazakhstan</strong><br/><span className="text-xs text-ink-soft">Law on Personal Data and Its Protection (No. 94-V)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127482; European Union</strong><br/><span className="text-xs text-ink-soft">GDPR (General Data Protection Regulation) — data protection and privacy rights</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127482;&#127480; United States</strong><br/><span className="text-xs text-ink-soft">CCPA, COPPA, DMCA, Section 230 — privacy, children, copyright, platform immunity</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127463;&#127479; Japan</strong><br/><span className="text-xs text-ink-soft">APPI (Act on the Protection of Personal Information)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127462;&#127480; Australia</strong><br/><span className="text-xs text-ink-soft">Privacy Act 1988, Australian Privacy Principles, Online Safety Act 2021</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#127473; Brazil</strong><br/><span className="text-xs text-ink-soft">LGPD (Lei Geral de Proteção de Dados) — comprehensive data protection law</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127468; South Africa</strong><br/><span className="text-xs text-ink-soft">POPIA (Protection of Personal Information Act, 2013)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127468; Germany</strong><br/><span className="text-xs text-ink-soft">BDSG (Federal Data Protection Act) — supplements GDPR</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127467;&#127479; France</strong><br/><span className="text-xs text-ink-soft">Loi Informatique et Libertés — French data protection law</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127480; Spain</strong><br/><span className="text-xs text-ink-soft">LOPDGDD (Organic Law on Data Protection and Digital Rights)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127473; Russia</strong><br/><span className="text-xs text-ink-soft">Federal Law No. 152-FZ on Personal Data</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127481; Turkey</strong><br/><span className="text-xs text-ink-soft">KVKK (Personal Data Protection Law No. 6698)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127528; Netherlands</strong><br/><span className="text-xs text-ink-soft">Dutch GDPR Implementation Act (UAVG)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Indonesia</strong><br/><span className="text-xs text-ink-soft">Law No. 27 of 2022 on Personal Data Protection (PDP Law)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127475;&#127479; Thailand</strong><br/><span className="text-xs text-ink-soft">PDPA (Personal Data Protection Act, 2019)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127477; Philippines</strong><br/><span className="text-xs text-ink-soft">Data Privacy Act of 2012 (Republic Act No. 10173)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127470;&#127475; Kenya</strong><br/><span className="text-xs text-ink-soft">Data Protection Act, 2019</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127466;&#127474; Nigeria</strong><br/><span className="text-xs text-ink-soft">NDPR (Nigeria Data Protection Regulation, 2019)</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127474;&#127469; Sri Lanka</strong><br/><span className="text-xs text-ink-soft">Personal Data Protection Act No. 9 of 2022</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127464;&#127467; Iran</strong><br/><span className="text-xs text-ink-soft">Iranian data protection and cybercrime laws</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127480;&#127462; Yemen</strong><br/><span className="text-xs text-ink-soft">Applicable Yemeni laws on data and content</span></div>
+                            <div className="bg-surface rounded-lg p-3 border border-leaf/20"><strong>&#127472;&#473;&#127475; Kazakhstan</strong><br/><span className="text-xs text-ink-soft">Law on Personal Data and Its Protection (No. 94-V)</span></div>
                         </div>
                     </div>
 

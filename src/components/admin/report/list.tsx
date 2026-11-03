@@ -72,7 +72,7 @@ export function ReportsList() {
   return (
     <>
     {reportData && reportOpen && <ReportPopup isOpen={reportOpen} onClose={handleReportClose} data={reportData} closeReportById={closeReportById} /> }
-    <div className="overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">

@@ -1,230 +1,242 @@
-"use client"
+"use client";
 
-import { useEffect, useRef, useState } from "react"
-import { DollarSign, FileSlidersIcon as Slider, Calculator, TrendingUp } from "lucide-react"
-import { storageProviders } from "@/config/home.details"
+import { useEffect, useState } from "react";
+import { Calculator, DollarSign, SlidersHorizontal, TrendingUp } from "lucide-react";
+import { storageProviders } from "@/config/home.details";
+import type { HomeSavingText } from "@/config/text/home.text";
+import { Reveal } from "@/components/home/home-utils";
 
-function FadeInSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect() } },
-      { threshold: 0.15 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-600 ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} ${className}`}
-    >
-      {children}
-    </div>
-  )
-}
-
-export function SavingsCalculator({text}: { text: any }) {
-  const [storageSize, setStorageSize] = useState(50) 
+export function SavingsCalculator({ text }: { text: HomeSavingText }) {
+  const [storageSize, setStorageSize] = useState(50);
   const [customProvider, setCustomProvider] = useState({
-    name: text.saving.custom,
+    name: text.custom,
     costPerGB: 0.025,
     color: "#6B7280",
-  })
+  });
   const [userSavingsData, setUserSavingsData] = useState({
-    currentStorageUsed: 0.0,
+    currentStorageUsed: 0,
     totalImagesSaved: 0,
     monthsUsed: 0,
   });
 
   useEffect(() => {
     try {
-      const storedLinks = JSON.parse(localStorage.getItem('links') || '[]')
-      const totalImagesSaved = storedLinks.length.toLocaleString("en-IN")
-      const totalSize = storedLinks.reduce((sum: number, file: { size: number }) => sum + file.size, 0)
-      let monthsUsed = 1
+      const storedLinks = JSON.parse(localStorage.getItem("links") || "[]") as {
+        size?: number;
+        createdOn?: string;
+      }[];
+      const totalSize = storedLinks.reduce((sum, file) => sum + (file.size ?? 0), 0);
+      let monthsUsed = 1;
       if (storedLinks.length > 0) {
         const createdDates = storedLinks
-          .map((file: { createdOn?: string }) => file.createdOn)
-          .filter(Boolean)
-          .map((date: string) => new Date(date))
+          .map((file) => file.createdOn)
+          .filter((date): date is string => Boolean(date))
+          .map((date) => new Date(date));
         if (createdDates.length > 0) {
-          const oldest = new Date(Math.min(...createdDates.map((d: Date) => d.getTime())))
-          const now = new Date()
+          const oldest = new Date(Math.min(...createdDates.map((date) => date.getTime())));
+          const now = new Date();
           monthsUsed =
             (now.getFullYear() - oldest.getFullYear()) * 12 +
             (now.getMonth() - oldest.getMonth()) +
-            1
+            1;
         }
       }
       setUserSavingsData({
         currentStorageUsed: Number((totalSize / (1024 * 1024 * 1024)).toFixed(4)),
-        totalImagesSaved,
+        totalImagesSaved: storedLinks.length,
         monthsUsed,
-      })
-    } catch { /* ignore malformed localStorage */ }
-  }, [])
+      });
+    } catch {
+      // Ignore malformed localStorage.
+    }
+  }, []);
 
-  const calculateMonthlyCost = (provider: { costPerGB: number }, sizeGB: number) => {
-    return provider.costPerGB * sizeGB
-  }
+  const monthlyCost = (provider: { costPerGB: number }, sizeGB: number) =>
+    provider.costPerGB * sizeGB;
+  const yearlyCost = (provider: { costPerGB: number }, sizeGB: number) =>
+    monthlyCost(provider, sizeGB) * 12;
+  const userSavings = (provider: { costPerGB: number }) => {
+    const monthly = monthlyCost(provider, userSavingsData.currentStorageUsed);
+    return { monthly, total: monthly * userSavingsData.monthsUsed };
+  };
 
-  const calculateYearlyCost = (provider: { costPerGB: number }, sizeGB: number) => {
-    return calculateMonthlyCost(provider, sizeGB) * 12
-  }
-
-  const calculateUserSavings = (provider: { costPerGB: number }) => {
-    const monthlySavings = calculateMonthlyCost(provider, userSavingsData.currentStorageUsed)
-    const totalSaved = monthlySavings * userSavingsData.monthsUsed
-    return { monthlySavings, totalSaved }
-  }
-
-  const allProviders = [...storageProviders, customProvider]
+  const providers = [...storageProviders, customProvider];
 
   return (
-    <section className="py-20 bg-cream">
-      <div className="container mx-auto px-4">
-        <FadeInSection className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-ink mb-4">
-            {text.saving.title[0]}{" "}
-            <span className="text-leaf">{text.saving.title[1]}</span>
+    <section className="bg-sun2/30 px-5 py-24 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <h2 className="font-display text-4xl font-extrabold leading-[1.02] text-ink sm:text-6xl">
+            {text.title[0]} <span className="pk-gt">{text.title[1]}</span>
           </h2>
-          <p className="text-xl text-ink-soft max-w-3xl mx-auto">
-            {text.saving.description}
-          </p>
-        </FadeInSection>
+          <p className="mx-auto mt-3 max-w-2xl text-mut">{text.description}</p>
+        </Reveal>
 
-        <FadeInSection className="max-w-6xl mx-auto">
-          {/* Slider Card */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-line mb-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-leaf-soft rounded-xl">
-                <Slider className="w-6 h-6 text-leaf" />
-              </div>
-              <h3 className="text-2xl font-bold text-ink">{text.saving.calculator.title}</h3>
+        <Reveal>
+          <div className="pk-card mb-8 rounded-[2rem] p-6 sm:p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-sun2 text-amber-600">
+                <SlidersHorizontal className="h-5 w-5" />
+              </span>
+              <h3 className="font-display text-2xl font-extrabold text-ink">{text.calculator.title}</h3>
             </div>
 
             <div className="mb-8">
-              <div className="flex items-center justify-between mb-4">
-                <label className="text-lg font-medium text-ink-soft">{text.saving.calculator.storageSize}</label>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <label htmlFor="storage-size" className="text-base font-medium text-ink-soft">
+                  {text.calculator.storageSize}
+                </label>
                 <div className="text-2xl font-bold text-leaf">{storageSize} GB</div>
               </div>
-
-              <input type="range" min="1" max="1000" value={storageSize} onChange={(e) => setStorageSize(Number(e.target.value))}
-                className="w-full h-3 bg-line rounded-lg appearance-none cursor-pointer slider"
+              <input
+                id="storage-size"
+                type="range"
+                min={1}
+                max={1000}
+                value={storageSize}
+                onChange={(event) => setStorageSize(Number(event.target.value))}
+                className="h-3 w-full cursor-pointer appearance-none rounded-lg"
                 style={{
-                  background: `linear-gradient(to right, #5b8c3a 0%, #5b8c3a ${(storageSize / 1000) * 100}%, #e7e7e5 ${(storageSize / 1000) * 100}%, #e7e7e5 100%)`,
+                  background: `linear-gradient(to right, rgb(var(--app-leaf)) 0%, rgb(var(--app-leaf)) ${
+                    (storageSize / 1000) * 100
+                  }%, rgb(var(--app-line)) ${(storageSize / 1000) * 100}%, rgb(var(--app-line)) 100%)`,
                 }}
               />
-              <div className="flex justify-between text-sm text-mutedInk mt-2">
+              <div className="mt-2 flex justify-between text-sm text-mutedInk">
                 <span>1 GB</span>
                 <span>500 GB</span>
                 <span>1000 GB</span>
               </div>
             </div>
 
-            {/* Custom Input */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-ink-soft mb-2">{text.saving.calculator.custom}</label>
-                <input type="text" value={customProvider.name} onChange={(e) => setCustomProvider((prev) => ({ ...prev, name: e.target.value }))}
-                  className="w-full px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-leaf/30" />
+                <label htmlFor="custom-provider" className="mb-2 block text-sm font-medium text-ink-soft">
+                  {text.calculator.custom}
+                </label>
+                <input
+                  id="custom-provider"
+                  type="text"
+                  value={customProvider.name}
+                  onChange={(event) =>
+                    setCustomProvider((previous) => ({ ...previous, name: event.target.value }))
+                  }
+                  className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-ink outline-none focus:ring-2 focus:ring-leaf/30"
+                />
               </div>
               <div>
-                <label className="block text-sm font-medium text-ink-soft mb-2">{text.saving.calculator.cost} ($)</label>
-                <input type="number" step="0.001" value={customProvider.costPerGB} onChange={(e) =>
-                  setCustomProvider((prev) => ({ ...prev, costPerGB: Number(e.target.value) }))}
-                  className="w-full px-4 py-2 border border-line rounded-lg focus:ring-2 focus:ring-leaf/30" />
+                <label htmlFor="custom-cost" className="mb-2 block text-sm font-medium text-ink-soft">
+                  {text.calculator.cost} ($)
+                </label>
+                <input
+                  id="custom-cost"
+                  type="number"
+                  step="0.001"
+                  value={customProvider.costPerGB}
+                  onChange={(event) =>
+                    setCustomProvider((previous) => ({
+                      ...previous,
+                      costPerGB: Number(event.target.value),
+                    }))
+                  }
+                  className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-ink outline-none focus:ring-2 focus:ring-leaf/30"
+                />
               </div>
             </div>
           </div>
+        </Reveal>
 
-          {/* Provider Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            <div className="bg-leaf rounded-2xl p-6 text-white shadow-lg hover:scale-[1.03] transition-transform duration-300">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="text-xl font-bold">PikDB</h4>
-                <div className="p-2 bg-white/20 rounded-lg">
-                  <DollarSign className="w-5 h-5" />
-                </div>
-              </div>
-              <div className="text-4xl font-bold mb-2">$0.00</div>
-              <p className="text-sm opacity-90">{text.saving.calculator.perMonth} • {storageSize} GB</p>
-              <div className="mt-4 p-3 bg-white/10 rounded-lg">
-                <p className="text-sm font-medium">{text.saving.calculator.free}</p>
-              </div>
+        <Reveal className="mb-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="pk-btn rounded-[2rem] bg-leaf p-6 text-[#141414] shadow-lg">
+            <div className="mb-4 flex items-center justify-between">
+              <h4 className="font-display text-xl font-bold">PikDB</h4>
+              <span className="rounded-lg bg-white/20 p-2">
+                <DollarSign className="h-5 w-5" />
+              </span>
             </div>
-            
-            {allProviders.slice(0, 2).map((provider) => (
-              <div key={provider.name} className="bg-white rounded-2xl p-6 shadow-lg border border-line hover:scale-[1.03] transition-transform duration-300">
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-xl font-bold text-ink">{provider.name}</h4>
-                  <div className="p-2 rounded-lg" style={{ backgroundColor: `${provider.color}20` }}>
-                    <Calculator className="w-5 h-5" style={{ color: provider.color }} />
-                  </div>
-                </div>
-                <div className="text-4xl font-bold text-ink mb-2">
-                  ${calculateMonthlyCost(provider, storageSize).toFixed(2)}
-                </div>
-                <p className="text-sm text-ink-soft">{text.saving.calculator.perMonth} • {storageSize} GB</p>
-                <div className="mt-4 p-3 bg-red-50 rounded-lg">
-                  <p className="text-sm font-medium text-red-600">
-                    ${calculateYearlyCost(provider, storageSize).toFixed(2)}/year
-                  </p>
-                </div>
-              </div>
-            ))}
+            <div className="text-4xl font-bold">$0.00</div>
+            <p className="mt-2 text-sm opacity-90">
+              {text.calculator.perMonth} · {storageSize} GB
+            </p>
+            <div className="mt-4 rounded-lg bg-white/10 p-3">
+              <p className="text-sm font-medium">{text.calculator.free}</p>
+            </div>
           </div>
 
-          {/* Savings Block */}
-          <div className="bg-ink rounded-2xl p-8 text-white shadow-lg">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-white/20 rounded-xl">
-                <TrendingUp className="w-6 h-6" />
+          {providers.slice(0, 2).map((provider) => (
+            <div key={provider.name} className="pk-btn pk-card rounded-[2rem] p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <h4 className="font-display text-xl font-bold text-ink">{provider.name}</h4>
+                <span className="rounded-lg p-2" style={{ backgroundColor: `${provider.color}20` }}>
+                  <Calculator className="h-5 w-5" style={{ color: provider.color }} />
+                </span>
               </div>
-              <h3 className="text-2xl font-bold">{text.saving.calculator.actualSaving}</h3>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6 text-center">
-              <div>
-                <div className="text-3xl font-bold mb-1">{userSavingsData.currentStorageUsed} GB</div>
-                <p className="text-sm opacity-90">{text.saving.calculator.saving[0]}</p>
+              <div className="text-4xl font-bold text-ink">
+                ${monthlyCost(provider, storageSize).toFixed(2)}
               </div>
-              <div>
-                <div className="text-3xl font-bold mb-1">{userSavingsData.totalImagesSaved.toLocaleString()}</div>
-                <p className="text-sm opacity-90">{text.saving.calculator.saving[1]}</p>
-              </div>
-              <div>
-                <div className="text-3xl font-bold mb-1">{userSavingsData.monthsUsed}</div>
-                <p className="text-sm opacity-90">{text.saving.calculator.saving[2]}</p>
-              </div>
-              <div>
-                <div className="text-3xl font-bold mb-1">$0</div>
-                <p className="text-sm opacity-90">{text.saving.calculator.saving[3]}</p>
+              <p className="mt-2 text-sm text-ink-soft">
+                {text.calculator.perMonth} · {storageSize} GB
+              </p>
+              <div className="mt-4 rounded-lg bg-red-50 p-3">
+                <p className="text-sm font-medium text-red-600">
+                  ${yearlyCost(provider, storageSize).toFixed(2)}/{text.calculator.perYear}
+                </p>
               </div>
             </div>
+          ))}
+        </Reveal>
 
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Reveal>
+          <div className="rounded-[2rem] bg-[#172033] p-6 text-[#FFF8E1] shadow-lg sm:p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="rounded-xl bg-white/10 p-3">
+                <TrendingUp className="h-6 w-6" />
+              </span>
+              <h3 className="font-display text-2xl font-bold">{text.calculator.actualSaving}</h3>
+            </div>
+
+            <div className="mb-6 grid grid-cols-2 gap-6 text-center md:grid-cols-4">
+              <div>
+                <div className="text-3xl font-bold">{userSavingsData.currentStorageUsed} GB</div>
+                <p className="text-sm opacity-80">{text.calculator.saving[0]}</p>
+              </div>
+              <div>
+                <div className="text-3xl font-bold">
+                  {userSavingsData.totalImagesSaved.toLocaleString()}
+                </div>
+                <p className="text-sm opacity-80">{text.calculator.saving[1]}</p>
+              </div>
+              <div>
+                <div className="text-3xl font-bold">{userSavingsData.monthsUsed}</div>
+                <p className="text-sm opacity-80">{text.calculator.saving[2]}</p>
+              </div>
+              <div>
+                <div className="text-3xl font-bold">$0</div>
+                <p className="text-sm opacity-80">{text.calculator.saving[3]}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {storageProviders.map((provider) => {
-                const savings = calculateUserSavings(provider)
+                const savings = userSavings(provider);
                 return (
-                  <div key={provider.name} className="bg-white/10 rounded-xl p-4 text-center hover:scale-[1.05] transition-transform duration-300">
-                    <h4 className="font-semibold mb-2">vs {provider.name}</h4>
-                    <div className="text-2xl font-bold mb-1">${savings.totalSaved.toFixed(4)}</div>
-                    <p className="text-xs opacity-90">{text.saving.calculator.saved}</p>
-                    <p className="text-xs opacity-75 mt-1">${savings.monthlySavings.toFixed(4)}/{text.saving.calculator.month}</p>
+                  <div
+                    key={provider.name}
+                    className="pk-btn rounded-xl bg-white/10 p-4 text-center"
+                  >
+                    <h4 className="mb-2 font-semibold">vs {provider.name}</h4>
+                    <div className="mb-1 text-2xl font-bold">${savings.total.toFixed(4)}</div>
+                    <p className="text-xs opacity-80">{text.calculator.saved}</p>
+                    <p className="mt-1 text-xs opacity-70">
+                      ${savings.monthly.toFixed(4)}/{text.calculator.month}
+                    </p>
                   </div>
-                )
+                );
               })}
             </div>
           </div>
-        </FadeInSection>
+        </Reveal>
       </div>
     </section>
-  )
+  );
 }

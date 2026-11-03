@@ -57,7 +57,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
               type="email"
               value={data.contact}
               readOnly={true}
-              className="border-line bg-white text-ink"
+              className="border-line bg-surface text-ink"
             />
           </div>
 
@@ -68,7 +68,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
               type="text"
               value={data.report}
               readOnly={true}
-              className="border-line bg-white text-ink"
+              className="border-line bg-surface text-ink"
             />
           </div>
 
@@ -101,7 +101,7 @@ export default function ReportPopup({ isOpen, onClose, data, closeReportById }: 
               type="button"
               variant="outline"
               onClick={() => onClose()}
-              className="flex items-center gap-2 border-line bg-white text-ink-soft hover:bg-cream hover:text-ink"
+              className="flex items-center gap-2 border-line bg-surface text-ink-soft hover:bg-cream hover:text-ink"
             >
               {t.closePop}
             </Button>
