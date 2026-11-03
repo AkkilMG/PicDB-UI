@@ -114,24 +114,34 @@ export default function GroupRoomPage() {
 
   const handleTokenRedeem = async (pairingToken: string): Promise<boolean> => {
     try {
-      const res = await fetch("/api/auth/device-token", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: pairingToken }),
+      const result = await signIn("device-token", {
+        token: pairingToken,
+        redirect: false,
       });
-      const result = await res.json();
-      if (!res.ok || !result.success) {
+
+      if (result?.error) {
         toast({
           title: data.status.error,
-          description: result.error || "Invalid or expired token.",
+          description: "Invalid or expired pairing token.",
           variant: "destructive",
         });
         return false;
       }
-      setShowUsernameModal(false);
-      await refreshIdentity();
-      await fetchUserGroups();
-      return true;
+
+      if (result?.ok) {
+        setShowUsernameModal(false);
+        await refreshIdentity();
+        if (uid) await fetchUserGroups();
+        return true;
+      }
+
+      // Fallback: if result is unexpected, treat as failure
+      toast({
+        title: data.status.error,
+        description: "Failed to verify token.",
+        variant: "destructive",
+      });
+      return false;
     } catch (error) {
       console.error("Failed to redeem token:", error);
       toast({

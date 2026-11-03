@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { findSessionUser, hasUsername } from "@/lib/identityServer";
-import { generateDeviceToken, listDeviceTokens, revokeDeviceToken } from "@/lib/authTokens";
+import { resolveIdentity, hasUsername } from "@/lib/identityServer";
+import { generateDeviceToken, listDeviceTokens, deleteDeviceToken } from "@/lib/authTokens";
 import { enforceIdentity } from "@/lib/enforcement";
 import { getRequestMeta } from "@/lib/requestContext";
 import { checkRateLimit } from "@/lib/rateLimit";
@@ -9,12 +9,12 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const account = await findSessionUser();
-    if (!account) {
+    const identity = await resolveIdentity();
+    if (!identity) {
       return NextResponse.json({ error: "Sign in to view tokens." }, { status: 401 });
     }
 
-    const tokens = await listDeviceTokens(account._id.toString());
+    const tokens = await listDeviceTokens(identity.user._id.toString());
     return NextResponse.json({ tokens });
   } catch (error) {
     console.error("Failed to list device tokens:", error);
@@ -24,16 +24,16 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const account = await findSessionUser();
-    if (!account) {
+    const identity = await resolveIdentity();
+    if (!identity) {
       return NextResponse.json({ error: "Sign in to pair a device." }, { status: 401 });
     }
-    if (!hasUsername(account)) {
+    if (!hasUsername(identity.user)) {
       return NextResponse.json({ error: "Choose a username first." }, { status: 409 });
     }
 
     const meta = await getRequestMeta(request);
-    const limit = await checkRateLimit(`identity:pair:${account._id}`, 5, 60_000);
+    const limit = await checkRateLimit(`identity:pair:${identity.user._id}`, 5, 60_000);
     if (!limit.allowed) {
       return NextResponse.json(
         { error: "Too many pairing attempts. Please try again shortly." },
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const enforcement = await enforceIdentity(account._id, "account");
+    const enforcement = await enforceIdentity(identity.user._id, "account");
     if (!enforcement.allowed) {
       return NextResponse.json(
         { error: enforcement.message, code: enforcement.code },
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     const expiresIn = typeof body?.expiresIn === "string" ? body.expiresIn : undefined;
     const name = typeof body?.name === "string" ? body.name.trim() : undefined;
 
-    const { token, tokenId, expiresAt } = await generateDeviceToken(account._id.toString(), meta.ip, expiresIn, name);
+    const { token, tokenId, expiresAt } = await generateDeviceToken(identity.user._id.toString(), meta.ip, expiresIn, name);
     const pairUrl = new URL("/link-device", request.nextUrl.origin);
     pairUrl.searchParams.set("token", token);
 
@@ -72,9 +72,9 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    const account = await findSessionUser();
-    if (!account) {
-      return NextResponse.json({ error: "Sign in to revoke tokens." }, { status: 401 });
+    const identity = await resolveIdentity();
+    if (!identity) {
+      return NextResponse.json({ error: "Sign in to delete tokens." }, { status: 401 });
     }
 
     const { searchParams } = new URL(request.url);
@@ -83,14 +83,14 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: "Token ID is required." }, { status: 400 });
     }
 
-    const revoked = await revokeDeviceToken(account._id.toString(), id);
-    if (!revoked) {
-      return NextResponse.json({ error: "Token not found or already revoked." }, { status: 404 });
+    const deleted = await deleteDeviceToken(identity.user._id.toString(), id);
+    if (!deleted) {
+      return NextResponse.json({ error: "Token not found." }, { status: 404 });
     }
 
-    return NextResponse.json({ revoked: true });
+    return NextResponse.json({ deleted: true });
   } catch (error) {
-    console.error("Failed to revoke device token:", error);
-    return NextResponse.json({ error: "Failed to revoke token." }, { status: 500 });
+    console.error("Failed to delete device token:", error);
+    return NextResponse.json({ error: "Failed to delete token." }, { status: 500 });
   }
 }

@@ -122,7 +122,7 @@ export async function listDeviceTokens(userId: string): Promise<ListedDeviceToke
   });
 }
 
-export async function revokeDeviceToken(userId: string, tokenId: string): Promise<boolean> {
+export async function deleteDeviceToken(userId: string, tokenId: string): Promise<boolean> {
   const db = await getMongoClient();
   const collection = db.collection<DeviceTokenDoc>("auth_tokens");
 
@@ -133,10 +133,9 @@ export async function revokeDeviceToken(userId: string, tokenId: string): Promis
     return false;
   }
 
-  const result = await collection.updateOne(
-    { _id: objectId, userId, purpose: "pair", revokedAt: null },
-    { $set: { revokedAt: new Date() } }
+  const result = await collection.deleteOne(
+    { _id: objectId, userId, purpose: "pair" }
   );
 
-  return result.modifiedCount > 0;
+  return result.deletedCount > 0;
 }

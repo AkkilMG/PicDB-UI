@@ -25,6 +25,9 @@ import { useNotifications } from "@/components/notifications/notification-provid
 import { useLanguage } from "@/contexts/language-context";
 import { useIdentity } from "@/components/identity/identity-provider";
 import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -115,10 +118,12 @@ export default function SettingsPage() {
   const [tokenLoading, setTokenLoading] = useState(false);
   const [tokens, setTokens] = useState<TokenEntry[]>([]);
   const [tokensLoading, setTokensLoading] = useState(false);
-  const [revokingId, setRevokingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   // Token dialog state (one-time view)
   const [showTokenDialog, setShowTokenDialog] = useState(false);
+  const [showCreateTokenDialog, setShowCreateTokenDialog] = useState(false);
   const [generatedToken, setGeneratedToken] = useState<string | null>(null);
   const [tokenCopied, setTokenCopied] = useState(false);
 
@@ -270,6 +275,7 @@ export default function SettingsPage() {
         return;
       }
       // Show the one-time token dialog
+      setShowCreateTokenDialog(false);
       setGeneratedToken(result.token);
       setTokenCopied(false);
       setShowTokenDialog(true);
@@ -298,8 +304,8 @@ export default function SettingsPage() {
     setTokenCopied(false);
   };
 
-  const handleRevokeToken = async (tokenId: string) => {
-    setRevokingId(tokenId);
+  const handleDeleteToken = async (tokenId: string) => {
+    setDeletingId(tokenId);
     try {
       const res = await fetch(`/api/identity/pair?id=${encodeURIComponent(tokenId)}`, {
         method: "DELETE",
@@ -308,9 +314,9 @@ export default function SettingsPage() {
         await fetchTokens();
       }
     } catch {
-      // Ignore revoke failures.
+      // Ignore delete failures.
     } finally {
-      setRevokingId(null);
+      setDeletingId(null);
     }
   };
 
@@ -592,46 +598,18 @@ export default function SettingsPage() {
                       <p className="text-[11px] text-mutedInk">{t.devicePairingDesc}</p>
                     </div>
 
-                    {/* Generate form */}
-                    <div className="space-y-3 rounded-xl border border-line p-3">
-                      <div className="space-y-2">
-                        <label className="text-[11px] font-medium text-mutedInk">{t.tokenNameLabel}</label>
-                        <input
-                          type="text"
-                          value={tokenName}
-                          onChange={(e) => setTokenName(e.target.value)}
-                          placeholder={t.tokenNamePlaceholder}
-                          className="w-full rounded-lg border border-line bg-white px-3 py-2 text-xs text-ink outline-none transition focus:border-leaf"
-                        />
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <label className="text-[11px] font-medium text-mutedInk">{t.tokenExpiresIn}:</label>
-                        <select
-                          value={tokenExpiry}
-                          onChange={(e) => setTokenExpiry(e.target.value)}
-                          className="rounded-lg border border-line bg-white px-2 py-1 text-[11px] font-medium text-ink outline-none focus:border-leaf"
-                        >
-                          {Object.entries(t.expiresInOptions).map(([value, label]) => (
-                            <option key={value} value={value}>{label}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => void handleGenerateToken()}
-                        disabled={tokenLoading || !tokenName.trim()}
-                        className="app-btn-primary !py-2 text-xs disabled:opacity-50"
-                      >
-                        {tokenLoading ? (
-                          <Loader2 className="mr-1 h-3 w-3 animate-spin" />
-                        ) : null}
-                        {t.generateToken}
-                      </button>
-
-                      <p className="text-[10px] text-amber-700">⚠ {t.tokenWarning}</p>
-                    </div>
+                    {/* Create Token button */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTokenName("");
+                        setTokenExpiry("1d");
+                        setShowCreateTokenDialog(true);
+                      }}
+                      className="app-btn-primary !py-2 text-xs"
+                    >
+                      {t.generateToken}
+                    </button>
 
                     {/* Token table */}
                     <div className="space-y-2">
@@ -648,7 +626,6 @@ export default function SettingsPage() {
                             <TableRow>
                               <TableHead className="text-[11px]">{t.tokenTable.name}</TableHead>
                               <TableHead className="text-[11px]">{t.tokenTable.expires}</TableHead>
-                              <TableHead className="text-[11px]">{t.tokenTable.status}</TableHead>
                               <TableHead className="text-[11px] text-right">{t.tokenTable.actions}</TableHead>
                             </TableRow>
                           </TableHeader>
@@ -657,30 +634,16 @@ export default function SettingsPage() {
                               <TableRow key={token.id}>
                                 <TableCell className="text-xs font-medium">{token.name}</TableCell>
                                 <TableCell className="text-[11px] text-mutedInk">{formatDate(token.expiresAt)}</TableCell>
-                                <TableCell>
-                                  <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", tokenStatusStyle(token.status))}>
-                                    {tokenStatusLabel(token.status)}
-                                  </span>
-                                </TableCell>
                                 <TableCell className="text-right">
-                                  {token.status === "active" ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => void handleRevokeToken(token.id)}
-                                      disabled={revokingId === token.id}
-                                      className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2 py-1 text-[10px] font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-40"
-                                      title={t.tokenTable.revoke}
-                                    >
-                                      {revokingId === token.id ? (
-                                        <Loader2 className="h-3 w-3 animate-spin" />
-                                      ) : (
-                                        <Trash2 className="h-3 w-3" />
-                                      )}
-                                      {t.tokenTable.revoke}
-                                    </button>
-                                  ) : (
-                                    <span className="text-[10px] text-mutedInk">—</span>
-                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteId(token.id)}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2 py-1 text-[10px] font-semibold text-red-600 transition hover:bg-red-50"
+                                    title={t.tokenTable.revoke}
+                                  >
+                                    <Trash2 className="h-3 w-3" />
+                                    {t.tokenTable.revoke}
+                                  </button>
                                 </TableCell>
                               </TableRow>
                             ))}
@@ -743,6 +706,102 @@ export default function SettingsPage() {
             </section>
           )}
         </div>
+
+      {/* Confirm Delete Dialog */}
+      <Dialog open={!!confirmDeleteId} onOpenChange={(open) => { if (!open) setConfirmDeleteId(null) }}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Trash2 className="h-5 w-5 text-red-500" />
+              {t.tokenTable.revoke}
+            </DialogTitle>
+            <DialogDescription>
+              {t.tokenTable.revokeConfirm}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setConfirmDeleteId(null)}>
+              {t.tokenDialog.cancel}
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={async () => {
+                if (!confirmDeleteId) return;
+                await handleDeleteToken(confirmDeleteId);
+                setConfirmDeleteId(null);
+              }}
+              disabled={deletingId !== null}
+            >
+              {deletingId !== null ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : null}
+              {t.tokenTable.revoke}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Token Dialog */}
+      <Dialog open={showCreateTokenDialog} onOpenChange={setShowCreateTokenDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <KeyRound className="h-5 w-5 text-leaf" />
+              {t.generateToken}
+            </DialogTitle>
+            <DialogDescription>
+              {t.devicePairingDesc}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="token-name">{t.tokenNameLabel}</Label>
+              <Input
+                id="token-name"
+                value={tokenName}
+                onChange={(e) => setTokenName(e.target.value)}
+                placeholder={t.tokenNamePlaceholder}
+                autoFocus
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="token-expiry">{t.tokenExpiresIn}</Label>
+              <select
+                id="token-expiry"
+                value={tokenExpiry}
+                onChange={(e) => setTokenExpiry(e.target.value)}
+                className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-leaf"
+              >
+                {Object.entries(t.expiresInOptions).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+            </div>
+
+            <p className="text-[11px] text-amber-700">⚠ {t.tokenWarning}</p>
+          </div>
+
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowCreateTokenDialog(false)}
+            >
+              {t.tokenDialog.cancel}
+            </Button>
+            <Button
+              onClick={() => void handleGenerateToken()}
+              disabled={tokenLoading || !tokenName.trim()}
+            >
+              {tokenLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : null}
+              {t.tokenDialog.create}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* One-time token dialog */}
       <Dialog open={showTokenDialog} onOpenChange={(open) => { if (!open) handleTokenDialogClose() }}>
