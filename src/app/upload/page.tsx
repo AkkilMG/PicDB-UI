@@ -23,7 +23,7 @@ export default function UploadPage() {
     const [result, setResult] = useState<{ id: string; link: string; title: string; view: string, createdOn: any }[]>([]);
     const isMobile = useMediaQuery(720);
     const [progress, setProgress] = useState(0);
-    const { addImage, quotaExceeded } = useLibrary();
+    const { quotaExceeded } = useLibrary();
     const [gateOpen, setGateOpen] = useState(false);
     const { lang } = useLanguage();
     const t = langTextMap[lang] ?? enUpload;
@@ -72,7 +72,7 @@ export default function UploadPage() {
 
             return await new Promise<{ success: boolean }>((resolve) => {
                 const xhr = new XMLHttpRequest();
-                xhr.open('POST', 'https://api.pikdb.com/upload');
+                xhr.open('POST', '/api/upload');
                 xhr.upload.onprogress = (e) => {
                     if (e.lengthComputable) {
                         setProgress(Math.round((e.loaded / e.total) * 100));
@@ -81,6 +81,11 @@ export default function UploadPage() {
                 xhr.onload = async () => {
                     try {
                         const response = JSON.parse(xhr.responseText);
+                        if (xhr.status === 403 && response.code === "UPLOAD_QUOTA_EXCEEDED") {
+                            setGateOpen(true);
+                            resolve({ success: false });
+                            return;
+                        }
                         if (response['success'] === true) {
                             const newEntry = {
                                 id: response['id'],
@@ -90,16 +95,10 @@ export default function UploadPage() {
                                 view: response['vurl'],
                                 type: file.type,
                             };
-                            const saved = await addImage(newEntry);
-                            if (!saved) {
-                                setGateOpen(true);
-                                resolve({ success: false });
-                                return;
-                            }
                             setResult(prev => [...prev, { ...newEntry, createdOn: new Date().toISOString() }]);
                             resolve({ success: true });
                         } else {
-                            alert(t.alerts.uploadFailed);
+                            alert(response['error'] || t.alerts.uploadFailed);
                             resolve({ success: false });
                         }
                     } catch {
