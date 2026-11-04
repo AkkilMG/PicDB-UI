@@ -65,7 +65,7 @@ export default function LoveSection({
                       {testimonial.company ? ` · ${testimonial.company}` : ""}
                     </span>
                   </figcaption>
-                  {testimonial.illustrative && (
+                  {/* {testimonial.illustrative && (
                     <span
                       className={cn(
                         "mt-3 inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]",
@@ -74,7 +74,7 @@ export default function LoveSection({
                     >
                       {text.love.example}
                     </span>
-                  )}
+                  )} */}
                 </figure>
               );
             })}

@@ -107,7 +107,7 @@ export default function HomeClient({
         <HowItWorks text={data} />
         <SecureSection text={data} />
         <Features text={data} />
-        <SavingsCalculator text={data.saving} />
+        {/* <SavingsCalculator text={data.saving} /> */}
         <AndroidSection text={data} />
         <LoveSection text={data} testimonials={testimonials} />
         <Faq text={data} />

@@ -135,7 +135,7 @@ export default function TrySection({ text }: { text: HomeText }) {
   };
 
   return (
-    <section id="try" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-24 sm:py-28">
+    <section id="try" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-12 sm:py-16">
       <div className="pk-reveal in mx-auto max-w-2xl text-center">
         <p className="pk-hand text-3xl text-sky">{text.try.eyebrow}</p>
         <h2 className="font-display text-4xl font-extrabold leading-[1.02] text-ink sm:text-6xl">
