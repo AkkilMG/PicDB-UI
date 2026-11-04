@@ -1,7 +1,7 @@
 import requests
 
 file_path = './logo.png'
-url = 'https://picdb-api.arkynox.com/upload'
+url = 'https://api.pikdb.com/upload'
 
 with open(file_path, 'rb') as f:
     files = {'file': (file_path, f)}

@@ -58,7 +58,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "picdb-api.arkynox.com",
+        hostname: "api.pikdb.com",
+      },
+      {
+        protocol: "https",
+        hostname: "d1.pikdb.com",
       },
     ],
   },

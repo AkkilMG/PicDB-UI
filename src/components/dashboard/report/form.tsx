@@ -43,7 +43,7 @@ export default function EmailForm({ data }: { data: any }) {
 
   const validateLink = (link: string): boolean => {
     const urlRegex =
-      /^https:\/\/(picdb\.Arkynox\.workers\.dev\/(d|download|v|view)\/[A-Za-z0-9]+|picdb-api\.Arkynox\.com\/(d|download|v|view)\/[A-Za-z0-9]+)$/;
+      /^https:\/\/(d1\.pikdb\.com\/(d|download|v|view)\/[A-Za-z0-9]+|api\.pikdb\.com\/(d|download|v|view)\/[A-Za-z0-9]+)$/;
     return urlRegex.test(link);
   };
 

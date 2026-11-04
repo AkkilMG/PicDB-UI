@@ -72,7 +72,7 @@ export default function UploadPage() {
 
             return await new Promise<{ success: boolean }>((resolve) => {
                 const xhr = new XMLHttpRequest();
-                xhr.open('POST', 'https://picdb-api.arkynox.com/upload');
+                xhr.open('POST', 'https://api.pikdb.com/upload');
                 xhr.upload.onprogress = (e) => {
                     if (e.lengthComputable) {
                         setProgress(Math.round((e.loaded / e.total) * 100));
