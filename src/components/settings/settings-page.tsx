@@ -1,7 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useSession, signIn } from "next-auth/react";
+import { useSession } from "@/contexts/auth-context";
+import { AUTH_SERVER_URL, AUTH_CLIENT_ID } from "@/config/env.config";
+
+// Build the OAuth redirect URL for connecting Google via the auth server.
+function getGoogleOAuthUrl(callbackUrl: string): string {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/api/auth/oauth/google", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", callbackUrl);
+  return url.toString();
+}
 import {
   Bell,
   Camera,
@@ -323,7 +335,7 @@ export default function SettingsPage() {
 
   const handleConnectGoogle = async () => {
     setMessage(null);
-    await signIn("google", { callbackUrl: "/dashboard/settings" });
+    window.location.href = getGoogleOAuthUrl("/dashboard/settings");
   };
 
   const user = session?.user as { username?: string | null; email?: string | null } | undefined;

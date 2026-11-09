@@ -1,51 +1,32 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { signIn as nextAuthSignIn } from "next-auth/react"
-import { Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import Link from "next/link";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { redirectToProvider } from "@/lib/auth";
 
 interface ConfirmLinkFormProps {
-  token: string
-  email: string
-  provider: string
-  cancelHref: string
+  token: string;
+  email: string;
+  provider: string;
+  cancelHref: string;
 }
 
 export default function ConfirmLinkForm({
-  token,
+  token: _token,
   email,
   provider,
   cancelHref,
 }: ConfirmLinkFormProps) {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [error, setError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleConfirm = async () => {
-    setError("")
-    setIsSubmitting(true)
-
-    try {
-      const response = await fetch("/api/auth/confirm-link", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, decision: "yes" }),
-      })
-      const data = await response.json()
-
-      if (!response.ok || !data.provider || !data.callbackUrl) {
-        setError(data.message || "This confirmation link is invalid or has expired.")
-        setIsSubmitting(false)
-        return
-      }
-
-      await nextAuthSignIn(data.provider, { callbackUrl: data.callbackUrl })
-    } catch {
-      setError("An error occurred. Please try again.")
-      setIsSubmitting(false)
-    }
-  }
+  const handleConfirm = () => {
+    setIsSubmitting(true);
+    // Redirect to auth server — it handles account linking natively.
+    const providerKey = provider.toLowerCase();
+    redirectToProvider(providerKey, "/dashboard");
+  };
 
   return (
     <div className="w-full space-y-4">
@@ -74,8 +55,6 @@ export default function ConfirmLinkForm({
       <Button type="button" variant="outline" className="w-full" asChild>
         <Link href={cancelHref}>No, this is not my account</Link>
       </Button>
-
-      {error && <p className="text-sm text-red-500 text-center">{error}</p>}
     </div>
-  )
+  );
 }

@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getMongoClient } from '@/lib/mongoConnect';
 import { ObjectId } from 'mongodb';
-import { verifyToken } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { auth } from '@/auth';
 import { isUserAdmin } from '@/lib/securityEvents';
 import { requireHuman } from '@/lib/turnstile';
 
@@ -10,15 +9,12 @@ import { requireHuman } from '@/lib/turnstile';
 // POST remains public (report submission) but the schema is allow-listed.
 
 async function requireAdmin(): Promise<{ userId: string } | NextResponse> {
-  const tokenCookie = (await cookies()).get('token');
-  if (!tokenCookie?.value) {
-    return NextResponse.json({ success: false, error: "No token found" }, { status: 401 });
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ success: false, error: "No session found" }, { status: 401 });
   }
-  const userId = await verifyToken(tokenCookie.value);
-  if (!userId) {
-    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-  }
-  if (!(await isUserAdmin(userId))) {
+  const userId = session.user.id;
+  if (session.user.role !== "admin" && !(await isUserAdmin(userId))) {
     return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
   }
   return { userId };

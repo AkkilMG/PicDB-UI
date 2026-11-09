@@ -1,10 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { AUTH_SECRET, JWT_SECRET } from "@/config/env.config";
+import { JWT_SECRET } from "@/config/env.config";
 
 export const GUEST_SESSION_COOKIE = "pk_guest";
 const GUEST_SESSION_TTL_MS = 365 * 24 * 60 * 60 * 1000;
-const SECRET = AUTH_SECRET || JWT_SECRET || "";
+const SECRET = JWT_SECRET || "";
 
 interface GuestSessionPayload {
   id: string;

@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { SessionProvider } from "next-auth/react";
+import { AuthProvider } from "@/contexts/auth-context";
 import Cookies from "@/components/pop/cookies";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/next";
@@ -24,7 +24,7 @@ function RouteChat() {
 
 export default function RootClient({ children }: { children: React.ReactNode }) {
   return (
-    <SessionProvider>
+    <AuthProvider>
       <SettingsProvider>
         <NotificationProvider>
           <IdentityProvider>
@@ -38,6 +38,6 @@ export default function RootClient({ children }: { children: React.ReactNode }) 
           </IdentityProvider>
         </NotificationProvider>
       </SettingsProvider>
-    </SessionProvider>
+    </AuthProvider>
   );
 }

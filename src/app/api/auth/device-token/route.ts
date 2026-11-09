@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { signIn } from "@/auth";
-import { AuthError } from "next-auth";
+import { consumeDeviceToken } from "@/lib/authTokens";
+import { findIdentityById } from "@/lib/userServer";
+import { signSessionToken, setSessionCookie } from "@/auth";
 
-export const dynamic = "force-dynamic";
-
+/**
+ * POST /api/auth/device-token
+ *
+ * Redeems a device pairing token and creates a local session.
+ */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json().catch(() => ({}));
@@ -13,23 +17,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Pairing token is required." }, { status: 400 });
     }
 
-    try {
-      const result = await signIn("device-token", {
-        token,
-        redirect: false,
-      });
-
-      if (result && typeof result === "object" && "error" in result && result.error) {
-        return NextResponse.json({ error: "Invalid or expired pairing token." }, { status: 401 });
-      }
-
-      return NextResponse.json({ success: true });
-    } catch (error) {
-      if (error instanceof AuthError) {
-        return NextResponse.json({ error: "Invalid or expired pairing token." }, { status: 401 });
-      }
-      throw error;
+    const userId = await consumeDeviceToken(token);
+    if (!userId) {
+      return NextResponse.json({ error: "Invalid or expired pairing token." }, { status: 401 });
     }
+
+    const user = await findIdentityById(userId);
+    if (!user) {
+      return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
+
+    if (user.status === "banned") {
+      return NextResponse.json({ error: "Account is banned." }, { status: 403 });
+    }
+
+    // Sign and set the session cookie.
+    const sessionToken = signSessionToken(user);
+    await setSessionCookie(sessionToken);
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to redeem device pairing token:", error);
     return NextResponse.json({ error: "Failed to redeem pairing token." }, { status: 500 });

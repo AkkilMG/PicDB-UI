@@ -1,19 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle, Loader2, Lock, Mail } from "lucide-react";
+import { CheckCircle, Loader2, Mail } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
-import { getEmailMethods } from "@/lib/auth";
+import { getEmailMethods, redirectToProvider } from "@/lib/auth";
 import { providerHint } from "@/lib/identity";
-import { signIn as nextAuthSignIn } from "next-auth/react";
+import { AUTH_SERVER_URL, AUTH_CLIENT_ID } from "@/config/env.config";
+
+function buildAdminSignInUrl(email: string): string {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/signin", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", "/admin/analysis");
+  url.searchParams.set("email", email);
+  return url.toString();
+}
 
 export default function SigninForm() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [step, setStep] = useState<"email" | "password">("email");
+  const [step, setStep] = useState<"email" | "redirect">("email");
   const [isVerifying, setIsVerifying] = useState(false);
   const [isEmailValid, setIsEmailValid] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const handleEmailVerification = async (which: number) => {
@@ -34,7 +43,7 @@ export default function SigninForm() {
           return;
         }
         setIsEmailValid(true);
-        setStep("password");
+        setStep("redirect");
       } else {
         setError(
           methods.providers.length ? providerHint(methods.providers) : "This email address is not valid"
@@ -47,40 +56,23 @@ export default function SigninForm() {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-
-    if (!email || !password) {
-      setError("Please fill in all fields");
-      return;
-    }
-
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      const result = await nextAuthSignIn("credentials", { email, password, redirect: false });
-      if (result?.error) {
-        setError("Invalid email or password");
-        return;
-      }
-      const sessionRes = await fetch("/api/auth/session");
-      const session = await sessionRes.json();
-      if (session?.user?.role !== "admin") {
-        setError("This account does not have admin access");
-        return;
-      }
-      window.location.href = "/admin/analysis";
-    } catch {
-      setError("Invalid email or password");
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleSubmit = () => {
+    // Redirect to auth server with the verified email pre-filled.
+    window.location.href = buildAdminSignInUrl(email);
   };
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (step === "email") {
+            handleEmailVerification(0);
+          } else {
+            handleSubmit();
+          }
+        }}
+      >
         {step === "email" ? (
           <div className="space-y-4">
             <div className="relative">
@@ -133,7 +125,7 @@ export default function SigninForm() {
             <button
               type="button"
               className="app-btn-ghost w-full"
-              onClick={() => nextAuthSignIn("google", { callbackUrl: "/admin/analysis" })}
+              onClick={() => redirectToProvider("google", "/admin/analysis")}
             >
               <FcGoogle className="h-5 w-5" />
               Continue with Google
@@ -148,7 +140,6 @@ export default function SigninForm() {
                 onClick={() => {
                   setStep("email");
                   setIsEmailValid(false);
-                  setPassword("");
                   setError("");
                 }}
                 className="ml-2 font-semibold text-leaf hover:underline"
@@ -156,27 +147,8 @@ export default function SigninForm() {
                 Change
               </button>
             </div>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mutedInk" />
-              <input
-                id="password"
-                type="password"
-                placeholder="Password"
-                value={password}
-                className="app-input pl-10"
-                onChange={(event) => setPassword(event.target.value)}
-                autoComplete="current-password"
-              />
-            </div>
-            <button type="submit" className="app-btn-primary w-full" disabled={isSubmitting}>
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Signing in
-                </>
-              ) : (
-                "Sign in"
-              )}
+            <button type="submit" className="app-btn-primary w-full">
+              Continue to sign in
             </button>
           </div>
         )}

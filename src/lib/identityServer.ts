@@ -46,7 +46,7 @@ export function hasUsername(user: UserIdentity | null | undefined): boolean {
 
 export async function findSessionUser(): Promise<UserIdentity | null> {
   const session = await auth();
-  const sessionUser = session?.user as { id?: string; email?: string | null } | undefined;
+  const sessionUser = session?.user;
   if (!sessionUser) return null;
 
   const byId = await findIdentityById(sessionUser.id);

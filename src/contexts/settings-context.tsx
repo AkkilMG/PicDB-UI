@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useSession } from "next-auth/react";
+import { useSession } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import {
   DEFAULT_PREFERENCES,

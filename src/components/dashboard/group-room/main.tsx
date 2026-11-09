@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { redirectToProvider } from "@/lib/auth";
 import { Loader2, Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { UsernameModal } from "./username-modal";
@@ -114,34 +114,26 @@ export default function GroupRoomPage() {
 
   const handleTokenRedeem = async (pairingToken: string): Promise<boolean> => {
     try {
-      const result = await signIn("device-token", {
-        token: pairingToken,
-        redirect: false,
+      const res = await fetch("/api/auth/device-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: pairingToken }),
       });
 
-      if (result?.error) {
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
         toast({
           title: data.status.error,
-          description: "Invalid or expired pairing token.",
+          description: body.error || "Invalid or expired pairing token.",
           variant: "destructive",
         });
         return false;
       }
 
-      if (result?.ok) {
-        setShowUsernameModal(false);
-        await refreshIdentity();
-        if (uid) await fetchUserGroups();
-        return true;
-      }
-
-      // Fallback: if result is unexpected, treat as failure
-      toast({
-        title: data.status.error,
-        description: "Failed to verify token.",
-        variant: "destructive",
-      });
-      return false;
+      setShowUsernameModal(false);
+      await refreshIdentity();
+      if (uid) await fetchUserGroups();
+      return true;
     } catch (error) {
       console.error("Failed to redeem token:", error);
       toast({
@@ -155,21 +147,8 @@ export default function GroupRoomPage() {
 
   const handleGoogleAuth = async (): Promise<boolean> => {
     try {
-      const result = await signIn("google", {
-        callbackUrl: "/dashboard/group-room",
-        redirect: false,
-      });
-      if (result?.error) {
-        toast({
-          title: data.status.error,
-          description: "Google sign-in failed.",
-          variant: "destructive",
-        });
-        return false;
-      }
-      setShowUsernameModal(false);
-      await refreshIdentity();
-      await fetchUserGroups();
+      // Redirect to auth server for Google OAuth.
+      redirectToProvider("google", "/dashboard/group-room");
       return true;
     } catch (error) {
       console.error("Google auth failed:", error);

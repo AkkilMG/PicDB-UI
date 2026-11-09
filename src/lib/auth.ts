@@ -1,98 +1,113 @@
+import { AUTH_SERVER_URL, AUTH_CLIENT_ID } from "@/config/env.config";
+import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "@/config/env.config";
 
-import { JWT_SECRET, TOKEN_AUTH_IDENTITY } from '@/config/env.config';
-import jwt from 'jsonwebtoken';
+/**
+ * Client-side auth helpers — these point to the centralized auth server
+ * at auth.arkynox.com instead of local NextAuth routes.
+ */
 
-var JWT_HIDDEN_SECRET = JWT_SECRET!;
-
-export function generateToken(userId: string): string {
-  return jwt.sign({ userId }, JWT_HIDDEN_SECRET, { expiresIn: '12h' });
-}
-
-export async function verifyToken(token: string): Promise<string | null> { 
+/**
+ * Verify a JWT token and return the userId.
+ * Kept for backward compatibility with API routes that read
+ * the `token` cookie directly.
+ */
+export async function verifyToken(token: string): Promise<string | null> {
   try {
-      const decoded = jwt.verify(token, JWT_HIDDEN_SECRET) as jwt.JwtPayload & { userId?: string };
-      return decoded.userId || null;
-  } catch (error) {
-      return null;
+    const decoded = jwt.verify(token, JWT_SECRET!) as jwt.JwtPayload & { userId?: string };
+    return decoded.userId || null;
+  } catch {
+    return null;
   }
 }
 
-// UI components
-
-
-export interface EmailMethods {
-  valid: boolean
-  message?: string
-  providers: string[]
-  hasPassword: boolean
+/**
+ * Generate a JWT token for a userId.
+ * Kept for backward compatibility.
+ */
+export function generateToken(userId: string): string {
+  return jwt.sign({ userId }, JWT_SECRET!, { expiresIn: "12h" });
 }
 
+export interface EmailMethods {
+  valid: boolean;
+  message?: string;
+  providers: string[];
+  hasPassword: boolean;
+}
+
+/**
+ * Check whether an email has existing auth methods on the auth server.
+ */
 export async function getEmailMethods(email: string, which: number): Promise<EmailMethods> {
   try {
-    // Replace with your actual API endpoint
-    const response = await fetch("/api/auth/verify-email", {
+    const response = await fetch(`${AUTH_SERVER_URL}/api/auth/verify-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ email, which }),
-    })
+    });
 
-    const data = await response.json()
+    const data = await response.json();
     return {
       valid: !!data.valid,
       message: data.message,
       providers: Array.isArray(data.providers) ? data.providers : [],
       hasPassword: !!data.hasPassword,
-    }
+    };
   } catch (error) {
-    console.log("Error verifying email:", error)
+    console.log("Error verifying email:", error);
     return {
       valid: false,
       message: "An error occurred while verifying your email",
       providers: [],
       hasPassword: false,
-    }
+    };
   }
 }
 
 export async function verifyEmail(email: string, which: number): Promise<boolean> {
-  const data = await getEmailMethods(email, which)
-  return data.valid
+  const data = await getEmailMethods(email, which);
+  return data.valid;
 }
 
-export async function signIn(email: string, password: string): Promise<any> {
-  try {
-    const response = await fetch("/api/auth/signin", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password }),
-    })
-
-    const data = await response.json()
-    return data
-  } catch (error) {
-    console.log("Error signing in:", error)
-    return { success: false, message: "Error signing in" }
-  }
+/**
+ * Redirect the user to the auth server's sign-in page.
+ */
+export function redirectToSignIn(callbackUrl: string = "/dashboard"): void {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/signin", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", callbackUrl);
+  window.location.href = url.toString();
 }
 
-export async function signUp(email: string, password: string, name: string): Promise<any> {
-  try {
-    const response = await fetch("/api/auth/signup", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password, name }),
-    })
+/**
+ * Redirect the user to the auth server's sign-up page.
+ */
+export function redirectToSignUp(callbackUrl: string = "/dashboard"): void {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/signup", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", callbackUrl);
+  window.location.href = url.toString();
+}
 
-    const data = await response.json()
-    return data
-  } catch (error) {
-    console.log("Error signing up:", error)
-    throw error
-  }
+/**
+ * Redirect to a specific OAuth provider on the auth server.
+ */
+export function redirectToProvider(provider: string, callbackUrl: string = "/dashboard"): void {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/signin", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", callbackUrl);
+  url.searchParams.set("provider", provider);
+  window.location.href = url.toString();
 }

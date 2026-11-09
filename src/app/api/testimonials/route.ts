@@ -1,7 +1,6 @@
-import { verifyToken } from "@/lib/auth"
+import { auth } from "@/auth"
 import { getMongoClient } from "@/lib/mongoConnect"
 import { ObjectId } from "mongodb"
-import { cookies } from "next/headers"
 import { type NextRequest, NextResponse } from "next/server"
 import { isUserAdmin } from "@/lib/securityEvents"
 import { requireHuman } from "@/lib/turnstile"
@@ -25,15 +24,12 @@ const POST_ALLOWED_FIELDS: Array<keyof TestimonialData> = [
 ];
 
 async function requireAdmin(): Promise<{ userId: string } | NextResponse> {
-  const tokenCookie = (await cookies()).get('token');
-  if (!tokenCookie?.value) {
+  const session = await auth();
+  if (!session?.user?.id) {
     return NextResponse.json({ success: false, message: 'Admin login required' }, { status: 401 });
   }
-  const userId = await verifyToken(tokenCookie.value);
-  if (!userId) {
-    return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
-  }
-  if (!(await isUserAdmin(userId))) {
+  const userId = session.user.id;
+  if (session.user.role !== "admin" && !(await isUserAdmin(userId))) {
     return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
   }
   return { userId };

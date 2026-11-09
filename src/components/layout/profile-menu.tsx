@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSession, signOut } from "next-auth/react";
+import { useAuth } from "@/contexts/auth-context";
 import {
   ChevronDown,
   LayoutDashboard,
@@ -24,10 +24,8 @@ interface ProfileMenuProps {
 }
 
 export default function ProfileMenu({ variant }: ProfileMenuProps) {
-  const { data: session, status } = useSession();
-  const user = session?.user as
-    | { name?: string | null; email?: string | null; image?: string | null; role?: string }
-    | undefined;
+  const { data: session, status, signOut } = useAuth();
+  const user = session?.user;
 
   if (status === "loading") {
     return <div className="h-9 w-9 animate-pulse rounded-full bg-surface" />;
