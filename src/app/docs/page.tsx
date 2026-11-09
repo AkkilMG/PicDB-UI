@@ -5,10 +5,27 @@ import Header from "@/components/main/header";
 import Footer from "@/components/main/footer";
 
 export const metadata: Metadata = {
-  title: "Documentation - PikDB",
-  description: "Learn how to use PikDB with step-by-step guides covering uploads, downloads, navigation, and more.",
+  title: "Documentation — PikDB",
+  description:
+    "Learn how to use PikDB with step-by-step guides covering uploads, downloads, navigation, group rooms, and more.",
   robots: { index: true, follow: true },
   alternates: { canonical: "https://www.pikdb.com/docs" },
+  openGraph: {
+    title: "Documentation — PikDB",
+    description:
+      "Step-by-step guides for using PikDB. Uploads, downloads, navigation, and more.",
+    url: "https://www.pikdb.com/docs",
+    siteName: "PikDB",
+    type: "website",
+    images: [
+      {
+        url: "https://www.pikdb.com/assets/seo/website.png",
+        width: 1200,
+        height: 630,
+        alt: "PikDB Documentation",
+      },
+    ],
+  },
 };
 
 const docsSections = [

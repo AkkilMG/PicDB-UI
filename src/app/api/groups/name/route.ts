@@ -7,7 +7,10 @@ export async function GET() {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username first" }, { status: 401 })
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 })
     }
 
     return NextResponse.json({
@@ -27,7 +30,10 @@ export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username first" }, { status: 401 })
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 })
     }
 
     const { groupId, name } = await request.json()

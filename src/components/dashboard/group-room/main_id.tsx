@@ -17,16 +17,16 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
   const [username, setUsername] = useState("")
-  const [uid, setUid] = useState("") 
+  const [uid, setUid] = useState("")
   const { lang } = useLanguage();
-  const data = langTextMap[lang] ?? enGroup;
+  const t = langTextMap[lang] ?? enGroup;
   const router = useRouter()
   const searchParams = useSearchParams()
   const groupCode = searchParams.get("code")
   const [id, setId] = useState("")
   const { identity, loading: identityLoading } = useIdentity()
 
-  
+
   useEffect(() => {
     const fetchId = async () => {
       setId((await params)?.id)
@@ -36,10 +36,25 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
 
   useEffect(() => {
     if (identityLoading) return
-    if (!identity || !identity.hasUsername) {
+
+    // Tiered gate: redirect unauthenticated/guest users to group-room (which shows AuthRequiredModal)
+    if (!identity || !identity.authenticated) {
       router.push("/dashboard/group-room")
       return
     }
+
+    // Redirect users with group access restrictions
+    if (identity.restrictions?.groupBlocked) {
+      router.push("/dashboard/group-room")
+      return
+    }
+
+    // Redirect authenticated users without username
+    if (!identity.hasUsername) {
+      router.push("/dashboard/group-room")
+      return
+    }
+
     setUid(identity.id)
     setUsername(identity.username || "")
   }, [identity, identityLoading, router])
@@ -73,12 +88,12 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
           setMessages(data.messages)
           setMembers(data.members || [])
         } else {
-          setError(data.dashboard.invalidGroup)
+          setError(t.dashboard.invalidGroup)
           setTimeout(() => router.push("/dashboard/group-room"), 3000)
         }
       } catch (error) {
         console.error("Failed to fetch group details:", error)
-        setError(data.dashboard.failedToLoad)
+        setError(t.dashboard.failedToLoad)
         setTimeout(() => router.push("/dashboard/group-room"), 3000)
       } finally {
         setIsLoading(false)
@@ -149,7 +164,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="w-full max-w-sm text-center">
           <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-line border-t-leaf"></div>
-          <p className="mt-4 text-sm text-mutedInk">{data.dashboard.loadingGroup}</p>
+          <p className="mt-4 text-sm text-mutedInk">{t.dashboard.loadingGroup}</p>
         </div>
       </div>
     )
@@ -166,8 +181,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   }
 
   return (
-    <GroupDashboard data={data} groupDetails={groupDetails} messages={messages} members={members} username={username}
+    <GroupDashboard data={t} groupDetails={groupDetails} messages={messages} members={members} username={username}
       groupCode={groupCode || ""} onImageUpload={handleImageUpload} onBack={() => router.push("/dashboard/group-room")} onLeaveGroup={handleLeaveGroup} />
   )
 }
-

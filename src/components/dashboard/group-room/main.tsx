@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { redirectToProvider } from "@/lib/auth";
+import { redirectToProvider, redirectToSignIn } from "@/lib/auth";
 import { Loader2, Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { UsernameModal } from "./username-modal";
+import { AuthRequiredModal } from "./auth-required-modal";
+import { GroupBlockedModal } from "./group-blocked-modal";
 import { CreateGroupModal } from "./pop/create-group";
 import { JoinGroupModal } from "./pop/join-group";
 import Lottie from "lottie-react";
@@ -32,25 +34,54 @@ export default function GroupRoomPage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [showUsernameModal, setShowUsernameModal] = useState(false);
+  const [showAuthRequired, setShowAuthRequired] = useState(false);
+  const [showGroupBlocked, setShowGroupBlocked] = useState(false);
   const [username, setUsername] = useState("");
   const [uid, setUid] = useState<string | null>(null);
   const [savedGroups, setSavedGroups] = useState<SavedGroup[]>([]);
   const [loading, setLoading] = useState(true);
   const { lang } = useLanguage();
-  const data = langTextMap[lang] ?? enGroup;
+  const t = langTextMap[lang] ?? enGroup;
   const router = useRouter();
   const { identity, loading: identityLoading, refresh: refreshIdentity } = useIdentity();
 
+  // Tiered identity gate
   useEffect(() => {
     if (identityLoading) return;
-    if (!identity || !identity.hasUsername) {
-      setShowUsernameModal(true);
+
+    if (!identity || !identity.authenticated) {
+      // No identity or guest → must authenticate
+      setShowAuthRequired(true);
+      setShowUsernameModal(false);
+      setShowGroupBlocked(false);
       setLoading(false);
       return;
     }
+
+    if (identity.restrictions?.groupBlocked) {
+      // Authenticated but group access restricted
+      setShowGroupBlocked(true);
+      setShowAuthRequired(false);
+      setShowUsernameModal(false);
+      setLoading(false);
+      return;
+    }
+
+    if (!identity.hasUsername) {
+      // Authenticated but no username yet
+      setShowUsernameModal(true);
+      setShowAuthRequired(false);
+      setShowGroupBlocked(false);
+      setLoading(false);
+      return;
+    }
+
+    // Fully authenticated with username — proceed normally
     setUsername(identity.username || "");
     setUid(identity.id);
+    setShowAuthRequired(false);
     setShowUsernameModal(false);
+    setShowGroupBlocked(false);
     setLoading(false);
   }, [identity, identityLoading]);
 
@@ -76,19 +107,16 @@ export default function GroupRoomPage() {
   };
 
   const handleUsernameSet = async (newUsername: string): Promise<boolean> => {
-    const endpoint = identity ? "/api/identity/username" : "/api/identity/guest";
-    const method = identity ? "PATCH" : "POST";
-
     try {
-      const response = await fetch(endpoint, {
-        method,
+      const response = await fetch("/api/identity/username", {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username: newUsername }),
       });
       const result = await response.json();
       if (!response.ok || !result.identity) {
         toast({
-          title: data.status.error,
+          title: t.status.error,
           description: result.error || "Failed to set username.",
           variant: "destructive",
         });
@@ -104,7 +132,7 @@ export default function GroupRoomPage() {
     } catch (error) {
       console.error("Failed to set username:", error);
       toast({
-        title: data.status.error,
+        title: t.status.error,
         description: "Failed to set username.",
         variant: "destructive",
       });
@@ -112,52 +140,16 @@ export default function GroupRoomPage() {
     }
   };
 
-  const handleTokenRedeem = async (pairingToken: string): Promise<boolean> => {
+  const handleGoogleAuth = async () => {
     try {
-      const res = await fetch("/api/auth/device-token", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: pairingToken }),
-      });
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        toast({
-          title: data.status.error,
-          description: body.error || "Invalid or expired pairing token.",
-          variant: "destructive",
-        });
-        return false;
-      }
-
-      setShowUsernameModal(false);
-      await refreshIdentity();
-      if (uid) await fetchUserGroups();
-      return true;
-    } catch (error) {
-      console.error("Failed to redeem token:", error);
-      toast({
-        title: data.status.error,
-        description: "Failed to verify token.",
-        variant: "destructive",
-      });
-      return false;
-    }
-  };
-
-  const handleGoogleAuth = async (): Promise<boolean> => {
-    try {
-      // Redirect to auth server for Google OAuth.
       redirectToProvider("google", "/dashboard/group-room");
-      return true;
     } catch (error) {
       console.error("Google auth failed:", error);
       toast({
-        title: data.status.error,
+        title: t.status.error,
         description: "Google sign-in failed.",
         variant: "destructive",
       });
-      return false;
     }
   };
 
@@ -182,7 +174,7 @@ export default function GroupRoomPage() {
     setShowUsernameModal(true);
   };
 
-  const handleUsernameModalClose = () => {
+  const handleModalClose = () => {
     const referrer = document.referrer;
     if (referrer && referrer.includes("pikdb.com")) {
       router.back();
@@ -196,7 +188,7 @@ export default function GroupRoomPage() {
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center">
           <Loader2 className="mx-auto h-7 w-7 animate-spin text-leaf" />
-          <p className="mt-4 text-sm text-mutedInk">{data.main.loading}</p>
+          <p className="mt-4 text-sm text-mutedInk">{t.main.loading}</p>
         </div>
       </div>
     );
@@ -211,14 +203,14 @@ export default function GroupRoomPage() {
               <Users className="h-4 w-4" />
             </span>
             <span className="text-sm text-ink-soft">
-              {data.main.welcome[0]} <strong className="text-ink">{username}</strong>
+              {t.main.welcome[0]} <strong className="text-ink">{username}</strong>
             </span>
             <button
               type="button"
               onClick={changeUsername}
               className="text-xs font-semibold text-leaf hover:underline"
             >
-              {data.main.welcome[1]}
+              {t.main.welcome[1]}
             </button>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -228,7 +220,7 @@ export default function GroupRoomPage() {
               className="app-btn-ghost"
             >
               <Plus className="h-4 w-4" />
-              {data.actions.create}
+              {t.actions.create}
             </button>
             <button
               type="button"
@@ -236,7 +228,7 @@ export default function GroupRoomPage() {
               className="app-btn-primary"
             >
               <UserPlus className="h-4 w-4" />
-              {data.actions.join}
+              {t.actions.join}
             </button>
           </div>
         </div>
@@ -247,28 +239,28 @@ export default function GroupRoomPage() {
           <div className="w-full">
             <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-ink">{data.groups.title}</h2>
-                <p className="text-sm text-mutedInk">{data.groups.subtitle}</p>
+                <h2 className="text-lg font-semibold text-ink">{t.groups.title}</h2>
+                <p className="text-sm text-mutedInk">{t.groups.subtitle}</p>
               </div>
             </div>
 
-            <GroupsList data={data} groups={savedGroups} onRemoveGroup={handleRemoveGroup} />
+            <GroupsList data={t} groups={savedGroups} onRemoveGroup={handleRemoveGroup} />
           </div>
         ) : (
           <div className="mx-auto max-w-4xl space-y-6 text-center">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                {data.main.title}
+                {t.main.title}
               </h2>
               <p className="mx-auto max-w-2xl text-sm text-ink-soft sm:text-base">
-                {data.main.subtitle}
+                {t.main.subtitle}
               </p>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-4 text-center md:grid-cols-2">
               <div className="app-card flex flex-col p-5 sm:p-6">
-                <h3 className="text-lg font-semibold text-ink">{data.cards.create.title}</h3>
-                <p className="mt-1 text-sm text-mutedInk">{data.cards.create.description}</p>
+                <h3 className="text-lg font-semibold text-ink">{t.cards.create.title}</h3>
+                <p className="mt-1 text-sm text-mutedInk">{t.cards.create.description}</p>
                 <div className="mx-auto my-4 h-24 w-24 sm:h-32 sm:w-32">
                   <Lottie animationData={createGroupData} loop autoplay />
                 </div>
@@ -278,13 +270,13 @@ export default function GroupRoomPage() {
                   disabled={!username}
                   className="app-btn-primary mt-auto w-full"
                 >
-                  {data.cards.create.button}
+                  {t.cards.create.button}
                 </button>
               </div>
 
               <div className="app-card flex flex-col p-5 sm:p-6">
-                <h3 className="text-lg font-semibold text-ink">{data.cards.join.title}</h3>
-                <p className="mt-1 text-sm text-mutedInk">{data.cards.join.description}</p>
+                <h3 className="text-lg font-semibold text-ink">{t.cards.join.title}</h3>
+                <p className="mt-1 text-sm text-mutedInk">{t.cards.join.description}</p>
                 <div className="mx-auto my-4 h-24 w-24 sm:h-32 sm:w-32">
                   <Lottie animationData={joinGroupData} loop autoplay />
                 </div>
@@ -294,7 +286,7 @@ export default function GroupRoomPage() {
                   disabled={!username}
                   className="app-btn-ghost mt-auto w-full"
                 >
-                  {data.cards.join.button}
+                  {t.cards.join.button}
                 </button>
               </div>
             </div>
@@ -302,24 +294,38 @@ export default function GroupRoomPage() {
         )}
       </div>
 
+      {/* Auth Required Modal — for unauthenticated / guest users */}
+      <AuthRequiredModal
+        data={t.modals.authRequired}
+        open={showAuthRequired}
+        onGoogleAuth={handleGoogleAuth}
+        onClose={handleModalClose}
+      />
+
+      {/* Group Blocked Modal — for restricted users */}
+      <GroupBlockedModal
+        data={t.modals.groupBlocked}
+        open={showGroupBlocked}
+        onClose={handleModalClose}
+      />
+
+      {/* Username Modal — for authenticated users without a username */}
       <UsernameModal
-        data={data}
+        data={t.modals.username}
         open={showUsernameModal}
         onUsernameSet={handleUsernameSet}
-        onTokenRedeem={handleTokenRedeem}
-        onGoogleAuth={handleGoogleAuth}
-        onClose={handleUsernameModalClose}
+        onClose={handleModalClose}
       />
 
       <CreateGroupModal
-        data={data}
+        data={t}
         open={showCreateModal}
         onOpenChange={setShowCreateModal}
         username={username}
       />
 
       <JoinGroupModal
-        data={data}
+        data={t}
         open={showJoinModal}
         onOpenChange={setShowJoinModal}
         onSuccess={handleGroupJoined}

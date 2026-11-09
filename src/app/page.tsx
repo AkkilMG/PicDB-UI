@@ -5,7 +5,7 @@ import { getApprovedTestimonials } from "@/lib/testimonials";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "PikDB — Never see “Storage Full” again. Free picture storage.",
+  title: "PikDB — Never see \u201CStorage Full\u201D again. Free picture storage.",
   description:
     "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up. Web and Android. By Arkynox.",
   openGraph: {
@@ -17,16 +17,16 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://www.pikdb.com/assets/seo/website.png",
-        width: 1895,
-        height: 907,
-        alt: "PikDB Website",
+        width: 1200,
+        height: 630,
+        alt: "PikDB — Free Anonymous Picture Storage",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PikDB — Never see “Storage Full” again",
+    title: "PikDB — Never see \u201CStorage Full\u201D again",
     description:
       "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
     images: ["https://www.pikdb.com/assets/seo/website.png"],

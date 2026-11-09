@@ -13,7 +13,10 @@ export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username to upload" }, { status: 401 })
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to upload." }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to upload." }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })

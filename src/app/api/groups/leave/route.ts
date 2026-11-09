@@ -8,7 +8,13 @@ export async function POST(request: NextRequest) {
     const identity = await resolveIdentity()
     if (!identity) {
       return NextResponse.json(
-        { success: false, error: "Sign in or choose a username to leave groups" },
+        { success: false, error: "Authentication required. Please sign in to leave groups." },
+        { status: 401 }
+      )
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json(
+        { success: false, error: "Authentication required. Please sign in to leave groups." },
         { status: 401 }
       )
     }

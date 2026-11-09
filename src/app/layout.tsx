@@ -48,14 +48,15 @@ root.lang=localStorage.getItem('lang')||'en';
 
 export const metadata: Metadata = {
   title: {
-    default: "PikDB - Free Picture Storage",
+    default: "PikDB — Free Picture Storage",
     template: "%s | PikDB by Arkynox",
   },
   description:
-    "PikDB is a free, anonymously and fast picture storage web application built by Arkynox. Store, organize, and access your images easily from any device.",
+    "PikDB is a free, anonymous, encrypted picture storage web application built by Arkynox. Store, organize, and access your images easily from any device.",
   keywords: keywords,
-  authors: [{ name: "Arkynox" }],
+  authors: [{ name: "Arkynox", url: "https://www.pikdb.com" }],
   creator: "Arkynox",
+  publisher: "Arkynox",
   metadataBase: new URL("https://www.pikdb.com"),
   robots: {
     index: true,
@@ -66,27 +67,53 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    alternateLocale: ["es_ES", "ru_RU", "hi_IN"],
     url: "https://www.pikdb.com",
-    title: "PikDB - Free Picture Storage",
-    description: "Store your images anonymously with PikDB",
+    title: "PikDB — Free Picture Storage",
+    description:
+      "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
     siteName: "PikDB",
     images: [
       {
         url: "https://www.pikdb.com/assets/seo/website.png",
-        width: 1895,
-        height: 907,
+        width: 1200,
+        height: 630,
+        alt: "PikDB — Free Anonymous Picture Storage",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@ArkynoxTech",
-    title: "PikDB - Free Picture Storage",
-    description: "Store your images anonymously with PikDB",
+    creator: "@ArkynoxTech",
+    title: "PikDB — Free Picture Storage",
+    description:
+      "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
     images: ["https://www.pikdb.com/assets/seo/website.png"],
   },
   alternates: {
     canonical: "https://www.pikdb.com",
+    languages: {
+      "en-US": "https://www.pikdb.com",
+      "es-ES": "https://www.pikdb.com",
+      "ru-RU": "https://www.pikdb.com",
+      "hi-IN": "https://www.pikdb.com",
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/assets/logo/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/assets/logo/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/assets/logo/apple-touch-icon.png" }],
+    other: [
+      { rel: "manifest", url: "/assets/logo/site.webmanifest" },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "PikDB",
+    statusBarStyle: "black-translucent",
   },
 };
 
@@ -99,12 +126,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
-        <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16x16.png" />
-        <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
-        <link rel="manifest" href="/assets/logo/site.webmanifest" />
         <meta name="theme-color" content="#000000" />
-        <meta name="apple-mobile-web-app-title" content="PikDB" />
         <meta
           name="google-adsense-account"
           content="ca-pub-3201703650411352"
@@ -115,13 +137,46 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Arkynox",
-              url: "https://www.pikdb.com",
-              logo: "https://www.pikdb.com/assets/logo/pikdb-logo-512.png",
-            }),
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "Arkynox",
+                url: "https://www.pikdb.com",
+                logo: "https://www.pikdb.com/assets/logo/pikdb-logo-512.png",
+                sameAs: ["https://github.com/Arkynox"],
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "PikDB",
+                url: "https://www.pikdb.com",
+                description:
+                  "Free, anonymous, encrypted picture storage. Drop a photo, get a direct link — no sign-up.",
+                inLanguage: ["en", "es", "ru", "hi"],
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: "https://www.pikdb.com/docs",
+                },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                name: "PikDB",
+                url: "https://www.pikdb.com",
+                applicationCategory: "MultimediaApplication",
+                operatingSystem: "Web, Android",
+                description:
+                  "Free, anonymous, encrypted picture storage. Upload images without signing up and get direct links instantly.",
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "USD",
+                },
+                browserRequirements: "Requires JavaScript",
+                softwareVersion: "1.0.0",
+              },
+            ]),
           }}
         />
       </head>

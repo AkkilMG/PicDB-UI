@@ -1,6 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Sparkles } from "lucide-react";
 import TestimonialForm from "@/components/testimonials/form";
+
+export const metadata: Metadata = {
+  title: "Testimonials — PikDB",
+  description:
+    "Share your experience with PikDB and help us improve. Read what our community has to say.",
+  alternates: { canonical: "https://www.pikdb.com/testimonials" },
+};
 
 export default function Testimonials() {
   return (

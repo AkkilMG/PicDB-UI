@@ -10,7 +10,10 @@ export async function GET(_request: NextRequest) {
   try {
     const identity = await resolveIdentity();
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in first" }, { status: 401 });
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 });
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 });
     }
 
     const uid = identity.user._id.toString();

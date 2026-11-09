@@ -16,30 +16,35 @@ export default async function SiteMap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: "monthly" as const,
             priority: 0.9
         }, {
+            url: `${BASE_URL}/docs/how-to-upload`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.8
+        }, {
+            url: `${BASE_URL}/docs/how-to-download`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.8
+        }, {
+            url: `${BASE_URL}/docs/navigation-guide`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.7
+        }, {
+            url: `${BASE_URL}/docs/group-rooms`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.7
+        }, {
             url: `${BASE_URL}/upload`,
             lastModified: now,
             changeFrequency: "weekly" as const,
             priority: 0.9
         }, {
-            url: `${BASE_URL}/dashboard`,
+            url: `${BASE_URL}/insights`,
             lastModified: now,
-            changeFrequency: "weekly" as const,
+            changeFrequency: "monthly" as const,
             priority: 0.8
-        }, {
-            url: `${BASE_URL}/dashboard/notification`,
-            lastModified: now,
-            changeFrequency: "weekly" as const,
-            priority: 0.7
-        }, {
-            url: `${BASE_URL}/dashboard/favorite`,
-            lastModified: now,
-            changeFrequency: "weekly" as const,
-            priority: 0.7
-        }, {
-            url: `${BASE_URL}/dashboard/report`,
-            lastModified: now,
-            changeFrequency: "weekly" as const,
-            priority: 0.7
         }, {
             url: `${BASE_URL}/testimonials`,
             lastModified: now,
@@ -60,6 +65,26 @@ export default async function SiteMap(): Promise<MetadataRoute.Sitemap> {
             lastModified: now,
             changeFrequency: "yearly" as const,
             priority: 0.5
+        }, {
+            url: `${BASE_URL}/policy/copyright-takedown`,
+            lastModified: now,
+            changeFrequency: "yearly" as const,
+            priority: 0.4
+        }, {
+            url: `${BASE_URL}/policy/data-security`,
+            lastModified: now,
+            changeFrequency: "yearly" as const,
+            priority: 0.4
+        }, {
+            url: `${BASE_URL}/policy/acceptable-use`,
+            lastModified: now,
+            changeFrequency: "yearly" as const,
+            priority: 0.4
+        }, {
+            url: `${BASE_URL}/policy/enforcement`,
+            lastModified: now,
+            changeFrequency: "yearly" as const,
+            priority: 0.4
         }
     ]
 }

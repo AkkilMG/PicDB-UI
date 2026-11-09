@@ -10,6 +10,8 @@ import { randomInt } from "node:crypto";
 import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
 import { getRequestMeta } from "@/lib/requestContext";
 
+const AUTH_REQUIRED = "Authentication required. Please sign in to use Group Room.";
+
 // Helper function to generate a 6-character group code using crypto-secure randomness.
 function generateGroupCode(): string {
   const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -40,7 +42,10 @@ export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username to create groups" }, { status: 401 })
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
@@ -102,7 +107,10 @@ export async function PUT(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username to create groups" }, { status: 401 })
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
@@ -155,7 +163,10 @@ export async function GET(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
     if (!identity) {
-      return NextResponse.json({ success: false, error: "Sign in or choose a username to view groups" }, { status: 401 })
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
+    }
+    if (!identity.authenticated) {
+      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
