@@ -75,6 +75,7 @@ export const enFooter: FooterText = {
       links: [
         { title: "PicDB (App)", link: PLAY_STORE, external: true },
         { title: "Support portal", link: "https://desk.arkynox.com", external: true },
+        { title: "Kaffeine", link: "https://kaffeine.arkynox.com", external: true },
       ],
     },
     insights: {
@@ -128,6 +129,7 @@ export const esFooter: FooterText = {
       links: [
         { title: "PicDB (App)", link: PLAY_STORE, external: true },
         { title: "Portal de soporte", link: "https://desk.arkynox.com", external: true },
+        { title: "Kaffeine", link: "https://kaffeine.arkynox.com", external: true },
       ],
     },
     insights: {
@@ -181,6 +183,7 @@ export const ruFooter: FooterText = {
       links: [
         { title: "PicDB (приложение)", link: PLAY_STORE, external: true },
         { title: "Портал поддержки", link: "https://desk.arkynox.com", external: true },
+        { title: "Kaffeine", link: "https://kaffeine.arkynox.com", external: true },
       ],
     },
     insights: {
@@ -234,6 +237,7 @@ export const hiFooter: FooterText = {
       links: [
         { title: "PicDB (ऐप)", link: PLAY_STORE, external: true },
         { title: "सहायता पोर्टल", link: "https://desk.arkynox.com", external: true },
+        { title: "Kaffeine", link: "https://kaffeine.arkynox.com", external: true },
       ],
     },
     insights: {
