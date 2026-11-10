@@ -32,6 +32,9 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
     scope: "openid profile email",
     state: returnTo,
   });
+  // Forward the unverified legacy PikDB id hint when the app supplies one.
+  const legacyId = request.nextUrl.searchParams.get("legacy_id");
+  if (legacyId) params.set("legacy_id", legacyId);
   return `${AUTH_SERVER_URL}/signin?redirect=${encodeURIComponent(`/api/auth/authorize?${params.toString()}`)}`;
 }
 

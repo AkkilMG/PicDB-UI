@@ -21,6 +21,8 @@ function RedirectToAuth() {
     searchParams.get("callbackUrl") ||
     searchParams.get("next") ||
     "/dashboard";
+  const guest = searchParams.get("guest");
+  const legacyId = searchParams.get("legacy_id");
 
   useEffect(() => {
     const origin = window.location.origin;
@@ -30,8 +32,12 @@ function RedirectToAuth() {
     url.searchParams.set("response_type", "code");
     url.searchParams.set("scope", "openid profile email");
     url.searchParams.set("state", callbackUrl);
+    // Open the PikDB guest tab directly when the app asks for it, and carry the
+    // unverified legacy id hint used to disambiguate duplicate old usernames.
+    if (guest === "1") url.searchParams.set("guest", "1");
+    if (legacyId) url.searchParams.set("legacy_id", legacyId);
     window.location.replace(url.toString());
-  }, [callbackUrl]);
+  }, [callbackUrl, guest, legacyId]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-cream">

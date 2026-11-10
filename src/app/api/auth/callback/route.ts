@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { AUTH_SERVER_URL, AUTH_CLIENT_ID, ADMIN_EMAIL, JWT_SECRET } from "@/config/env.config";
+import { ObjectId } from "mongodb";
+import { AUTH_SERVER_URL, AUTH_CLIENT_ID, ADMIN_EMAIL } from "@/config/env.config";
 import { signSessionToken, setSessionCookie } from "@/auth";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { normalizeEmail } from "@/lib/identity";
+import { normalizeUsername } from "@/lib/username";
 import { mergeGuestIntoAccount } from "@/lib/userServer";
 import { readGuestSession, clearGuestSession } from "@/lib/guestSession";
 import { getRequestMeta } from "@/lib/requestContext";
@@ -68,29 +70,70 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    // Legacy PikDB guests are mirrored identities. They reuse the historical
+    // PikDB `_id` so group memberships keep resolving, and they never carry an
+    // email. Never match a guest to a local account by email.
+    const isGuest =
+      tokenData.account_type === "guest" || authUser.accountType === "guest";
+    const legacyId =
+      typeof authUser.legacyId === "string" && authUser.legacyId
+        ? authUser.legacyId
+        : authUser.id;
+
     // JIT-provision: create or update the local user record.
     const db = await getMongoClient();
-    const email = authUser.email ? normalizeEmail(authUser.email) : null;
+    const email = !isGuest && authUser.email ? normalizeEmail(authUser.email) : null;
     const adminEmail = normalizeEmail(ADMIN_EMAIL);
-    const role = email && adminEmail && email === adminEmail ? "admin" : (authUser.role || "user");
+    const role = isGuest
+      ? "user"
+      : email && adminEmail && email === adminEmail
+        ? "admin"
+        : authUser.role || "user";
 
     // Match by the stable auth-server id first, then by email for existing
-    // local accounts that predate the integration.
-    let existing = await db.collection("user").findOne({ externalId: authUser.id });
-    if (!existing && email) {
-      existing = await db.collection("user").findOne({ email });
+    // local accounts that predate the integration. Guests are matched by their
+    // legacy id, which is the local `_id` for historical PikDB identities.
+    let existing: { _id: ObjectId } | null = null;
+    let legacyObjectId: ObjectId | null = null;
+    if (isGuest) {
+      legacyObjectId = ObjectId.isValid(legacyId) ? new ObjectId(legacyId) : null;
+      if (legacyObjectId) {
+        existing = await db.collection("user").findOne({ _id: legacyObjectId });
+      }
+      if (!existing) {
+        existing = await db.collection("user").findOne({ externalId: authUser.id });
+      }
+    } else {
+      existing = await db.collection("user").findOne({ externalId: authUser.id });
+      if (!existing && email) {
+        existing = await db.collection("user").findOne({ email });
+      }
     }
 
     const now = new Date();
     const setFields: Record<string, unknown> = {
       externalId: authUser.id,
       role,
-      accountType: "account",
+      accountType: isGuest ? "guest" : "account",
       updatedAt: now,
       lastLoginAt: now,
     };
-    if (authUser.name) setFields.name = authUser.name;
-    if (email) setFields.email = email;
+
+    if (isGuest) {
+      const guestName = authUser.username || authUser.name || null;
+      if (guestName) {
+        setFields.username = guestName;
+        setFields.name = guestName;
+        setFields.guestUsernameNormalized = normalizeUsername(guestName);
+      }
+      // Keep the modern unique username slot empty for legacy display names.
+      setFields.usernameNormalized = null;
+      setFields.legacyId = legacyId;
+      setFields.legacySource = "picdb.info";
+    } else {
+      if (authUser.name) setFields.name = authUser.name;
+      if (email) setFields.email = email;
+    }
 
     const insertFields: Record<string, unknown> = {
       status: "active",
@@ -103,6 +146,12 @@ export async function GET(request: NextRequest) {
     };
     // NOTE: do not also set `email` in $setOnInsert — `$set` already applies on
     // insert, and MongoDB rejects the same path appearing in both operators.
+    // A brand-new legacy guest must keep the historical PikDB `_id` so that
+    // existing group memberships and library rows still resolve to the same
+    // person. Only set it when we are actually inserting a new document.
+    if (isGuest && legacyObjectId && !existing) {
+      insertFields._id = legacyObjectId;
+    }
 
     const result = await db.collection("user").findOneAndUpdate(
       existing ? { _id: existing._id } : { externalId: authUser.id },

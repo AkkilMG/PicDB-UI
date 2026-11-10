@@ -40,6 +40,14 @@ export interface UserIdentity {
   accountType?: AccountType;
   username?: string | null;
   usernameNormalized?: string | null;
+  /** Non-unique normalized name for legacy PikDB guest identities. */
+  guestUsernameNormalized?: string | null;
+  /** Historical PikDB `info._id` for a mirrored guest identity. */
+  legacyId?: string | null;
+  legacySource?: string | null;
+  legacyCreatedAt?: Date | null;
+  /** Optional guest contact email — never an identity email. */
+  contactEmail?: string | null;
   name?: string | null;
   email?: string | null;
   image?: string | null;
@@ -94,11 +102,20 @@ export async function findIdentityByUsername(username: string): Promise<UserIden
 
   const db = await getMongoClient();
   const users = db.collection<UserIdentity>(USER_COLLECTION);
-  const exact = await users.findOne({ usernameNormalized: normalized });
+  const exact = await users.findOne({
+    $or: [
+      { usernameNormalized: normalized },
+      { guestUsernameNormalized: normalized },
+    ],
+  });
   if (exact) return exact;
 
   return users.findOne({
-    usernameNormalized: { $regex: `^${escapeRegExp(normalized)}$`, $options: "i" },
+    $or: [
+      { usernameNormalized: { $regex: `^${escapeRegExp(normalized)}$`, $options: "i" } },
+      { guestUsernameNormalized: { $regex: `^${escapeRegExp(normalized)}$`, $options: "i" } },
+      { username: { $regex: `^${escapeRegExp(normalized)}$`, $options: "i" } },
+    ],
   });
 }
 
@@ -217,7 +234,7 @@ export async function mergeGuestIntoAccount(
     groupUploadCount: (account.groupUploadCount || 0) + (guest.groupUploadCount || 0),
   };
 
-  if (!account.username && guest.username) {
+  if (!account.username && guest.username && !guest.legacyId) {
     accountUpdates.username = guest.username;
     accountUpdates.usernameNormalized = guest.usernameNormalized || normalizeUsername(guest.username);
     accountUpdates.name = account.name || guest.username;

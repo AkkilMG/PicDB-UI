@@ -20,6 +20,7 @@ function RedirectToAuth() {
     searchParams.get("callbackUrl") ||
     searchParams.get("next") ||
     "/dashboard";
+  const legacyId = searchParams.get("legacy_id");
 
   useEffect(() => {
     const origin = window.location.origin;
@@ -29,8 +30,9 @@ function RedirectToAuth() {
     url.searchParams.set("response_type", "code");
     url.searchParams.set("scope", "openid profile email");
     url.searchParams.set("state", callbackUrl);
+    if (legacyId) url.searchParams.set("legacy_id", legacyId);
     window.location.replace(url.toString());
-  }, [callbackUrl]);
+  }, [callbackUrl, legacyId]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-cream">

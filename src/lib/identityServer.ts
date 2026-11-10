@@ -41,7 +41,14 @@ export function isAccount(user: UserIdentity | null | undefined): boolean {
 }
 
 export function hasUsername(user: UserIdentity | null | undefined): boolean {
-  return !!user?.usernameNormalized && !!user?.username;
+  if (!user?.username) return false;
+  // Legacy PikDB guests have a display name but a deliberately empty
+  // `usernameNormalized` (legacy names are not unique). Their non-unique
+  // `guestUsernameNormalized` marker still makes the name usable.
+  if (user.accountType === "guest") {
+    return Boolean(user.guestUsernameNormalized || user.usernameNormalized);
+  }
+  return !!user.usernameNormalized;
 }
 
 export async function findSessionUser(): Promise<UserIdentity | null> {
