@@ -11,6 +11,8 @@ import {
 export interface PublicIdentity {
   id: string;
   username: string | null;
+  name: string | null;
+  email: string | null;
   accountType: "guest" | "account";
   authenticated: boolean;
   hasUsername: boolean;

@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { redirectToProvider, redirectToSignIn } from "@/lib/auth";
+import { redirectToSignIn, redirectToGuestSignIn } from "@/lib/auth";
 import { Loader2, Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
-import { UsernameModal } from "./username-modal";
 import { AuthRequiredModal } from "./auth-required-modal";
+import { CompleteProfileModal } from "./complete-profile-modal";
 import { GroupBlockedModal } from "./group-blocked-modal";
 import { CreateGroupModal } from "./pop/create-group";
 import { JoinGroupModal } from "./pop/join-group";
@@ -33,8 +33,8 @@ interface SavedGroup {
 export default function GroupRoomPage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
-  const [showUsernameModal, setShowUsernameModal] = useState(false);
   const [showAuthRequired, setShowAuthRequired] = useState(false);
+  const [showCompleteProfile, setShowCompleteProfile] = useState(false);
   const [showGroupBlocked, setShowGroupBlocked] = useState(false);
   const [username, setUsername] = useState("");
   const [uid, setUid] = useState<string | null>(null);
@@ -52,7 +52,7 @@ export default function GroupRoomPage() {
     if (!identity || !identity.authenticated) {
       // No identity or guest → must authenticate
       setShowAuthRequired(true);
-      setShowUsernameModal(false);
+      setShowCompleteProfile(false);
       setShowGroupBlocked(false);
       setLoading(false);
       return;
@@ -62,25 +62,27 @@ export default function GroupRoomPage() {
       // Authenticated but group access restricted
       setShowGroupBlocked(true);
       setShowAuthRequired(false);
-      setShowUsernameModal(false);
+      setShowCompleteProfile(false);
       setLoading(false);
       return;
     }
 
-    if (!identity.hasUsername) {
-      // Authenticated but no username yet
-      setShowUsernameModal(true);
+    if (!identity.username && !identity.name) {
+      // Authenticated but no username or name — prompt to complete profile
+      setShowCompleteProfile(true);
       setShowAuthRequired(false);
       setShowGroupBlocked(false);
       setLoading(false);
       return;
     }
 
-    // Fully authenticated with username — proceed normally
-    setUsername(identity.username || "");
+    // Authenticated with username or name — proceed normally
+    // Fall back to `name` for users who authenticated before username syncing
+    const displayName = identity.username || identity.name || "";
+    setUsername(displayName);
     setUid(identity.id);
     setShowAuthRequired(false);
-    setShowUsernameModal(false);
+    setShowCompleteProfile(false);
     setShowGroupBlocked(false);
     setLoading(false);
   }, [identity, identityLoading]);
@@ -106,6 +108,14 @@ export default function GroupRoomPage() {
     }
   };
 
+  const handleAuthRedirect = () => {
+    redirectToSignIn("/dashboard/group-room");
+  };
+
+  const handleGuestRedirect = () => {
+    redirectToGuestSignIn("/dashboard/group-room");
+  };
+
   const handleUsernameSet = async (newUsername: string): Promise<boolean> => {
     try {
       const response = await fetch("/api/identity/username", {
@@ -125,7 +135,7 @@ export default function GroupRoomPage() {
 
       setUsername(result.identity.username || newUsername);
       setUid(result.identity.id);
-      setShowUsernameModal(false);
+      setShowCompleteProfile(false);
       await refreshIdentity();
       await fetchUserGroups();
       return true;
@@ -137,19 +147,6 @@ export default function GroupRoomPage() {
         variant: "destructive",
       });
       return false;
-    }
-  };
-
-  const handleGoogleAuth = async () => {
-    try {
-      redirectToProvider("google", "/dashboard/group-room");
-    } catch (error) {
-      console.error("Google auth failed:", error);
-      toast({
-        title: t.status.error,
-        description: "Google sign-in failed.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -168,10 +165,6 @@ export default function GroupRoomPage() {
 
   const handleRemoveGroup = async (groupCode: string) => {
     setSavedGroups((prev) => prev.filter((g) => g.code !== groupCode));
-  };
-
-  const changeUsername = () => {
-    setShowUsernameModal(true);
   };
 
   const handleModalClose = () => {
@@ -203,15 +196,8 @@ export default function GroupRoomPage() {
               <Users className="h-4 w-4" />
             </span>
             <span className="text-sm text-ink-soft">
-              {t.main.welcome[0]} <strong className="text-ink">{username}</strong>
+              {t.main.welcome} <strong className="text-ink">{username}</strong>
             </span>
-            <button
-              type="button"
-              onClick={changeUsername}
-              className="text-xs font-semibold text-leaf hover:underline"
-            >
-              {t.main.welcome[1]}
-            </button>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
@@ -298,7 +284,16 @@ export default function GroupRoomPage() {
       <AuthRequiredModal
         data={t.modals.authRequired}
         open={showAuthRequired}
-        onGoogleAuth={handleGoogleAuth}
+        onAuth={handleAuthRedirect}
+        onGuest={handleGuestRedirect}
+        onClose={handleModalClose}
+      />
+
+      {/* Complete Profile Modal — for authenticated users without a username */}
+      <CompleteProfileModal
+        data={t.modals.completeProfile}
+        open={showCompleteProfile}
+        onUsernameSet={handleUsernameSet}
         onClose={handleModalClose}
       />
 
@@ -306,14 +301,6 @@ export default function GroupRoomPage() {
       <GroupBlockedModal
         data={t.modals.groupBlocked}
         open={showGroupBlocked}
-        onClose={handleModalClose}
-      />
-
-      {/* Username Modal — for authenticated users without a username */}
-      <UsernameModal
-        data={t.modals.username}
-        open={showUsernameModal}
-        onUsernameSet={handleUsernameSet}
         onClose={handleModalClose}
       />
 

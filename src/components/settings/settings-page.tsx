@@ -1,19 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useSession } from "@/contexts/auth-context";
-import { AUTH_SERVER_URL, AUTH_CLIENT_ID } from "@/config/env.config";
-
-// Build the OAuth redirect URL for connecting Google via the auth server.
-function getGoogleOAuthUrl(callbackUrl: string): string {
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
-  const url = new URL("/api/auth/oauth/google", AUTH_SERVER_URL);
-  url.searchParams.set("client_id", AUTH_CLIENT_ID);
-  url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("state", callbackUrl);
-  return url.toString();
-}
+import { redirectToProvider } from "@/lib/auth";
 import {
   Bell,
   Camera,
@@ -114,7 +102,6 @@ const TAB_ICON: Record<SettingsTab, React.ComponentType<{ className?: string }>>
 };
 
 export default function SettingsPage() {
-  const { data: session } = useSession();
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enSettings;
   const { preferences, loading, saving, persisted, updatePreferences } = useSettings();
@@ -335,10 +322,8 @@ export default function SettingsPage() {
 
   const handleConnectGoogle = async () => {
     setMessage(null);
-    window.location.href = getGoogleOAuthUrl("/dashboard/settings");
+    redirectToProvider("google", "/dashboard/settings");
   };
-
-  const user = session?.user as { username?: string | null; email?: string | null } | undefined;
 
   const tabKeys: SettingsTab[] = ["profile", "appearance", "notifications", "security", "permissions"];
 
@@ -453,11 +438,11 @@ export default function SettingsPage() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-cream px-3 py-2.5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.username}</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{identity?.username || user?.username || t.notSet}</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{identity?.username || identity?.name || t.notSet}</p>
                 </div>
                 <div className="rounded-xl bg-cream px-3 py-2.5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-mutedInk">{t.email}</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{user?.email || t.notSet}</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-ink">{identity?.email || t.notSet}</p>
                 </div>
               </div>
             </section>

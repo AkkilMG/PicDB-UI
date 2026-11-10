@@ -48,9 +48,12 @@ export async function POST(request: NextRequest) {
       identity: {
         id: guest._id.toString(),
         username: guest.username,
+        name: guest.username,
+        email: null,
         accountType: "guest",
         authenticated: false,
         hasUsername: true,
+        hasGoogleAuth: false,
         status: guest.status || "active",
         restrictions: { uploadBlocked: false, groupBlocked: false },
         warnings: 0,

@@ -15,6 +15,8 @@ export interface ResolvedIdentity {
 export interface PublicIdentity {
   id: string;
   username: string | null;
+  name: string | null;
+  email: string | null;
   accountType: "guest" | "account";
   authenticated: boolean;
   hasUsername: boolean;
@@ -41,14 +43,20 @@ export function isAccount(user: UserIdentity | null | undefined): boolean {
 }
 
 export function hasUsername(user: UserIdentity | null | undefined): boolean {
-  if (!user?.username) return false;
-  // Legacy PikDB guests have a display name but a deliberately empty
-  // `usernameNormalized` (legacy names are not unique). Their non-unique
-  // `guestUsernameNormalized` marker still makes the name usable.
-  if (user.accountType === "guest") {
-    return Boolean(user.guestUsernameNormalized || user.usernameNormalized);
+  // Primary: check for a proper username (unique, normalized)
+  if (user?.username) {
+    if (user.accountType === "guest") {
+      return Boolean(user.guestUsernameNormalized || user.usernameNormalized);
+    }
+    return !!user.usernameNormalized;
   }
-  return !!user.usernameNormalized;
+  // Fallback: if no username but a display name exists, treat as valid
+  // This covers users who authenticated via the Auth platform before
+  // username syncing was implemented — they have `name` but no `username`.
+  if (user?.name) {
+    return true;
+  }
+  return false;
 }
 
 export async function findSessionUser(): Promise<UserIdentity | null> {
@@ -112,6 +120,8 @@ export function buildPublicIdentity(
   return {
     id: user._id.toString(),
     username: user.username || null,
+    name: user.name || null,
+    email: accountType === "guest" ? null : (user.email || null),
     accountType,
     authenticated: identity.authenticated,
     hasUsername: hasUsername(user),

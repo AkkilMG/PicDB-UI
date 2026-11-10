@@ -111,3 +111,18 @@ export function redirectToProvider(provider: string, callbackUrl: string = "/das
   url.searchParams.set("provider", provider);
   window.location.href = url.toString();
 }
+
+/**
+ * Redirect to the auth server's sign-in page with the guest tab active.
+ * Opens the legacy PikDB guest flow (username lookup → claim/pass).
+ */
+export function redirectToGuestSignIn(callbackUrl: string = "/dashboard"): void {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const redirectUri = `${origin}/api/auth/callback`;
+  const url = new URL("/signin", AUTH_SERVER_URL);
+  url.searchParams.set("client_id", AUTH_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("state", callbackUrl);
+  url.searchParams.set("guest", "1");
+  window.location.href = url.toString();
+}

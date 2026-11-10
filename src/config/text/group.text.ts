@@ -3,7 +3,7 @@ export const enGroup = {
     main: {
         title: "Share Images in Private Groups",
         subtitle: "Create a secure private group with code and password, then share images with your friends.",
-        welcome: ["Welcome,", "Change Name"],
+        welcome: "Welcome,",
         loading: "Loading..."
     },
     
@@ -113,14 +113,6 @@ export const enGroup = {
     
     // Modals
     modals: {
-        username: {
-            title: "Set Your Display Name",
-            description: "Choose a display name for group rooms. This is how others will see you.",
-            nameLabel: "Your Name",
-            namePlaceholder: "Enter your display name",
-            continue: "Continue",
-            wait: "wait...",
-        },
         createGroup: {
             title: "Create New Group",
             titleSuccess: "Group Created Successfully!",
@@ -194,12 +186,20 @@ export const enGroup = {
             shareInstructions: "Send these details to friends so they can join your group."
         },
         authRequired: {
-            title: "Sign in to use Group Room",
-            description: "Group Room requires an Arkynox account. Sign in with Google or redeem a pairing token to continue. Guest access is not available for group features.",
-            googleButton: "Sign in with Google",
-            signInButton: "Sign In",
+            title: "Sign in or continue as guest",
+            description: "Group Room requires an Arkynox account. Sign in with your credentials or continue as a guest with your PikDB username.",
+            authButton: "Continue with Authentication",
+            guestButton: "Continue with Guest",
             redirecting: "Redirecting...",
             close: "Go back"
+        },
+        completeProfile: {
+            title: "Complete your profile",
+            description: "Choose a username for Group Room. This is how others will see you.",
+            nameLabel: "Username",
+            namePlaceholder: "Enter your username",
+            continue: "Continue",
+            wait: "Please wait...",
         },
         groupBlocked: {
             title: "Group Access Restricted",
@@ -283,7 +283,7 @@ export const esGroup = {
     main: {
         title: "Compartir Imágenes en Grupos Privados",
         subtitle: "Crea un grupo privado seguro con código y contraseña, luego comparte imágenes con tus amigos.",
-        welcome: ["Bienvenido,", "Cambiar Nombre"],
+        welcome: "Bienvenido,",
         loading: "Cargando..."
     },
     
@@ -393,14 +393,6 @@ export const esGroup = {
     
     // Modales
     modals: {
-        username: {
-            title: "Establece tu Nombre",
-            description: "Elige un nombre para las salas de grupo. Así te verán los demás.",
-            nameLabel: "Tu Nombre",
-            namePlaceholder: "Ingresa tu nombre de usuario",
-            continue: "Continuar",
-            wait: "espera...",
-        },
         createGroup: {
             title: "Crear Nuevo Grupo",
             titleSuccess: "¡Grupo Creado Exitosamente!",
@@ -474,12 +466,20 @@ export const esGroup = {
             shareInstructions: "Envía estos detalles a tus amigos para que puedan unirse a tu grupo."
         },
         authRequired: {
-            title: "Inicia sesión para usar la Sala de Grupo",
-            description: "La Sala de Grupo requiere una cuenta de Arkynox. Inicia sesión con Google o canjea un token de emparejamiento para continuar. El acceso de invitado no está disponible para funciones de grupo.",
-            googleButton: "Iniciar sesión con Google",
-            signInButton: "Iniciar Sesión",
+            title: "Inicia sesión o continúa como invitado",
+            description: "La Sala de Grupo requiere una cuenta de Arkynox. Inicia sesión con tus credenciales o continúa como invitado con tu nombre de usuario de PikDB.",
+            authButton: "Continuar con Autenticación",
+            guestButton: "Continuar como Invitado",
             redirecting: "Redirigiendo...",
             close: "Volver"
+        },
+        completeProfile: {
+            title: "Completa tu perfil",
+            description: "Elige un nombre de usuario para la Sala de Grupo. Así te verán los demás.",
+            nameLabel: "Nombre de usuario",
+            namePlaceholder: "Ingresa tu nombre de usuario",
+            continue: "Continuar",
+            wait: "Por favor espera...",
         },
         groupBlocked: {
             title: "Acceso al Grupo Restringido",
@@ -563,7 +563,7 @@ export const ruGroup = {
     main: {
         title: "Делитесь Изображениями в Частных Группах",
         subtitle: "Создайте безопасную частную группу с кодом и паролем, затем делитесь изображениями с друзьями.",
-        welcome: ["Добро пожаловать,", "Изменить Имя"],
+        welcome: "Добро пожаловать,",
         loading: "Загрузка..."
     },
     
@@ -673,14 +673,6 @@ export const ruGroup = {
     
     // Модальные окна
     modals: {
-        username: {
-            title: "Установите ваше имя",
-            description: "Выберите имя для комнат группы. Так вас будут видеть другие.",
-            nameLabel: "Ваше Имя",
-            namePlaceholder: "Введите ваше отображаемое имя",
-            continue: "Продолжить",
-            wait: "подождите...",
-        },
         createGroup: {
             title: "Создать Новую Группу",
             titleSuccess: "Группа Успешно Создана!",
@@ -754,12 +746,20 @@ export const ruGroup = {
             shareInstructions: "Отправьте эти детали друзьям, чтобы они могли присоединиться к вашей группе."
         },
         authRequired: {
-            title: "Войдите, чтобы использовать Комнату группы",
-            description: "Комната группы требует учётную запись Arkynox. Войдите через Google или используйте токен сопряжения. Гостевой доступ недоступен для функций группы.",
-            googleButton: "Войти через Google",
-            signInButton: "Войти",
+            title: "Войдите или продолжите как гость",
+            description: "Комната группы требует учётную запись Arkynox. Войдите с вашими учётными данными или продолжите как гость с вашим именем пользователя PikDB.",
+            authButton: "Продолжить с Аутентификацией",
+            guestButton: "Продолжить как Гость",
             redirecting: "Перенаправление...",
             close: "Назад"
+        },
+        completeProfile: {
+            title: "Завершите ваш профиль",
+            description: "Выберите имя пользователя для Комнаты группы. Так вас будут видеть другие.",
+            nameLabel: "Имя пользователя",
+            namePlaceholder: "Введите ваше имя пользователя",
+            continue: "Продолжить",
+            wait: "Пожалуйста подождите...",
         },
         groupBlocked: {
             title: "Доступ к группе ограничен",
@@ -843,7 +843,7 @@ export const hiGroup = {
     main: {
         title: "निजी ग्रुप में छवियाँ साझा करें",
         subtitle: "कोड और पासवर्ड के साथ एक सुरक्षित निजी ग्रुप बनाएं, फिर अपने दोस्तों के साथ छवियाँ साझा करें।",
-        welcome: ["स्वागत है,", "नाम बदलें"],
+        welcome: "स्वागत है,",
         loading: "लोड हो रहा है..."
     },
     
@@ -953,14 +953,6 @@ export const hiGroup = {
     
     // मोडल
     modals: {
-        username: {
-            title: "अपना नाम सेट करें",
-            description: "ग्रुप रूम के लिए एक डिस्प्ले नाम चुनें। दूसरे आपको इसी नाम से देखेंगे।",
-            nameLabel: "आपका नाम",
-            namePlaceholder: "अपना डिस्प्ले नाम दर्ज करें",
-            continue: "जारी रखें",
-            wait: "प्रतीक्षा करें...",
-        },
         createGroup: {
             title: "नया ग्रुप बनाएं",
             titleSuccess: "ग्रुप सफलतापूर्वक बनाया गया!",
@@ -1034,12 +1026,20 @@ export const hiGroup = {
             shareInstructions: "इन विवरणों को दोस्तों को भेजें ताकि वे आपके ग्रुप में शामिल हो सकें।"
         },
         authRequired: {
-            title: "ग्रुप रूम का उपयोग करने के लिए साइन इन करें",
-            description: "ग्रुप रूम के लिए Arkynox खाता आवश्यक है। Google से साइन इन करें या पेयरिंग टोकन रिडीम करें। ग्रुप सुविधाओं के लिए गेस्ट एक्सेस उपलब्ध नहीं है।",
-            googleButton: "Google से साइन इन करें",
-            signInButton: "साइन इन करें",
+            title: "साइन इन करें या अतिथि के रूप में जारी रखें",
+            description: "ग्रुप रूम के लिए Arkynox खाता आवश्यक है। अपने क्रेडेंशियल्स से साइन इन करें या अपने PikDB उपयोगकर्ता नाम के साथ अतिथि के रूप में जारी रखें।",
+            authButton: "प्रमाणीकरण के साथ जारी रखें",
+            guestButton: "अतिथि के रूप में जारी रखें",
             redirecting: "रीडायरेक्ट हो रहा है...",
             close: "वापस जाएं"
+        },
+        completeProfile: {
+            title: "अपना प्रोफ़ाइल पूरा करें",
+            description: "ग्रुप रूम के लिए एक उपयोगकर्ता नाम चुनें। दूसरे आपको इसी नाम से देखेंगे।",
+            nameLabel: "उपयोगकर्ता नाम",
+            namePlaceholder: "अपना उपयोगकर्ता नाम दर्ज करें",
+            continue: "जारी रखें",
+            wait: "कृपया प्रतीक्षा करें...",
         },
         groupBlocked: {
             title: "ग्रुप एक्सेस प्रतिबंधित",

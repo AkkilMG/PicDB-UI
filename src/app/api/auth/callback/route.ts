@@ -133,6 +133,10 @@ export async function GET(request: NextRequest) {
     } else {
       if (authUser.name) setFields.name = authUser.name;
       if (email) setFields.email = email;
+      if (authUser.username) {
+        setFields.username = authUser.username;
+        setFields.usernameNormalized = normalizeUsername(authUser.username);
+      }
     }
 
     const insertFields: Record<string, unknown> = {
