@@ -55,3 +55,25 @@ export const dashboardSteps: Step[] = [
         content: "Click on this to delete the image from your collection.",
     }
 ];
+
+
+
+export const groupRoomSteps: Step[] = [
+    {
+        target: "body",
+        placement: "center",
+        content: "Welcome to Group Rooms! These are end-to-end encrypted spaces where you can share images privately with a team — only members can see what's inside.",
+        disableBeacon: true
+    }, {
+        target: ".group-create-btn",
+        content: "Click here to create a new encrypted group room. Give it a name, set privacy, and you're ready to collaborate.",
+    }, {
+        target: ".group-join-btn",
+        content: "Already have a room code? Use this to join an existing group room shared with you.",
+    }, {
+        target: ".group-room-list",
+        content: "Every room you create or join appears here. Open one to share images and chat securely with members.",
+        disableOverlay: true,
+        spotlightClicks: true
+    }
+];

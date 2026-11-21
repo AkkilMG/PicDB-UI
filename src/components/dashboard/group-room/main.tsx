@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Joyride, { type CallBackProps, STATUS } from "react-joyride";
 import { redirectToSignIn, redirectToGuestSignIn } from "@/lib/auth";
+import { groupRoomSteps } from "@/config/steps.tutorial";
 import { Loader2, Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { AuthRequiredModal } from "./auth-required-modal";
@@ -40,6 +42,9 @@ export default function GroupRoomPage() {
   const [uid, setUid] = useState<string | null>(null);
   const [savedGroups, setSavedGroups] = useState<SavedGroup[]>([]);
   const [loading, setLoading] = useState(true);
+  const [runTutorial, setRunTutorial] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
+  const [isClient, setIsClient] = useState(false);
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enGroup;
   const router = useRouter();
@@ -96,6 +101,37 @@ export default function GroupRoomPage() {
       return () => clearInterval(interval);
     }
   }, [uid]);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // First-time guided tour for the group room (runs once; tracked in localStorage).
+  useEffect(() => {
+    if (!isClient || !username || loading) return;
+    try {
+      const raw = localStorage.getItem("tutorial");
+      const obj = raw ? JSON.parse(raw) : {};
+      if (!obj.groupRoom) {
+        setRunTutorial(true);
+        localStorage.setItem("tutorial", JSON.stringify({ ...obj, groupRoom: true }));
+      }
+    } catch {
+      setRunTutorial(true);
+      localStorage.setItem("tutorial", JSON.stringify({ groupRoom: true }));
+    }
+  }, [isClient, username, loading]);
+
+  const handleJoyrideCallback = (data: CallBackProps) => {
+    const { status, index, type }: any = data;
+    const finished = [STATUS.FINISHED, STATUS.SKIPPED].includes(status);
+    if (finished) {
+      setRunTutorial(false);
+      setStepIndex(0);
+    } else {
+      setStepIndex(index + (type === "step:after" ? 1 : 0));
+    }
+  };
 
   const fetchUserGroups = async () => {
     try {
@@ -189,6 +225,20 @@ export default function GroupRoomPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      {isClient && (
+        <Joyride
+          steps={groupRoomSteps}
+          continuous
+          showSkipButton
+          scrollToFirstStep
+          showProgress
+          run={runTutorial}
+          stepIndex={stepIndex}
+          callback={handleJoyrideCallback}
+          styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
+        />
+      )}
+
       {username && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
@@ -203,7 +253,7 @@ export default function GroupRoomPage() {
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="app-btn-ghost"
+              className="group-create-btn app-btn-ghost"
             >
               <Plus className="h-4 w-4" />
               {t.actions.create}
@@ -211,7 +261,7 @@ export default function GroupRoomPage() {
             <button
               type="button"
               onClick={() => setShowJoinModal(true)}
-              className="app-btn-primary"
+              className="group-join-btn app-btn-primary"
             >
               <UserPlus className="h-4 w-4" />
               {t.actions.join}
@@ -220,7 +270,7 @@ export default function GroupRoomPage() {
         </div>
       )}
 
-      <div>
+      <div className="group-room-list">
         {savedGroups.length > 0 ? (
           <div className="w-full">
             <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">

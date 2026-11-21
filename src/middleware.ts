@@ -42,7 +42,8 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
  * Middleware that validates the session JWT cookie for protected routes.
  *
  * Protected routes: /dashboard/*, /admin/*, /upload, /insights
- * Public routes:    /, /signin, /signup, /api/*, /docs/*, /policy/*, /contact, /testimonials
+ * Public routes:    /, /signin, /signup, /api/*, /blog/*, /docs/*, /policy/*, /contact,
+ *                   /testimonials, and SEO/meta files (/llms.txt, /sitemap.xml, /robots.txt, RSS)
  * Admin routes:     /admin/* requires role === 'admin'
  *
  * When unauthenticated, users are redirected to auth.arkynox.com for sign-in.
@@ -56,13 +57,23 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/_next/image") ||
     pathname.startsWith("/favicon.ico") ||
     pathname.startsWith("/assets") ||
-    /\.(?:png|jpg|jpeg|svg|webp|ico|css|js)$/.test(pathname)
+    // Public static + SEO/meta files (sitemap.xml, robots.txt, llms.txt, rss.xml, manifest …).
+    /\.(?:png|jpg|jpeg|svg|webp|ico|css|js|txt|xml|json|webmanifest|rss)$/.test(pathname)
   ) {
     return NextResponse.next();
   }
 
   // Public routes that never need authentication.
-  const publicPrefixes = ["/signin", "/signup", "/api/auth/callback", "/docs", "/policy", "/contact", "/testimonials"];
+  const publicPrefixes = [
+    "/signin",
+    "/signup",
+    "/api/auth/callback",
+    "/blog",
+    "/docs",
+    "/policy",
+    "/contact",
+    "/testimonials",
+  ];
   if (pathname === "/" || publicPrefixes.some((p) => pathname.startsWith(p))) {
     return NextResponse.next();
   }
