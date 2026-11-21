@@ -7,6 +7,7 @@ import {
   Camera,
   Check,
   Clipboard,
+  ExternalLink,
   KeyRound,
   Loader2,
   MapPin,
@@ -48,6 +49,7 @@ import {
 import type { AppLanguage, PermissionValue } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 import { enSettings, esSettings, hiSettings, ruSettings } from "@/config/text/settings.text";
+import ActiveSessions from "@/components/settings/active-sessions";
 
 const langTextMap = { en: enSettings, es: esSettings, ru: ruSettings, hi: hiSettings } as const;
 
@@ -617,69 +619,30 @@ export default function SettingsPage() {
                   </div>
                 )}
 
-                {/* Token generation — only for username-only users */}
-                {identity?.hasUsername && !identity?.hasGoogleAuth ? (
-                  <div className="space-y-4">
+                {/* Active sessions across devices */}
+                <ActiveSessions />
+
+                {/* Token management — moved to Arkynox Auth */}
+                <div className="rounded-xl border border-line bg-surface/60 p-3">
+                  <div className="flex items-start gap-2.5">
+                    <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
                     <div>
                       <p className="text-xs font-semibold text-ink">{t.devicePairing}</p>
-                      <p className="text-[11px] text-mutedInk">{t.devicePairingDesc}</p>
-                    </div>
-
-                    {/* Create Token button */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTokenName("");
-                        setTokenExpiry("1d");
-                        setShowCreateTokenDialog(true);
-                      }}
-                      className="app-btn-primary !py-2 text-xs"
-                    >
-                      {t.generateToken}
-                    </button>
-
-                    {/* Token table */}
-                    <div className="space-y-2">
-                      {tokensLoading ? (
-                        <div className="flex items-center gap-2 py-4 text-xs text-mutedInk">
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                          Loading tokens...
-                        </div>
-                      ) : tokens.length === 0 ? (
-                        <p className="py-4 text-center text-xs text-mutedInk">{t.tokenTable.noTokens}</p>
-                      ) : (
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead className="text-[11px]">{t.tokenTable.name}</TableHead>
-                              <TableHead className="text-[11px]">{t.tokenTable.expires}</TableHead>
-                              <TableHead className="text-[11px] text-right">{t.tokenTable.actions}</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {tokens.map((token) => (
-                              <TableRow key={token.id}>
-                                <TableCell className="text-xs font-medium">{token.name}</TableCell>
-                                <TableCell className="text-[11px] text-mutedInk">{formatDate(token.expiresAt)}</TableCell>
-                                <TableCell className="text-right">
-                                  <button
-                                    type="button"
-                                    onClick={() => setConfirmDeleteId(token.id)}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2 py-1 text-[10px] font-semibold text-red-600 transition hover:bg-red-50"
-                                    title={t.tokenTable.revoke}
-                                  >
-                                    <Trash2 className="h-3 w-3" />
-                                    {t.tokenTable.revoke}
-                                  </button>
-                                </TableCell>
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      )}
+                      <p className="mt-1 text-[11px] leading-relaxed text-mutedInk">
+                        {t.devicePairingMoved}
+                      </p>
+                      <a
+                        href="https://auth.arkynox.com/account"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-leaf hover:underline"
+                      >
+                        {t.devicePairingLink}
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
                     </div>
                   </div>
-                ) : null}
+                </div>
               </div>
             </section>
           )}
@@ -733,160 +696,6 @@ export default function SettingsPage() {
             </section>
           )}
         </div>
-
-      {/* Confirm Delete Dialog */}
-      <Dialog open={!!confirmDeleteId} onOpenChange={(open) => { if (!open) setConfirmDeleteId(null) }}>
-        <DialogContent className="sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Trash2 className="h-5 w-5 text-red-500" />
-              {t.tokenTable.revoke}
-            </DialogTitle>
-            <DialogDescription>
-              {t.tokenTable.revokeConfirm}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="gap-2">
-            <Button variant="outline" onClick={() => setConfirmDeleteId(null)}>
-              {t.tokenDialog.cancel}
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={async () => {
-                if (!confirmDeleteId) return;
-                await handleDeleteToken(confirmDeleteId);
-                setConfirmDeleteId(null);
-              }}
-              disabled={deletingId !== null}
-            >
-              {deletingId !== null ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : null}
-              {t.tokenTable.revoke}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Create Token Dialog */}
-      <Dialog open={showCreateTokenDialog} onOpenChange={setShowCreateTokenDialog}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-leaf" />
-              {t.generateToken}
-            </DialogTitle>
-            <DialogDescription>
-              {t.devicePairingDesc}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="token-name">{t.tokenNameLabel}</Label>
-              <Input
-                id="token-name"
-                value={tokenName}
-                onChange={(e) => setTokenName(e.target.value)}
-                placeholder={t.tokenNamePlaceholder}
-                autoFocus
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="token-expiry">{t.tokenExpiresIn}</Label>
-              <select
-                id="token-expiry"
-                value={tokenExpiry}
-                onChange={(e) => setTokenExpiry(e.target.value)}
-                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-leaf"
-              >
-                {Object.entries(t.expiresInOptions).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
-                ))}
-              </select>
-            </div>
-
-            <p className="text-[11px] text-amber-700">⚠ {t.tokenWarning}</p>
-          </div>
-
-          <DialogFooter className="gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setShowCreateTokenDialog(false)}
-            >
-              {t.tokenDialog.cancel}
-            </Button>
-            <Button
-              onClick={() => void handleGenerateToken()}
-              disabled={tokenLoading || !tokenName.trim()}
-            >
-              {tokenLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : null}
-              {t.tokenDialog.create}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* One-time token dialog */}
-      <Dialog open={showTokenDialog} onOpenChange={(open) => { if (!open) handleTokenDialogClose() }}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-leaf" />
-              {t.tokenDialog.title}
-            </DialogTitle>
-            <DialogDescription>
-              {t.tokenDialog.description}
-            </DialogDescription>
-          </DialogHeader>
-
-          {generatedToken && (
-            <div className="space-y-3">
-              <div className="rounded-lg bg-cream p-3">
-                <code className="block break-all rounded bg-surface px-3 py-2 font-mono text-xs text-ink select-all">
-                  {generatedToken}
-                </code>
-              </div>
-              <button
-                type="button"
-                onClick={() => void handleCopyToken()}
-                className={cn(
-                  "flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition",
-                  tokenCopied
-                    ? "border-leaf bg-leaf-soft text-leaf"
-                    : "border-line bg-surface text-ink hover:bg-cream"
-                )}
-              >
-                {tokenCopied ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    {t.tokenDialog.copied}
-                  </>
-                ) : (
-                  <>
-                    <Clipboard className="h-4 w-4" />
-                    {t.copyToken}
-                  </>
-                )}
-              </button>
-              <p className="text-[10px] text-amber-700">⚠ {t.tokenWarning}</p>
-            </div>
-          )}
-
-          <DialogFooter>
-            <button
-              type="button"
-              onClick={handleTokenDialogClose}
-              className="app-btn-primary w-full text-xs"
-            >
-              {t.tokenDialog.close}
-            </button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { consumeDeviceToken } from "@/lib/authTokens";
 import { findIdentityById } from "@/lib/userServer";
-import { signSessionToken, setSessionCookie } from "@/auth";
+import { setSessionCookie } from "@/auth";
+import { createSession } from "@/lib/sessions";
+import { getRequestMeta } from "@/lib/requestContext";
 
 /**
  * POST /api/auth/device-token
@@ -31,8 +33,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Account is banned." }, { status: 403 });
     }
 
-    // Sign and set the session cookie.
-    const sessionToken = signSessionToken(user);
+    // Sign and set the session cookie, tracked in the session registry.
+    const meta = await getRequestMeta(request);
+    const sessionToken = await createSession(user, meta);
     await setSessionCookie(sessionToken);
 
     return NextResponse.json({ success: true });

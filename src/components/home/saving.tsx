@@ -20,15 +20,26 @@ export function SavingsCalculator({ text }: { text: HomeSavingText }) {
   });
 
   useEffect(() => {
-    try {
-      const storedLinks = JSON.parse(localStorage.getItem("links") || "[]") as {
-        size?: number;
-        createdOn?: string;
-      }[];
-      const totalSize = storedLinks.reduce((sum, file) => sum + (file.size ?? 0), 0);
-      let monthsUsed = 1;
-      if (storedLinks.length > 0) {
-        const createdDates = storedLinks
+    // Image data lives in the server-side library (synced across devices), not
+    // in localStorage. Fetch it for signed-in visitors; unauthenticated ones
+    // simply keep the default zeros.
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const res = await fetch("/api/library", { cache: "no-store" });
+        if (!res.ok) return; // 401 when not signed in — leave defaults.
+        const data = await res.json();
+        const images = (Array.isArray(data.images) ? data.images : []) as {
+          size?: number;
+          createdOn?: string;
+          deleted?: boolean;
+        }[];
+        const active = images.filter((file) => !file.deleted);
+
+        const totalSize = active.reduce((sum, file) => sum + (file.size ?? 0), 0);
+        let monthsUsed = 1;
+        const createdDates = active
           .map((file) => file.createdOn)
           .filter((date): date is string => Boolean(date))
           .map((date) => new Date(date));
@@ -40,15 +51,21 @@ export function SavingsCalculator({ text }: { text: HomeSavingText }) {
             (now.getMonth() - oldest.getMonth()) +
             1;
         }
+
+        if (cancelled) return;
+        setUserSavingsData({
+          currentStorageUsed: Number((totalSize / (1024 * 1024 * 1024)).toFixed(4)),
+          totalImagesSaved: active.length,
+          monthsUsed,
+        });
+      } catch {
+        // Ignore network/parse failures — defaults remain.
       }
-      setUserSavingsData({
-        currentStorageUsed: Number((totalSize / (1024 * 1024 * 1024)).toFixed(4)),
-        totalImagesSaved: storedLinks.length,
-        monthsUsed,
-      });
-    } catch {
-      // Ignore malformed localStorage.
-    }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const monthlyCost = (provider: { costPerGB: number }, sizeGB: number) =>

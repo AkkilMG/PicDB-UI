@@ -36,6 +36,8 @@ export interface JwtPayload {
   username: string | null;
   usernameNormalized: string | null;
   status: string;
+  /** Session id — ties the JWT to a row in the `sessions` registry. */
+  jti?: string;
   iat: number;
   exp: number;
 }
@@ -66,6 +68,14 @@ export async function auth(): Promise<Session | null> {
   if (!user) return null;
   if (user.status === "banned") return null;
 
+  // Enforce session revocation: a session force-revoked from Settings (here or
+  // on Arkynox Auth) is rejected. Imported lazily to keep the Mongo driver off
+  // the bare token-verify path. Fail-open on unknown/unregistered sessions.
+  if (payload.jti) {
+    const { isSessionRevoked } = await import("@/lib/sessions");
+    if (await isSessionRevoked(payload.jti)) return null;
+  }
+
   return {
     user: {
       id: payload.userId,
@@ -86,7 +96,7 @@ export async function auth(): Promise<Session | null> {
 /**
  * Sign a session JWT and return it.
  */
-export function signSessionToken(user: UserIdentity): string {
+export function signSessionToken(user: UserIdentity, jti?: string): string {
   const payload: Omit<JwtPayload, "iat" | "exp"> = {
     userId: user._id.toString(),
     email: user.email || undefined,
@@ -98,6 +108,7 @@ export function signSessionToken(user: UserIdentity): string {
     username: user.username || null,
     usernameNormalized: user.usernameNormalized || null,
     status: user.status || "active",
+    ...(jti ? { jti } : {}),
   };
 
   return jwt.sign(payload, JWT_SECRET!, { expiresIn: SESSION_MAX_AGE });

@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
 
                     {/* Updated Date */}
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mutedInk mb-8">
-                        Updated November 4, 2026
+                        Updated November 21, 2026
                     </p>
 
                     {/* Body */}
@@ -46,9 +46,10 @@ export default function PrivacyPolicyPage() {
                         "We collect the following information to provide, improve, secure, and enhance our Services. We collect only the minimum data necessary for each purpose (data minimization principle)."
                     ]} details={[
                         { title: "Account Information", body: "When you create an account, we may collect details such as:", points: ["Name", "Email address","Password (encrypted hash — we never store passwords in plain text)"] },
-                        { title: "Uploaded Content (\"Your Images\")", body: "Our Services allow you to upload, store, encrypt, and share images. We process and store this content to:", points: ["Enable seamless access to your images", "Provide encryption and security features", "Generate view and download links", "IMPORTANT: PikDB does not own any uploaded content — we only provide the software platform", "All content ownership remains with the uploader", "We are not responsible for the content uploaded by users"] },
+                        { title: "Uploaded Content (\"Your Images\")", body: "Our Services allow you to upload, store, encrypt, and share images. We process and store this content to:", points: ["Enable seamless access to your images", "Provide encryption and security features", "Generate view and download links", "Image information (such as your image links, titles, folders and storage usage) is stored securely in our database and synchronized across every device where you are signed in — it is no longer kept only in your browser's local storage, so your library stays available and consistent on all your devices", "IMPORTANT: PikDB does not own any uploaded content — we only provide the software platform", "All content ownership remains with the uploader", "We are not responsible for the content uploaded by users"] },
                         { title: "Usage Information", body: "We collect information on how you use our Services, including:", points: ["Image upload/download activity","File size and storage usage","Sharing and encryption preferences","Feature usage patterns"]},
                         { title: "Device & Technical Data", body: "When you access PikDB, we may collect:", points: ["IP address (used for security and rate limiting)", "Browser type and Device type", "Operating system", "Referring web pages", "Cookies and tracking technologies", "Approximate geolocation (country/region level)", "Timestamps of access"] },
+                        { title: "Active Session Data", body: "To secure your account and let you manage where you are signed in, we keep a record of each active session (device or browser) you sign in from. For every session we store:", points: ["IP address and approximate location (city/region/country level)", "Device, browser and operating system type", "The time the session was created and last used", "You can view all of your active sessions and force sign-out (revoke) any device at any time from Settings → Security. A revoked session loses access within about a minute. Signing out of PikDB also signs you out across connected Arkynox apps."] },
                         { title: "Communications & Support", body: "If you contact support, we collect the details of your request and any related correspondence to assist you better."},
                         { title: "Security Data", body: "To protect our platform and users, we may collect security-related information including login attempt logs, failed authentication records, and suspicious activity indicators."}
                     ]} />
@@ -127,6 +128,7 @@ export default function PrivacyPolicyPage() {
                         "<strong>Objection:</strong> Object to processing based on legitimate interests or for direct marketing purposes.",
                         "<strong>Opt-Out:</strong> Unsubscribe from marketing communications at any time.",
                         "<strong>Withdraw Consent:</strong> Withdraw consent for processing activities that require consent.",
+                        "<strong>Manage Active Sessions:</strong> View every device signed in to your account and force sign-out (revoke) any individual device, or all other devices, from Settings → Security.",
                         "<strong>Request Image Removal:</strong> Request account deletion, which removes all associated data unless required by law.",
                         "<strong>Content Issues:</strong> If any uploaded content violates rights or laws, contact us immediately at support@arkynox.com for swift removal.",
                         "<strong>Non-Discrimination:</strong> You will not be discriminated against for exercising your privacy rights."
@@ -248,6 +250,7 @@ export default function PrivacyPolicyPage() {
                         "We retain your data for as long as necessary to provide our Services and comply with legal obligations:"
                     ]} points={[
                         "Your uploaded images and personal data remain stored as long as your account is active.",
+                        "Active session records (IP, device and approximate location) are retained for up to 30 days after a session ends or is revoked, then automatically deleted.",
                         "If you delete an image, we permanently remove it from our active systems within 30 days. Cached copies and backups may take longer to purge.",
                         "If you delete your account, we erase all associated data within 30 days unless required for legal, security, or regulatory purposes.",
                         "Data related to reported content may be retained in limited form for legal compliance and fraud prevention purposes.",

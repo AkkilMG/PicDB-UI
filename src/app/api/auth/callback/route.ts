@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { AUTH_SERVER_URL, AUTH_CLIENT_ID, ADMIN_EMAIL } from "@/config/env.config";
-import { signSessionToken, setSessionCookie } from "@/auth";
+import { setSessionCookie } from "@/auth";
+import { createSession } from "@/lib/sessions";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { normalizeEmail } from "@/lib/identity";
 import { normalizeUsername } from "@/lib/username";
@@ -192,16 +193,19 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    // Capture request metadata once, for both the security log and the session
+    // registry (so a slow geo lookup is not repeated).
+    const meta = await getRequestMeta(request);
+
     // Record security context.
     try {
-      const meta = await getRequestMeta(request);
       await recordSecurityContext(localUser._id, meta);
     } catch (err) {
       console.error("Failed to record security context:", err);
     }
 
-    // Sign and set the local session cookie.
-    const sessionToken = signSessionToken(localUser);
+    // Sign and set the local session cookie, tracked in the session registry.
+    const sessionToken = await createSession(localUser, meta);
     await setSessionCookie(sessionToken);
 
     // Determine where to redirect.

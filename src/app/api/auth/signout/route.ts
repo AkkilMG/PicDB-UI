@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearSession } from "@/auth";
+import { auth, clearSession } from "@/auth";
+import { revokeAllSessions } from "@/lib/sessions";
 
 /**
  * POST /api/auth/signout
@@ -15,6 +16,17 @@ import { clearSession } from "@/auth";
  *   3. Client redirects browser → auth server revokes everything → redirects back
  */
 export async function POST(request: NextRequest) {
+  // Revoke this user's PikDB sessions before clearing the cookie, so a global
+  // sign-out also drops every tracked device from the registry.
+  try {
+    const session = await auth();
+    if (session?.user?.id) {
+      await revokeAllSessions(session.user.id);
+    }
+  } catch {
+    // Non-fatal: still clear the cookie and hand back the auth signout URL.
+  }
+
   await clearSession();
 
   let body: { callbackUrl?: string } = {};

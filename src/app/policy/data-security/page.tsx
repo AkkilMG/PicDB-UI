@@ -30,7 +30,7 @@ export default function DataSecurityPolicyPage() {
 
                     {/* Updated Date */}
                     <p className="text-xs font-semibold uppercase text-mutedInk mb-8">
-                        Updated November 4, 2026
+                        Updated November 21, 2026
                     </p>
 
                     {/* Section 1 */}
@@ -81,9 +81,10 @@ export default function DataSecurityPolicyPage() {
                         ]},
                         { title: "Session Management", body: "User sessions are managed securely:", points: [
                             "Session tokens are generated using cryptographically secure random number generators",
-                            "Sessions expire after a period of inactivity",
-                            "Concurrent sessions can be limited or reviewed by users",
-                            "Session invalidation occurs on password change or account compromise"
+                            "Sessions expire after 7 days and are bound to secure, HTTP-only cookies",
+                            "Every active session is recorded in a server-side registry with its IP address, approximate location, and device so you can review all signed-in devices from Settings → Security",
+                            "You can force sign-out (revoke) any individual device, or all other devices, at any time; a revoked session loses access within about a minute",
+                            "Session invalidation also occurs on password change, global sign-out, or account compromise, and a sign-out propagates across connected Arkynox applications"
                         ]},
                         { title: "Rate Limiting & Brute Force Protection", body: "To prevent unauthorized access attempts:", points: [
                             "Login attempts are rate-limited per IP address and account",
