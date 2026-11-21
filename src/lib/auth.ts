@@ -99,17 +99,17 @@ export function redirectToSignUp(callbackUrl: string = "/dashboard"): void {
 }
 
 /**
- * Redirect to a specific OAuth provider on the auth server.
+ * Start a sign-in / account-link with a specific identity provider (e.g. Google).
+ *
+ * Routes through the local `/signin` page, which builds the full OAuth authorize
+ * request (response_type, scope, redirect_uri) that the auth server expects and
+ * forwards the `provider` hint. Building a bare auth-server URL here (without
+ * response_type/scope) made the server fall back to its generic sign-in screen
+ * instead of starting the chosen provider.
  */
 export function redirectToProvider(provider: string, callbackUrl: string = "/dashboard"): void {
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
-  const url = new URL("/signin", AUTH_SERVER_URL);
-  url.searchParams.set("client_id", AUTH_CLIENT_ID);
-  url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("state", callbackUrl);
-  url.searchParams.set("provider", provider);
-  window.location.href = url.toString();
+  const params = new URLSearchParams({ callbackUrl, provider });
+  window.location.href = `/signin?${params.toString()}`;
 }
 
 /**

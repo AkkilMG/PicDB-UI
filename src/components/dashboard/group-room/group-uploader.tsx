@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
 import { Upload, X, FileImage, Loader2 } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
+import { MAX_IMAGE_SIZE_BYTES } from "@/lib/types"
 
 interface GroupUploaderProps {
   onUpload: (file: File) => Promise<any>
@@ -29,8 +30,9 @@ export function GroupUploader({ data, onUpload, username, onClose }: GroupUpload
     const file = files[0]
     if (!file) return
 
-    // Check file size (60MB limit)
-    if (file.size > 60 * 1024 * 1024) {
+    // Check per-file size against the shared max (the cumulative group quota
+    // is enforced server-side and surfaced via GROUP_QUOTA_EXCEEDED).
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
       toast({
         title: data.extra.groupUploader.fileTooLarge,
         description: data.extra.groupUploader.fileTooLargeDesc,

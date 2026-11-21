@@ -13,11 +13,8 @@ import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
 export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity();
-    if (!identity) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to join groups." }, { status: 401 });
-    }
-    if (!identity.authenticated) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to join groups." }, { status: 401 });
+    if (!identity || !identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Please log in or continue as guest to join group rooms." }, { status: 401 });
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 });

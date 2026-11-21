@@ -23,6 +23,7 @@ function RedirectToAuth() {
     "/dashboard";
   const guest = searchParams.get("guest");
   const legacyId = searchParams.get("legacy_id");
+  const provider = searchParams.get("provider");
 
   useEffect(() => {
     const origin = window.location.origin;
@@ -36,8 +37,11 @@ function RedirectToAuth() {
     // unverified legacy id hint used to disambiguate duplicate old usernames.
     if (guest === "1") url.searchParams.set("guest", "1");
     if (legacyId) url.searchParams.set("legacy_id", legacyId);
+    // Pre-select an identity provider (e.g. Google) so "Connect Google" starts
+    // that provider directly instead of landing on the generic sign-in screen.
+    if (provider) url.searchParams.set("provider", provider);
     window.location.replace(url.toString());
-  }, [callbackUrl, guest, legacyId]);
+  }, [callbackUrl, guest, legacyId, provider]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-cream">

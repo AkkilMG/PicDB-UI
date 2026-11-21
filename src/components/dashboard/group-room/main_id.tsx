@@ -37,7 +37,10 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   useEffect(() => {
     if (identityLoading) return
 
-    // Tiered gate: redirect unauthenticated/guest users to group-room (which shows AuthRequiredModal)
+    // Tiered gate: redirect visitors who have not completed a login to group-room
+    // (which shows AuthRequiredModal). A real Arkynox guest login is
+    // `authenticated:true` (accountType "guest") and passes — group rooms require
+    // at least a guest login, not a full account.
     if (!identity || !identity.authenticated) {
       router.push("/dashboard/group-room")
       return

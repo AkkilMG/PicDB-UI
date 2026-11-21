@@ -86,6 +86,14 @@ export default function UploadPage() {
                             resolve({ success: false });
                             return;
                         }
+                        // Not logged in yet (no identity / no username). Uploading is
+                        // free but needs at least a guest login — send them to sign in
+                        // rather than dead-ending on an alert.
+                        if (xhr.status === 401 || xhr.status === 409) {
+                            window.location.href = "/signin?callbackUrl=/upload";
+                            resolve({ success: false });
+                            return;
+                        }
                         if (response['success'] === true) {
                             const newEntry = {
                                 id: response['id'],

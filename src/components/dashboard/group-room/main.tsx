@@ -55,7 +55,9 @@ export default function GroupRoomPage() {
     if (identityLoading) return;
 
     if (!identity || !identity.authenticated) {
-      // No identity or guest → must authenticate
+      // No identity, or an unverified legacy guest → must complete a login.
+      // A real Arkynox guest login is `authenticated:true` (accountType "guest")
+      // and passes this gate — a guest login is enough, a full account is not required.
       setShowAuthRequired(true);
       setShowCompleteProfile(false);
       setShowGroupBlocked(false);

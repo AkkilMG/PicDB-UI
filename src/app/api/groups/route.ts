@@ -41,10 +41,7 @@ async function generateUniqueGroupCode(): Promise<string> {
 export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
-    if (!identity) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!identity.authenticated) {
+    if (!identity || !identity.authenticated) {
       return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
@@ -106,10 +103,7 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
-    if (!identity) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!identity.authenticated) {
+    if (!identity || !identity.authenticated) {
       return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
@@ -162,10 +156,7 @@ export async function PUT(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
-    if (!identity) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!identity.authenticated) {
+    if (!identity || !identity.authenticated) {
       return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {

@@ -41,12 +41,19 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
 /**
  * Middleware that validates the session JWT cookie for protected routes.
  *
- * Protected routes: /dashboard/*, /admin/*, /upload, /insights
- * Public routes:    /, /signin, /signup, /api/*, /blog/*, /docs/*, /policy/*, /contact,
- *                   /testimonials, and SEO/meta files (/llms.txt, /sitemap.xml, /robots.txt, RSS)
- * Admin routes:     /admin/* requires role === 'admin'
+ * Protected routes:     /admin/*, /insights (hard redirect to auth when no session)
+ * Client-gated routes:  /upload, /dashboard/* — these render for everyone and
+ *                       gate in-app (AuthRequiredModal / quota gate) and server-side
+ *                       (every /api/* handler re-checks identity and returns 401/403).
+ *                       `/upload` is free with no sign-up; group rooms and folders
+ *                       prompt for at least a guest login from inside the page.
+ * Public routes:        /, /signin, /signup, /api/*, /blog/*, /docs/*, /policy/*, /contact,
+ *                       /testimonials, and SEO/meta files (/llms.txt, /sitemap.xml, /robots.txt, RSS)
+ * Admin routes:         /admin/* requires role === 'admin'
  *
- * When unauthenticated, users are redirected to auth.arkynox.com for sign-in.
+ * When unauthenticated on a hard-protected route, users are redirected to
+ * auth.arkynox.com for sign-in. Client-gated routes are never redirected here —
+ * a hard redirect would stop their in-app login prompts from ever rendering.
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -75,6 +82,14 @@ export function middleware(request: NextRequest) {
     "/testimonials",
   ];
   if (pathname === "/" || publicPrefixes.some((p) => pathname.startsWith(p))) {
+    return NextResponse.next();
+  }
+
+  // Client-gated app routes: render for everyone and let the page + API layer
+  // enforce identity. Redirecting these to the external auth platform would
+  // skip the in-app guest-login / auth-required prompts and break free upload.
+  const clientGatedPrefixes = ["/upload", "/dashboard"];
+  if (clientGatedPrefixes.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     return NextResponse.next();
   }
 

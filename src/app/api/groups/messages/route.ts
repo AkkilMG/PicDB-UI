@@ -6,17 +6,15 @@ import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identit
 import { enforceIdentity } from "@/lib/enforcement"
 import { getIdentityUsage, releaseGroupUpload, reserveGroupUpload } from "@/lib/userServer"
 import { groupStorageLimitFor } from "@/lib/quotas"
+import { MAX_IMAGE_SIZE_BYTES } from "@/lib/types"
 
 export async function POST(request: NextRequest) {
   let reservation: { userId: string; size: number } | null = null;
 
   try {
     const identity = await resolveIdentity()
-    if (!identity) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to upload." }, { status: 401 })
-    }
-    if (!identity.authenticated) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in to upload." }, { status: 401 })
+    if (!identity || !identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Please log in or continue as guest to share in group rooms." }, { status: 401 })
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
@@ -39,8 +37,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "File, code and groupId are required" }, { status: 400 })
     }
 
-    const limitBytes = groupStorageLimitFor(identity.accountType)
     const fileSize = typeof file.size === "number" ? file.size : 0
+    if (fileSize <= 0) {
+      return NextResponse.json({ success: false, error: "File is empty" }, { status: 400 })
+    }
+    if (fileSize > MAX_IMAGE_SIZE_BYTES) {
+      return NextResponse.json({ success: false, error: "File exceeds the 65 MB per-file limit" }, { status: 413 })
+    }
+
+    const limitBytes = groupStorageLimitFor(identity.accountType)
     if (limitBytes !== null && fileSize > 0) {
       const reserved = await reserveGroupUpload(identity.user._id, fileSize, limitBytes)
       if (!reserved) {
@@ -48,7 +53,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: `Group upload limit reached. Guest group limit is ${Math.round((limitBytes / (1024 * 1024))) } MB.`,
+            error: `Group upload limit reached (${Math.round((limitBytes / (1024 * 1024)))} MB for guests). Sign in with a full account for unlimited group sharing.`,
             code: "GROUP_QUOTA_EXCEEDED",
             identity: buildPublicIdentity(identity, usage),
           },

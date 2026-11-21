@@ -187,7 +187,7 @@ export const enGroup = {
         },
         authRequired: {
             title: "Sign in or continue as guest",
-            description: "Group Room requires an Arkynox account. Sign in with your credentials or continue as a guest with your PikDB username.",
+            description: "Group rooms need at least a guest login. Continue as a guest with just a PikDB username (50 MB shared), or sign in with a full account for unlimited sharing.",
             authButton: "Continue with Authentication",
             guestButton: "Continue with Guest",
             redirecting: "Redirecting...",
@@ -467,7 +467,7 @@ export const esGroup = {
         },
         authRequired: {
             title: "Inicia sesión o continúa como invitado",
-            description: "La Sala de Grupo requiere una cuenta de Arkynox. Inicia sesión con tus credenciales o continúa como invitado con tu nombre de usuario de PikDB.",
+            description: "Las salas de grupo requieren al menos un inicio de sesión de invitado. Continúa como invitado con solo un nombre de usuario de PikDB (50 MB compartidos) o inicia sesión con una cuenta completa para compartir sin límites.",
             authButton: "Continuar con Autenticación",
             guestButton: "Continuar como Invitado",
             redirecting: "Redirigiendo...",
@@ -747,7 +747,7 @@ export const ruGroup = {
         },
         authRequired: {
             title: "Войдите или продолжите как гость",
-            description: "Комната группы требует учётную запись Arkynox. Войдите с вашими учётными данными или продолжите как гость с вашим именем пользователя PikDB.",
+            description: "Для комнат группы нужен хотя бы гостевой вход. Продолжите как гость, указав только имя пользователя PikDB (50 МБ общего доступа), или войдите в полную учётную запись для безлимитного обмена.",
             authButton: "Продолжить с Аутентификацией",
             guestButton: "Продолжить как Гость",
             redirecting: "Перенаправление...",
@@ -1027,7 +1027,7 @@ export const hiGroup = {
         },
         authRequired: {
             title: "साइन इन करें या अतिथि के रूप में जारी रखें",
-            description: "ग्रुप रूम के लिए Arkynox खाता आवश्यक है। अपने क्रेडेंशियल्स से साइन इन करें या अपने PikDB उपयोगकर्ता नाम के साथ अतिथि के रूप में जारी रखें।",
+            description: "ग्रुप रूम के लिए कम से कम एक अतिथि लॉगिन आवश्यक है। केवल एक PikDB उपयोगकर्ता नाम के साथ अतिथि के रूप में जारी रखें (50 MB साझा), या असीमित साझाकरण के लिए पूर्ण खाते से साइन इन करें।",
             authButton: "प्रमाणीकरण के साथ जारी रखें",
             guestButton: "अतिथि के रूप में जारी रखें",
             redirecting: "रीडायरेक्ट हो रहा है...",

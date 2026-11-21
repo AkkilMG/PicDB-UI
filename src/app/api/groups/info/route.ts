@@ -5,11 +5,8 @@ import { resolveIdentity, hasUsername } from "@/lib/identityServer";
 export async function GET(request: NextRequest) {
   try {
     const identity = await resolveIdentity();
-    if (!identity) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 });
-    }
-    if (!identity.authenticated) {
-      return NextResponse.json({ success: false, error: "Authentication required. Please sign in first." }, { status: 401 });
+    if (!identity || !identity.authenticated) {
+      return NextResponse.json({ success: false, error: "Please log in or continue as guest to use group rooms." }, { status: 401 });
     }
     if (!hasUsername(identity.user)) {
       return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 });

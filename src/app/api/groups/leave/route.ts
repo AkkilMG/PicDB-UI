@@ -6,13 +6,7 @@ import { resolveIdentity } from "@/lib/identityServer"
 export async function POST(request: NextRequest) {
   try {
     const identity = await resolveIdentity()
-    if (!identity) {
-      return NextResponse.json(
-        { success: false, error: "Authentication required. Please sign in to leave groups." },
-        { status: 401 }
-      )
-    }
-    if (!identity.authenticated) {
+    if (!identity || !identity.authenticated) {
       return NextResponse.json(
         { success: false, error: "Authentication required. Please sign in to leave groups." },
         { status: 401 }

@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: `Storage limit reached (${Math.round(limitBytes / (1024 * 1024))} MB). Sign in for unlimited storage.`,
+          error: `Storage limit reached (${Math.round(limitBytes / (1024 * 1024))} MB). Sign in with a full account (Google, GitHub, Zoho or email) for unlimited storage.`,
           code: "UPLOAD_QUOTA_EXCEEDED",
         },
         { status: 403 }

@@ -99,7 +99,7 @@ export function AuthRequiredModal({
         </div>
 
         <p className="text-center text-[11px] text-mutedInk pt-1">
-          Group Room requires an Arkynox account.{" "}
+          A guest login is enough to use group rooms.{" "}
           <button
             type="button"
             onClick={onClose}
