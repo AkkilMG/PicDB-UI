@@ -25,8 +25,8 @@ import {
   TrendingUp,
   Activity,
   Calendar,
-  Loader2,
 } from "lucide-react"
+import { AnalyticsSkeleton } from "@/components/ui/shimmer"
 import { useLanguage } from "@/contexts/language-context"
 import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text"
 
@@ -114,14 +114,7 @@ export default function AnalysisMain() {
   }
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-          <p className="text-ink-soft">{t.analysis.loading}</p>
-        </div>
-      </div>
-    )
+    return <AnalyticsSkeleton />
   }
 
   if (error) {

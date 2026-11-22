@@ -7,6 +7,7 @@ import { GroupDashboard } from "./group-dashboard"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 import { useLanguage } from "@/contexts/language-context"
 import { useIdentity } from "@/components/identity/identity-provider"
+import { GroupChatSkeleton } from "@/components/ui/shimmer"
 
 const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
 
@@ -163,14 +164,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <div className="w-full max-w-sm text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-line border-t-leaf"></div>
-          <p className="mt-4 text-sm text-mutedInk">{t.dashboard.loadingGroup}</p>
-        </div>
-      </div>
-    )
+    return <GroupChatSkeleton />
   }
 
   if (error) {

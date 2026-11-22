@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import Joyride, { type CallBackProps, STATUS } from "react-joyride";
 import { redirectToSignIn, redirectToGuestSignIn } from "@/lib/auth";
 import { groupRoomSteps } from "@/config/steps.tutorial";
-import { Loader2, Plus, UserPlus, Users } from "lucide-react";
+import { Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
+import { GroupCardsSkeleton } from "@/components/ui/shimmer";
 import { AuthRequiredModal } from "./auth-required-modal";
 import { CompleteProfileModal } from "./complete-profile-modal";
 import { GroupBlockedModal } from "./group-blocked-modal";
@@ -216,11 +217,8 @@ export default function GroupRoomPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <div className="text-center">
-          <Loader2 className="mx-auto h-7 w-7 animate-spin text-leaf" />
-          <p className="mt-4 text-sm text-mutedInk">{t.main.loading}</p>
-        </div>
+      <div className="flex flex-col gap-6">
+        <GroupCardsSkeleton />
       </div>
     );
   }

@@ -18,6 +18,7 @@ import {
 } from "recharts";
 import Footer from "@/components/main/footer";
 import Header from "@/components/main/header";
+import { AnalyticsSkeleton } from "@/components/ui/shimmer";
 import {
   FolderIcon,
   UsersIcon,
@@ -118,15 +119,7 @@ export default function Insights() {
     return (
       <div className="min-h-screen bg-cream p-6">
         <div className="max-w-7xl mx-auto">
-          <div className="animate-pulse">
-            <div className="h-8 bg-line rounded w-48 mb-6"></div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-32 bg-line rounded-lg"></div>
-              ))}
-            </div>
-            <div className="h-96 bg-line rounded-lg"></div>
-          </div>
+          <AnalyticsSkeleton />
         </div>
       </div>
     );

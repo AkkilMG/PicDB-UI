@@ -17,6 +17,7 @@ export interface PublicIdentity {
   authenticated: boolean;
   hasUsername: boolean;
   hasGoogleAuth: boolean;
+  connectedProviders: string[];
   status: string;
   restrictions: {
     uploadBlocked: boolean;

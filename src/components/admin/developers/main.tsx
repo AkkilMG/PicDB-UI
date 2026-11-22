@@ -15,6 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import { Code2, Github, Loader2, Mail, RefreshCw, Users } from "lucide-react";
+import { TableSkeleton } from "@/components/ui/shimmer";
 import { useLanguage } from "@/contexts/language-context";
 import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text";
 
@@ -135,10 +136,7 @@ export default function DevelopersMain() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex items-center justify-center py-12 text-mutedInk">
-              <Loader2 className="h-6 w-6 animate-spin mr-2" />
-              {t.developers.loading}
-            </div>
+            <TableSkeleton />
           ) : developers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <div className="w-12 h-12 rounded-full bg-cream flex items-center justify-center mb-3">

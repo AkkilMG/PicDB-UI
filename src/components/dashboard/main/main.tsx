@@ -27,6 +27,7 @@ import QuotaBanner from "../quota-banner";
 import MoveImageDialog from "../folder/move-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { FolderGridSkeleton, LibraryGridSkeleton } from "@/components/ui/shimmer";
 import {
   Dialog,
   DialogContent,
@@ -579,16 +580,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         </div>
 
         {foldersLoading ? (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <div
-                key={index}
-                className="relative h-36 overflow-hidden rounded-2xl border border-line bg-surface"
-              >
-                <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-cream to-transparent" />
-              </div>
-            ))}
-          </div>
+          <FolderGridSkeleton />
         ) : visibleFolders.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {visibleFolders.map((folder, index) => (
@@ -655,10 +647,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
       </section>
 
       {loading ? (
-        <div className="app-card flex items-center justify-center gap-2 py-16 text-sm text-mutedInk">
-          <Loader2 className="h-5 w-5 animate-spin" />
-          {data.main.loadingLibrary}
-        </div>
+        <LibraryGridSkeleton />
       ) : (
         <MainDashboardList
           setStepIndex={setStepIndex}

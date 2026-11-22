@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/hooks/use-toast"
 import { Check, Eye, EyeOff, Loader2, RefreshCw, Search, Star, Trash2, X } from "lucide-react"
+import { TableSkeleton } from "@/components/ui/shimmer"
 import { useLanguage } from "@/contexts/language-context"
 import { enAdmin, esAdmin, ruAdmin, hiAdmin } from "@/config/text/admin.text"
 
@@ -218,10 +219,7 @@ export default function AdminTestimonials() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin" />
-          <span className="ml-2">{t.testimonials.loading}</span>
-        </div>
+        <TableSkeleton rows={5} />
       </div>
     )
   }

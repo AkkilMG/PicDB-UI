@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { redirectToProvider } from "@/lib/auth";
+import { redirectToProvider, redirectToSignIn, redirectToSignUp } from "@/lib/auth";
 import {
   Bell,
   Camera,
@@ -10,6 +10,7 @@ import {
   ExternalLink,
   KeyRound,
   Loader2,
+  Mail,
   MapPin,
   Mic,
   Monitor,
@@ -22,6 +23,9 @@ import {
   User,
   X,
 } from "lucide-react";
+import type { IconType } from "react-icons";
+import { SiGithub, SiGoogle, SiZoho } from "react-icons/si";
+import { providerLabel, type OAuthProvider } from "@/lib/identity";
 import { useSettings } from "@/contexts/settings-context";
 import { useNotifications } from "@/components/notifications/notification-provider";
 import { useLanguage } from "@/contexts/language-context";
@@ -68,6 +72,16 @@ const PERMISSION_ITEMS = [
 ] as const;
 
 type PermissionKey = (typeof PERMISSION_ITEMS)[number]["key"];
+
+/** Brand icon + accent colour for each OAuth provider offered by Arkynox Auth. */
+const PROVIDER_META: Record<OAuthProvider, { icon: IconType; color: string }> = {
+  google: { icon: SiGoogle, color: "#EA4335" },
+  zoho: { icon: SiZoho, color: "#E42527" },
+  github: { icon: SiGithub, color: "#181717" },
+};
+
+/** Display order in the Security tab. */
+const PROVIDER_ORDER: OAuthProvider[] = ["google", "zoho", "github"];
 
 const STATUS_STYLES: Record<PermissionValue, string> = {
   granted: "bg-leaf-soft text-leaf",
@@ -322,9 +336,9 @@ export default function SettingsPage() {
     }
   };
 
-  const handleConnectGoogle = async () => {
+  const handleConnectProvider = (provider: OAuthProvider) => {
     setMessage(null);
-    redirectToProvider("google", "/dashboard/settings");
+    redirectToProvider(provider, "/dashboard/settings");
   };
 
   const tabKeys: SettingsTab[] = ["profile", "appearance", "notifications", "security", "permissions"];
@@ -594,27 +608,146 @@ export default function SettingsPage() {
               <p className="mt-1 text-[11px] text-mutedInk">{t.securityDescription}</p>
 
               <div className="mt-4 space-y-5">
-                {/* Google Auth */}
-                {!identity?.hasGoogleAuth ? (
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
-                    <div>
-                      <p className="text-xs font-semibold text-ink">{t.connectGoogle}</p>
-                      <p className="text-[11px] text-mutedInk">{t.connectGoogleDesc}</p>
+                {/* Arkynox Auth — connect with Google, Zoho or GitHub */}
+                <div className="space-y-2">
+                  <div>
+                    <p className="text-xs font-semibold text-ink">{t.linkedAccounts}</p>
+                    <p className="text-[11px] text-mutedInk">{t.linkedAccountsDesc}</p>
+                  </div>
+                  <div className="space-y-2">
+                    {/* Email & password */}
+                    {identity?.email ? (
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Mail className="h-4 w-4 shrink-0 text-leaf" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-ink">{t.emailPassword}</p>
+                            <p className="truncate text-[11px] text-mutedInk">
+                              {t.emailPasswordSetDesc.replace("{email}", identity?.email ?? "")}
+                            </p>
+                          </div>
+                        </div>
+                        <a
+                          href="https://auth.arkynox.com/account"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-cream"
+                        >
+                          {t.manageAuth}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    ) : (
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-line p-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Mail className="h-4 w-4 shrink-0 text-leaf" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-ink">{t.emailPassword}</p>
+                            <p className="text-[11px] text-mutedInk">{t.emailPasswordUnsetDesc}</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => redirectToSignIn("/dashboard/settings")}
+                          className="shrink-0 rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-leaf/90"
+                        >
+                          {t.setUpAuth}
+                        </button>
+                      </div>
+                    )}
+
+                    {PROVIDER_ORDER.map((provider) => {
+                      const meta = PROVIDER_META[provider];
+                      const ProviderIcon = meta.icon;
+                      const label = providerLabel(provider);
+                      const connected = identity?.connectedProviders?.includes(provider) ?? false;
+                      return connected ? (
+                        <div
+                          key={provider}
+                          className="flex items-center gap-3 rounded-xl border border-leaf/30 bg-leaf-soft p-3"
+                        >
+                          <ProviderIcon className="h-4 w-4 shrink-0" style={{ color: meta.color }} />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-ink">
+                              {t.providerConnected.replace("{provider}", label)}
+                            </p>
+                            <p className="text-[11px] text-mutedInk">
+                              {t.providerConnectedDesc.replace("{provider}", label)}
+                            </p>
+                          </div>
+                          <Check className="ml-auto h-4 w-4 shrink-0 text-leaf" />
+                        </div>
+                      ) : (
+                        <div
+                          key={provider}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-line p-3"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <ProviderIcon className="h-4 w-4 shrink-0" style={{ color: meta.color }} />
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-ink">
+                                {t.connectProvider.replace("{provider}", label)}
+                              </p>
+                              <p className="text-[11px] text-mutedInk">
+                                {t.connectProviderDesc.replace("{provider}", label)}
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleConnectProvider(provider)}
+                            className="shrink-0 rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-leaf/90"
+                          >
+                            {t.connectProvider.replace("{provider}", label)}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Account type & guest limitations */}
+                {identity?.accountType === "guest" ? (
+                  <div className="rounded-xl border border-amberAccent/40 bg-amberAccent/10 p-3">
+                    <div className="flex items-start gap-2.5">
+                      <User className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-ink">{t.guestAccount}</p>
+                        <p className="mt-0.5 text-[11px] text-mutedInk">{t.guestAccountDesc}</p>
+                        <ul className="mt-2 space-y-1.5">
+                          {[
+                            t.guestLimitStorage,
+                            t.guestLimitGroup,
+                            t.guestLimitFolders,
+                            t.guestLimitRecovery,
+                          ].map((item, index) => (
+                            <li
+                              key={index}
+                              className="flex items-start gap-2 text-[11px] text-ink-soft"
+                            >
+                              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-amberAccent" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <button
+                          type="button"
+                          onClick={() => redirectToSignUp("/dashboard/settings")}
+                          className="mt-3 rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-leaf/90"
+                        >
+                          {t.guestUpgradeCta}
+                        </button>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void handleConnectGoogle()}
-                      className="rounded-lg bg-leaf px-3 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-leaf/90"
-                    >
-                      {t.connectGoogle}
-                    </button>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-3 rounded-xl border border-leaf/30 bg-leaf-soft p-3">
-                    <Check className="h-4 w-4 text-leaf" />
-                    <div>
-                      <p className="text-xs font-semibold text-ink">{t.googleConnected}</p>
-                      <p className="text-[11px] text-mutedInk">{t.googleConnectedDesc}</p>
+                  <div className="rounded-xl border border-leaf/30 bg-leaf-soft p-3">
+                    <div className="flex items-start gap-2.5">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-ink">{t.fullAccount}</p>
+                        <p className="mt-0.5 text-[11px] text-mutedInk">{t.fullAccountDesc}</p>
+                      </div>
                     </div>
                   </div>
                 )}

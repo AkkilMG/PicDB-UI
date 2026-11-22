@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { normalizeEmail } from "@/lib/identity";
+import { normalizeEmail, OAUTH_PROVIDERS } from "@/lib/identity";
 import { getMongoClient } from "@/lib/mongoConnect";
 import { readGuestSession } from "@/lib/guestSession";
 import { storageLimitFor, groupStorageLimitFor } from "@/lib/quotas";
@@ -21,6 +21,8 @@ export interface PublicIdentity {
   authenticated: boolean;
   hasUsername: boolean;
   hasGoogleAuth: boolean;
+  /** OAuth providers linked to this account via Arkynox Auth (google, github, zoho). */
+  connectedProviders: string[];
   status: string;
   restrictions: {
     uploadBlocked: boolean;
@@ -126,6 +128,7 @@ export function buildPublicIdentity(
     authenticated: identity.authenticated,
     hasUsername: hasUsername(user),
     hasGoogleAuth: !!user.providers?.google,
+    connectedProviders: OAUTH_PROVIDERS.filter((provider) => !!user.providers?.[provider]),
     status: user.status || "active",
     restrictions: {
       uploadBlocked: user.restrictions?.uploadBlocked === true,

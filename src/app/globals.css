@@ -568,6 +568,45 @@ details[open] .pk-plus {
   }
 }
 
+/* Shimmer skeleton placeholder — theme-aware, used by the <Shimmer /> primitive.
+   The base block reads as a soft placeholder and a lighter gradient sweeps
+   across it. Colours are driven by the app palette so it works in light and
+   dark mode without per-element overrides. */
+.app-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--app-line) / 0.65);
+}
+
+.app-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--app-surface) / 0.85),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+.dark .app-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--app-muted) / 0.22),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shimmer::after {
+    animation: none;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

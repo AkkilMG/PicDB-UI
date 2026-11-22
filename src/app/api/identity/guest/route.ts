@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
         authenticated: false,
         hasUsername: true,
         hasGoogleAuth: false,
+        connectedProviders: [],
         status: guest.status || "active",
         restrictions: { uploadBlocked: false, groupBlocked: false },
         warnings: 0,
