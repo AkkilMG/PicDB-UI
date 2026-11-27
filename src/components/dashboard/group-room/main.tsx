@@ -8,6 +8,7 @@ import { groupRoomSteps } from "@/config/steps.tutorial";
 import { Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { GroupCardsSkeleton } from "@/components/ui/shimmer";
+import { TutorialLauncher } from "@/components/common/tutorial-launcher";
 import { AuthRequiredModal } from "./auth-required-modal";
 import { CompleteProfileModal } from "./complete-profile-modal";
 import { GroupBlockedModal } from "./group-blocked-modal";
@@ -107,13 +108,6 @@ export default function GroupRoomPage() {
 
   useEffect(() => {
     setIsClient(true);
-    // Let the chatbot's "Start tutorial" button re-launch this tour on demand.
-    const handleStart = () => {
-      setStepIndex(0);
-      setRunTutorial(true);
-    };
-    window.addEventListener("pikdb:start-tutorial", handleStart);
-    return () => window.removeEventListener("pikdb:start-tutorial", handleStart);
   }, []);
 
   // First-time guided tour for the group room (runs once; tracked in localStorage).
@@ -245,6 +239,14 @@ export default function GroupRoomPage() {
           styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
         />
       )}
+
+      <TutorialLauncher
+        pageKey="groupRoom"
+        onStart={() => {
+          setStepIndex(0);
+          setRunTutorial(true);
+        }}
+      />
 
       {username && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

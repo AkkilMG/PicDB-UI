@@ -17,7 +17,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Joyride, { CallBackProps, STATUS } from "react-joyride";
-import { FaLightbulb } from "react-icons/fa6";
+import { TutorialLauncher } from "@/components/common/tutorial-launcher";
 
 import MainDashboardList from "./list";
 import StorageDrawer from "./storage-drawer";
@@ -117,7 +117,6 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
   const [runTutorial, setRunTutorial] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
-  const [tutorialOpen, setTutorialOpen] = useState(true);
 
   const fv = data.folderView;
   const isRoot = currentPath === ROOT_FOLDER;
@@ -144,22 +143,6 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
       );
     }
-
-    // Allow the chatbot's "Start tutorial" button to launch the tour on demand.
-    const handleStart = () => {
-      setStepIndex(0);
-      setRunTutorial(true);
-    };
-    window.addEventListener("pikdb:start-tutorial", handleStart);
-    try {
-      if (sessionStorage.getItem("pikdb:autostart-tutorial")) {
-        sessionStorage.removeItem("pikdb:autostart-tutorial");
-        handleStart();
-      }
-    } catch {
-      /* ignore */
-    }
-    return () => window.removeEventListener("pikdb:start-tutorial", handleStart);
   }, []);
 
   const loadFolders = useCallback(async () => {
@@ -452,13 +435,6 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
     }
   }, []);
 
-  useEffect(() => {
-    if (tutorialOpen) {
-      const timer = setTimeout(() => setTutorialOpen(false), 10000);
-      return () => clearTimeout(timer);
-    }
-  }, [tutorialOpen]);
-
   return (
     <>
       {isClient && (
@@ -475,32 +451,14 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         />
       )}
 
-      {!tutorialOpen && (
-        <div
-          className="group fixed -ml-2 bottom-6 left-2 z-40 cursor-pointer sm:bottom-6 sm:left-2"
-          onClick={() => setTutorialOpen(true)}
-        >
-          <div className="flex h-16 w-7 items-center justify-center rounded-r-full bg-amberAccent shadow-lg transition-colors hover:bg-amberAccent/90">
-            <FaLightbulb className="h-5 w-5 pr-1 text-white group-hover:animate-pulse" />
-          </div>
-        </div>
-      )}
-
-      <div
-        className={`fixed bottom-6 z-40 transition-all duration-500 ease-in-out ${
-          tutorialOpen ? "left-6 sm:left-10" : "-left-full"
-        }`}
-      >
-        <button
-          className="flex items-center rounded-full bg-amberAccent px-4 py-4 text-[#141414] shadow-xl shadow-amberAccent/40 transition-colors hover:bg-amberAccent/90"
-          onClick={() => setRunTutorial(true)}
-        >
-          <FaLightbulb className="inline-block h-5 w-5" />
-          <span className="ml-2 hidden whitespace-nowrap font-semibold transition-opacity duration-200 sm:block">
-            {data.main.tutorial}
-          </span>
-        </button>
-      </div>
+      <TutorialLauncher
+        pageKey="dashboard"
+        label={data.main.tutorial}
+        onStart={() => {
+          setStepIndex(0);
+          setRunTutorial(true);
+        }}
+      />
 
       {id && !close && (
         isMobile ? (

@@ -5,7 +5,7 @@ import Message from "../pop/message";
 import DropUpload from "./drop_upload";
 import Joyride, { type CallBackProps, STATUS } from "react-joyride";
 import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
-import { FaLightbulb } from "react-icons/fa6";
+import { TutorialLauncher } from "@/components/common/tutorial-launcher";
 import { uploadSteps } from "@/config/steps.tutorial";
 import Link from "next/link";
 import { Check, CloudUpload, Loader2, Lock, X } from "lucide-react";
@@ -58,7 +58,6 @@ export default function Upload({
   const [runTutorial, setRunTutorial] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
-  const [drawerOpen, setDrawerOpen] = useState(true);
 
   useEffect(() => {
     setIsClient(true);
@@ -83,14 +82,6 @@ export default function Upload({
         JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
       );
     }
-
-    // Let the chatbot's "Start tutorial" button re-launch this tour on demand.
-    const handleStart = () => {
-      setStepIndex(0);
-      setRunTutorial(true);
-    };
-    window.addEventListener("pikdb:start-tutorial", handleStart);
-    return () => window.removeEventListener("pikdb:start-tutorial", handleStart);
   }, []);
 
   const formatFileSize = (size: number) => {
@@ -190,13 +181,6 @@ export default function Upload({
     }
   };
 
-  useEffect(() => {
-    if (drawerOpen) {
-      const timer = setTimeout(() => setDrawerOpen(false), 10000);
-      return () => clearTimeout(timer);
-    }
-  }, [drawerOpen]);
-
   const cancelUpload = (fileId: string) => {
     setQueuedFiles((prev) => {
       const updatedFiles = prev.map((file) => {
@@ -229,32 +213,13 @@ export default function Upload({
         />
       )}
 
-      {!drawerOpen && (
-        <div
-          className="group fixed bottom-6 left-2 z-40 -ml-2 cursor-pointer sm:left-2"
-          onClick={() => setDrawerOpen(true)}
-        >
-          <div className="flex h-16 w-7 items-center justify-center rounded-r-full bg-amberAccent text-[#141414] shadow-lg transition-colors hover:bg-amberAccent/80">
-            <FaLightbulb className="h-5 w-5 pr-1 group-hover:animate-pulse" />
-          </div>
-        </div>
-      )}
-
-      <div
-        className={`fixed bottom-6 z-40 transition-all duration-500 ease-in-out ${
-          drawerOpen ? "left-6 sm:left-10" : "-left-full"
-        }`}
-      >
-        <button
-          className="group flex items-center rounded-full border border-amberAccent bg-amberAccent px-4 py-4 text-[#141414] shadow-xl shadow-amberAccent/30"
-          onClick={() => setRunTutorial(true)}
-        >
-          <FaLightbulb className="h-5 w-5" />
-          <span className="ml-2 hidden whitespace-nowrap font-semibold sm:block">
-            Tutorial
-          </span>
-        </button>
-      </div>
+      <TutorialLauncher
+        pageKey="upload"
+        onStart={() => {
+          setStepIndex(0);
+          setRunTutorial(true);
+        }}
+      />
 
       <DropUpload uploadFile={handleFileChange} />
       {success && <Message message="Successfully uploaded the image." color={1} />}

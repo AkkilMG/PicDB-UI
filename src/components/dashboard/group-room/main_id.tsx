@@ -7,6 +7,7 @@ import type { ImageMessage, GroupDetails, Member } from "@/lib/types"
 import { GroupDashboard } from "./group-dashboard"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 import { groupRoomIdSteps } from "@/config/steps.tutorial"
+import { TutorialLauncher } from "@/components/common/tutorial-launcher"
 import { useLanguage } from "@/contexts/language-context"
 import { useIdentity } from "@/components/identity/identity-provider"
 import { GroupChatSkeleton } from "@/components/ui/shimmer"
@@ -35,13 +36,6 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
 
   useEffect(() => {
     setIsClient(true)
-    // Let the chatbot's "Start tutorial" button launch this tour on demand.
-    const handleStart = () => {
-      setStepIndex(0)
-      setRunTutorial(true)
-    }
-    window.addEventListener("pikdb:start-tutorial", handleStart)
-    return () => window.removeEventListener("pikdb:start-tutorial", handleStart)
   }, [])
 
   // First-time guided tour for the chat room (runs once the room has loaded).
@@ -235,6 +229,13 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
           styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
         />
       )}
+      <TutorialLauncher
+        pageKey="groupRoomId"
+        onStart={() => {
+          setStepIndex(0)
+          setRunTutorial(true)
+        }}
+      />
       <GroupDashboard data={t} groupDetails={groupDetails} messages={messages} members={members} username={username}
         groupCode={groupCode || ""} onImageUpload={handleImageUpload} onBack={() => router.push("/dashboard/group-room")} onLeaveGroup={handleLeaveGroup} />
     </>

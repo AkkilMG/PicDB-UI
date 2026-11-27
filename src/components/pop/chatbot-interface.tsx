@@ -234,7 +234,9 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
   const nextId = () => `m-${Date.now()}-${seqRef.current++}`
 
   const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  useEffect(scrollToBottom, [messages, typing])
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages, typing])
 
   // Follow-up buttons shown under every answer.
   const followUps = (): QuickButton[] => [
@@ -251,10 +253,19 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
     }, 450)
   }
 
-  // Greeting on open.
+  // Greeting on open. The follow-up (help + menu) is scheduled with a cleaned-up
+  // timer so React StrictMode's double-invoke in dev can't queue it twice.
   useEffect(() => {
     setMessages([{ id: nextId(), role: "assistant", content: t.greeting }])
-    pushAssistant(`${t.help}\n\n${t.menu}`, t.menuButtons)
+    setTyping(true)
+    const timer = window.setTimeout(() => {
+      setTyping(false)
+      setMessages((prev) => [
+        ...prev,
+        { id: nextId(), role: "assistant", content: `${t.help}\n\n${t.menu}`, buttons: t.menuButtons },
+      ])
+    }, 450)
+    return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
