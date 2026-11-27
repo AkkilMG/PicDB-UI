@@ -7,8 +7,11 @@ import Joyride, { type CallBackProps, STATUS } from "react-joyride";
 import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
 import { FaLightbulb } from "react-icons/fa6";
 import { uploadSteps } from "@/config/steps.tutorial";
-import { Check, CloudUpload, Loader2, X } from "lucide-react";
+import Link from "next/link";
+import { Check, CloudUpload, Loader2, Lock, X } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { useIdentity } from "@/components/identity/identity-provider";
+import { cn } from "@/lib/utils";
 
 const langTextMap = { en: enUpload, es: esUpload, ru: ruUpload, hi: hiUpload } as const;
 
@@ -17,11 +20,29 @@ export default function Upload({
   result,
   setId,
 }: {
-  uploadFile: (file: File, signal?: AbortSignal) => Promise<any>;
+  uploadFile: (
+    file: File,
+    signal?: AbortSignal,
+    options?: { secured?: boolean; password?: string }
+  ) => Promise<any>;
   progress: number;
   result: any;
   setId: any;
 }) {
+  const { identity } = useIdentity();
+  const isAccount = identity?.accountType === "account";
+  const [secured, setSecured] = useState(false);
+  const [securePassword, setSecurePassword] = useState("");
+  const [showSecureAuth, setShowSecureAuth] = useState(false);
+
+  const handleToggleSecure = () => {
+    if (!isAccount) {
+      setShowSecureAuth(true);
+      return;
+    }
+    setShowSecureAuth(false);
+    setSecured((prev) => !prev);
+  };
   const [queuedFiles, setQueuedFiles] = useState<
     Array<{
       name: string;
@@ -105,7 +126,10 @@ export default function Upload({
 
         try {
           updateProgress(0);
-          const dataRes = await uploadFile(file, signal);
+          const dataRes = await uploadFile(file, signal, {
+            secured: secured && isAccount,
+            password: securePassword,
+          });
 
           if (signal.aborted) continue;
 
@@ -260,6 +284,64 @@ export default function Upload({
               multiple
               required
             />
+          </div>
+
+          {/* Secure with password — full accounts only */}
+          <div className="mt-4 rounded-2xl border border-line bg-surface/60 p-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-leaf/10 text-leaf">
+                  <Lock className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-ink">Secure with password</p>
+                  <p className="text-[11px] text-mutedInk">
+                    Require a password to view this upload.
+                    {!isAccount && " Full account only."}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={secured && isAccount}
+                aria-label="Secure with password"
+                onClick={handleToggleSecure}
+                className={cn(
+                  "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+                  secured && isAccount ? "bg-leaf" : "bg-line",
+                  !isAccount && "opacity-60"
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
+                    secured && isAccount ? "translate-x-5" : "translate-x-0.5"
+                  )}
+                />
+              </button>
+            </div>
+
+            {!isAccount && showSecureAuth && (
+              <p className="mt-2.5 rounded-lg border border-amberAccent/40 bg-amberAccent/10 px-3 py-2 text-[11px] text-ink-soft">
+                Password protection is available on a full account.{" "}
+                <Link href="/signin" className="font-semibold text-leaf hover:underline">
+                  Sign in
+                </Link>{" "}
+                to use it.
+              </p>
+            )}
+
+            {isAccount && secured && (
+              <input
+                type="password"
+                value={securePassword}
+                onChange={(event) => setSecurePassword(event.target.value)}
+                placeholder="Set a password (min 4 characters)"
+                className="app-input mt-3"
+                autoComplete="new-password"
+              />
+            )}
           </div>
 
           {(queuedFiles.length > 0 || (result && result.length > 0)) && (

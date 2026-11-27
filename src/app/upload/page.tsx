@@ -48,7 +48,11 @@ export default function UploadPage() {
         setView('');
     }, []);
 
-    const uploadFile = async (file: any) => {
+    const uploadFile = async (
+        file: any,
+        _signal?: AbortSignal,
+        options?: { secured?: boolean; password?: string }
+    ) => {
         const policy = localStorage.getItem("policyAccepted")?.toLowerCase() === "true";
         if (!policy) {
             alert(t.alerts.acceptPolicy);
@@ -66,9 +70,19 @@ export default function UploadPage() {
             setGateOpen(true);
             return { success: false };
         }
+        const wantSecure = !!options?.secured;
+        const securePassword = options?.password ?? "";
+        if (wantSecure && securePassword.trim().length < 4) {
+            alert("Password must be at least 4 characters.");
+            return { success: false };
+        }
         try {
             const formData = new FormData();
             formData.append('file', file, file.name);
+            if (wantSecure && securePassword) {
+                formData.append('secured', 'true');
+                formData.append('password', securePassword);
+            }
 
             return await new Promise<{ success: boolean }>((resolve) => {
                 const xhr = new XMLHttpRequest();

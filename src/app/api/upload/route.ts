@@ -110,6 +110,23 @@ export async function POST(request: NextRequest) {
       String(formData.get("secured") || "").toLowerCase()
     );
 
+    // Password protection is a full-account feature. Reject it for anonymous and
+    // guest uploaders server-side (the client also hides/disables the control).
+    const canSecure = identity?.accountType === "account";
+    if (securedRequested && !canSecure) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Password-protected uploads require a full account. Please sign in.",
+          code: "SECURE_REQUIRES_ACCOUNT",
+        },
+        { status: 403 }
+      );
+    }
+    // Effective secure params — never forward a password for non-account uploads.
+    const effPassword = canSecure ? password : "";
+    const effSecured = canSecure ? securedRequested : false;
+
     // 3a. Anonymous path — no login. Auto-provision an anonymous session and
     //     store the upload against a separate anonymous record.
     if (!identity) {
@@ -133,7 +150,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      const upload = await forwardToStorage(file, password, securedRequested);
+      const upload = await forwardToStorage(file, effPassword, effSecured);
       if (!upload.ok) {
         return NextResponse.json(
           { success: false, error: upload.error },
@@ -200,7 +217,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const upload = await forwardToStorage(file, password, securedRequested);
+    const upload = await forwardToStorage(file, effPassword, effSecured);
     if (!upload.ok) {
       return NextResponse.json(
         { success: false, error: upload.error },

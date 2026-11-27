@@ -47,6 +47,7 @@ import { dashboardSteps } from "@/config/steps.tutorial";
 import { useLanguage } from "@/contexts/language-context";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useLibrary } from "@/contexts/library-context";
+import { useIdentity } from "@/components/identity/identity-provider";
 import { toast } from "@/hooks/use-toast";
 import {
   createFolder,
@@ -75,6 +76,8 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
   const { lang } = useLanguage();
   const data = useMemo(() => langTextMap[lang] ?? enDashboard, [lang]);
   const isMobile = useMediaQuery(720);
+  const { identity } = useIdentity();
+  const isAccount = identity?.accountType === "account";
   const {
     images,
     loading,
@@ -272,6 +275,14 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
     async (imageId: string) => {
       const target = images.find((img) => img.id === imageId);
       if (!target) return;
+      // Password protection is a full-account feature — guests/anonymous are
+      // prompted to sign in rather than being able to activate it.
+      if (!isAccount) {
+        if (window.confirm("Password protection requires a full account. Sign in now?")) {
+          router.push("/signin");
+        }
+        return;
+      }
       const makeSecure = !target.secured;
       let password = "";
       if (makeSecure) {
@@ -301,7 +312,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         toast({ title: "Could not reach the server" });
       }
     },
-    [images, refresh]
+    [images, refresh, isAccount, router]
   );
 
   const openRenameImage = useCallback(

@@ -16,6 +16,17 @@ export async function POST(request: NextRequest) {
   if (!identity) {
     return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 401 });
   }
+  // Password protection is a full-account feature — not for guest identities.
+  if (identity.accountType !== "account") {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Password-protected files require a full account. Please sign in.",
+        code: "SECURE_REQUIRES_ACCOUNT",
+      },
+      { status: 403 }
+    );
+  }
   const userId = identity.user._id.toString();
 
   const manageToken = process.env.MANAGE_TOKEN;
