@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSession } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
+import { ALL_LANGS, isRtl } from "@/config/text/languages";
 import {
   DEFAULT_PREFERENCES,
   normalizePreferences,
@@ -39,7 +40,7 @@ function readLocalPreferences(): UserPreferences {
     // `lang` predates the preferences object; keep it authoritative so
     // existing visitors don't get their language reset on first load.
     const legacyLang = window.localStorage.getItem("lang");
-    if (legacyLang && ["en", "es", "ru", "hi"].includes(legacyLang)) {
+    if (legacyLang && ALL_LANGS.includes(legacyLang as any)) {
       return { ...parsed, language: legacyLang as UserPreferences["language"] };
     }
     return parsed;
@@ -100,6 +101,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         root.dataset.theme = dark ? "dark" : "light";
         root.style.fontSize = TEXT_SIZE_PX[next.textSize] ?? TEXT_SIZE_PX.normal;
         root.lang = next.language;
+        root.dir = isRtl(next.language) ? "rtl" : "ltr";
         try {
           window.localStorage.setItem("pk-theme", next.theme);
           window.localStorage.setItem("pk-fs", next.textSize);

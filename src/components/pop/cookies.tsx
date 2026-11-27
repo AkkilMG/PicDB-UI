@@ -1,11 +1,11 @@
 "use client";
 
-import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text";
+import { enPop, esPop, ruPop, hiPop, jaPop, ptPop, zhPop, arPop, dePop, filPop, viPop, bnPop, knPop, trPop, idPop, taPop, mrPop, tePop, mlPop, guPop, paPop, haPop, yoPop, igPop, mkPop, sqPop, urPop, faPop, hePop, nlPop, fiPop, itPop, frPop, msPop, thPop, siPop } from '@/config/text/pop.text';
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/language-context";
 
-const langTextMap = { en: enPop.cookies, es: esPop.cookies, ru: ruPop.cookies, hi: hiPop.cookies } as const;
+const langTextMap = { en: enPop.cookies, es: esPop.cookies, ru: ruPop.cookies, hi: hiPop.cookies, ja: jaPop.cookies, pt: ptPop.cookies, zh: zhPop.cookies, ar: arPop.cookies, de: dePop.cookies, fil: filPop.cookies, vi: viPop.cookies, bn: bnPop.cookies, kn: knPop.cookies, tr: trPop.cookies, id: idPop.cookies, ta: taPop.cookies, mr: mrPop.cookies, te: tePop.cookies, ml: mlPop.cookies, gu: guPop.cookies, pa: paPop.cookies, ha: haPop.cookies, yo: yoPop.cookies, ig: igPop.cookies, mk: mkPop.cookies, sq: sqPop.cookies, ur: urPop.cookies, fa: faPop.cookies, he: hePop.cookies, nl: nlPop.cookies, fi: fiPop.cookies, it: itPop.cookies, fr: frPop.cookies, ms: msPop.cookies, th: thPop.cookies, si: siPop.cookies } as const;
 
 export default function Cookies() {
     const [isVisible, setIsVisible] = useState(false);

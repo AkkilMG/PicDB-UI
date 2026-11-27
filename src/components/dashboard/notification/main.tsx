@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { enNotification, esNotification, hiNotification, ruNotification } from '@/config/text/notification.text';
+import { enNotification, esNotification, ruNotification, hiNotification, jaNotification, ptNotification, zhNotification, arNotification, deNotification, filNotification, viNotification, bnNotification, knNotification, trNotification, idNotification, taNotification, mrNotification, teNotification, mlNotification, guNotification, paNotification, haNotification, yoNotification, igNotification, mkNotification, sqNotification, urNotification, faNotification, heNotification, nlNotification, fiNotification, itNotification, frNotification, msNotification, thNotification, siNotification } from '@/config/text/notification.text';
 import MainNotifyList from './notify';
 import { getNotification } from '@/lib/notification';
 import NotificationPopup from '@/components/pop/notification';
 import { useLanguage } from '@/contexts/language-context';
 
-const langTextMap = { en: enNotification, es: esNotification, ru: ruNotification, hi: hiNotification } as const;
+const langTextMap = { en: enNotification, es: esNotification, ru: ruNotification, hi: hiNotification, ja: jaNotification, pt: ptNotification, zh: zhNotification, ar: arNotification, de: deNotification, fil: filNotification, vi: viNotification, bn: bnNotification, kn: knNotification, tr: trNotification, id: idNotification, ta: taNotification, mr: mrNotification, te: teNotification, ml: mlNotification, gu: guNotification, pa: paNotification, ha: haNotification, yo: yoNotification, ig: igNotification, mk: mkNotification, sq: sqNotification, ur: urNotification, fa: faNotification, he: heNotification, nl: nlNotification, fi: fiNotification, it: itNotification, fr: frNotification, ms: msNotification, th: thNotification, si: siNotification } as const;
 
 
 

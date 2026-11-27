@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import Joyride, { type CallBackProps, STATUS, type Step } from "react-joyride"
 import type { ImageMessage, GroupDetails, Member } from "@/lib/types"
 import { GroupDashboard } from "./group-dashboard"
-import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
+import { enGroup, esGroup, ruGroup, hiGroup, jaGroup, ptGroup, zhGroup, arGroup, deGroup, filGroup, viGroup, bnGroup, knGroup, trGroup, idGroup, taGroup, mrGroup, teGroup, mlGroup, guGroup, paGroup, haGroup, yoGroup, igGroup, mkGroup, sqGroup, urGroup, faGroup, heGroup, nlGroup, fiGroup, itGroup, frGroup, msGroup, thGroup, siGroup } from '@/config/text/group.text';
 import { groupRoomIdSteps } from "@/config/steps.tutorial"
 import { filterExistingSteps } from "@/lib/tutorial"
 import { TutorialLauncher } from "@/components/common/tutorial-launcher"
@@ -13,7 +13,7 @@ import { useLanguage } from "@/contexts/language-context"
 import { useIdentity } from "@/components/identity/identity-provider"
 import { GroupChatSkeleton } from "@/components/ui/shimmer"
 
-const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup } as const;
+const langTextMap = { en: enGroup, es: esGroup, ru: ruGroup, hi: hiGroup, ja: jaGroup, pt: ptGroup, zh: zhGroup, ar: arGroup, de: deGroup, fil: filGroup, vi: viGroup, bn: bnGroup, kn: knGroup, tr: trGroup, id: idGroup, ta: taGroup, mr: mrGroup, te: teGroup, ml: mlGroup, gu: guGroup, pa: paGroup, ha: haGroup, yo: yoGroup, ig: igGroup, mk: mkGroup, sq: sqGroup, ur: urGroup, fa: faGroup, he: heGroup, nl: nlGroup, fi: fiGroup, it: itGroup, fr: frGroup, ms: msGroup, th: thGroup, si: siGroup } as const;
 
 export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const [groupDetails, setGroupDetails] = useState<GroupDetails | null>(null)

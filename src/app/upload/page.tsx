@@ -8,11 +8,11 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { useCallback, useEffect, useState } from "react";
 import { useLibrary } from "@/contexts/library-context";
 import { useLanguage } from "@/contexts/language-context";
-import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
+import { enUpload, esUpload, ruUpload, hiUpload, jaUpload, ptUpload, zhUpload, arUpload, deUpload, filUpload, viUpload, bnUpload, knUpload, trUpload, idUpload, taUpload, mrUpload, teUpload, mlUpload, guUpload, paUpload, haUpload, yoUpload, igUpload, mkUpload, sqUpload, urUpload, faUpload, heUpload, nlUpload, fiUpload, itUpload, frUpload, msUpload, thUpload, siUpload } from '@/config/text/upload.text';
 import Link from "next/link";
 import { LogIn, X } from "lucide-react";
 
-const langTextMap = { en: enUpload, es: esUpload, ru: ruUpload, hi: hiUpload } as const;
+const langTextMap = { en: enUpload, es: esUpload, ru: ruUpload, hi: hiUpload, ja: jaUpload, pt: ptUpload, zh: zhUpload, ar: arUpload, de: deUpload, fil: filUpload, vi: viUpload, bn: bnUpload, kn: knUpload, tr: trUpload, id: idUpload, ta: taUpload, mr: mrUpload, te: teUpload, ml: mlUpload, gu: guUpload, pa: paUpload, ha: haUpload, yo: yoUpload, ig: igUpload, mk: mkUpload, sq: sqUpload, ur: urUpload, fa: faUpload, he: heUpload, nl: nlUpload, fi: fiUpload, it: itUpload, fr: frUpload, ms: msUpload, th: thUpload, si: siUpload } as const;
 
 export default function UploadPage() {
     const [link, setLink] = useState<string>('');

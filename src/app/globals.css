@@ -625,3 +625,52 @@ details[open] .pk-plus {
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--app-muted) / 0.7);
 }
+
+/* ------------------------------------------------------------------ */
+/* RTL (Right-to-Left) support for Arabic, Hebrew, Persian, Urdu      */
+/* ------------------------------------------------------------------ */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto,
+[dir="rtl"] .mr-1 {
+  margin-right: 0;
+  margin-left: 0.25rem;
+}
+
+[dir="rtl"] .pl-9 {
+  padding-left: 0.75rem;
+  padding-right: 2.25rem;
+}
+
+[dir="rtl"] .left-3 {
+  left: auto;
+  right: 0.75rem;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .rounded-l-xl {
+  border-radius: 0;
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+[dir="rtl"] .rounded-r-xl {
+  border-radius: 0;
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+}

@@ -1,11 +1,11 @@
 "use client";
 
-import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text";
+import { enPop, esPop, ruPop, hiPop, jaPop, ptPop, zhPop, arPop, dePop, filPop, viPop, bnPop, knPop, trPop, idPop, taPop, mrPop, tePop, mlPop, guPop, paPop, haPop, yoPop, igPop, mkPop, sqPop, urPop, faPop, hePop, nlPop, fiPop, itPop, frPop, msPop, thPop, siPop } from '@/config/text/pop.text';
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/language-context";
 
-const langTextMap = { en: enPop.policy, es: esPop.policy, ru: ruPop.policy, hi: hiPop.policy } as const;
+const langTextMap = { en: enPop.policy, es: esPop.policy, ru: ruPop.policy, hi: hiPop.policy, ja: jaPop.policy, pt: ptPop.policy, zh: zhPop.policy, ar: arPop.policy, de: dePop.policy, fil: filPop.policy, vi: viPop.policy, bn: bnPop.policy, kn: knPop.policy, tr: trPop.policy, id: idPop.policy, ta: taPop.policy, mr: mrPop.policy, te: tePop.policy, ml: mlPop.policy, gu: guPop.policy, pa: paPop.policy, ha: haPop.policy, yo: yoPop.policy, ig: igPop.policy, mk: mkPop.policy, sq: sqPop.policy, ur: urPop.policy, fa: faPop.policy, he: hePop.policy, nl: nlPop.policy, fi: fiPop.policy, it: itPop.policy, fr: frPop.policy, ms: msPop.policy, th: thPop.policy, si: siPop.policy } as const;
 
 export default function Policy() { 
     const [isVisible, setIsVisible] = useState(false);

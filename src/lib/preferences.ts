@@ -1,4 +1,7 @@
-export type AppLanguage = "en" | "es" | "ru" | "hi";
+import type { Lang } from "@/config/text/languages";
+import { ALL_LANGS } from "@/config/text/languages";
+
+export type AppLanguage = Lang;
 
 export type PermissionValue =
   | "granted"
@@ -48,7 +51,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   permissions: {},
 };
 
-const LANGUAGES: AppLanguage[] = ["en", "es", "ru", "hi"];
+const LANGUAGES: AppLanguage[] = ALL_LANGS;
 const THEMES: AppTheme[] = ["light", "dark", "system"];
 const TEXT_SIZES: AppTextSize[] = ["normal", "large", "xlarge"];
 const PERMISSION_VALUES: PermissionValue[] = [

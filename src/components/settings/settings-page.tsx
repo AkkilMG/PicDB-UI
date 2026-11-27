@@ -52,16 +52,48 @@ import {
 } from "@/components/ui/table";
 import type { AppLanguage, PermissionValue } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
-import { enSettings, esSettings, hiSettings, ruSettings } from "@/config/text/settings.text";
+import { enSettings, esSettings, ruSettings, hiSettings, jaSettings, ptSettings, zhSettings, arSettings, deSettings, filSettings, viSettings, bnSettings, knSettings, trSettings, idSettings, taSettings, mrSettings, teSettings, mlSettings, guSettings, paSettings, haSettings, yoSettings, igSettings, mkSettings, sqSettings, urSettings, faSettings, heSettings, nlSettings, fiSettings, itSettings, frSettings, msSettings, thSettings, siSettings } from '@/config/text/settings.text';
 import ActiveSessions from "@/components/settings/active-sessions";
 
-const langTextMap = { en: enSettings, es: esSettings, ru: ruSettings, hi: hiSettings } as const;
+const langTextMap = { en: enSettings, es: esSettings, ru: ruSettings, hi: hiSettings, ja: jaSettings, pt: ptSettings, zh: zhSettings, ar: arSettings, de: deSettings, fil: filSettings, vi: viSettings, bn: bnSettings, kn: knSettings, tr: trSettings, id: idSettings, ta: taSettings, mr: mrSettings, te: teSettings, ml: mlSettings, gu: guSettings, pa: paSettings, ha: haSettings, yo: yoSettings, ig: igSettings, mk: mkSettings, sq: sqSettings, ur: urSettings, fa: faSettings, he: heSettings, nl: nlSettings, fi: fiSettings, it: itSettings, fr: frSettings, ms: msSettings, th: thSettings, si: siSettings } as const;
 
 const LANGUAGES: { value: AppLanguage; label: string }[] = [
   { value: "en", label: "English" },
   { value: "es", label: "Español" },
   { value: "ru", label: "Русский" },
   { value: "hi", label: "हिन्दी" },
+  { value: "ja", label: "日本語" },
+  { value: "pt", label: "Português" },
+  { value: "zh", label: "中文" },
+  { value: "ar", label: "العربية" },
+  { value: "de", label: "Deutsch" },
+  { value: "fil", label: "Filipino" },
+  { value: "vi", label: "Tiếng Việt" },
+  { value: "bn", label: "বাংলা" },
+  { value: "kn", label: "ಕನ್ನಡ" },
+  { value: "tr", label: "Türkçe" },
+  { value: "id", label: "Bahasa Indonesia" },
+  { value: "ta", label: "தமிழ்" },
+  { value: "mr", label: "मराठी" },
+  { value: "te", label: "తెలుగు" },
+  { value: "ml", label: "മലയാളം" },
+  { value: "gu", label: "ગુજરાતી" },
+  { value: "pa", label: "ਪੰਜਾਬੀ" },
+  { value: "ha", label: "Hausa" },
+  { value: "yo", label: "Yorùbá" },
+  { value: "ig", label: "Igbo" },
+  { value: "mk", label: "Македонски" },
+  { value: "sq", label: "Shqip" },
+  { value: "ur", label: "اردو" },
+  { value: "fa", label: "فارسی" },
+  { value: "he", label: "עברית" },
+  { value: "nl", label: "Nederlands" },
+  { value: "fi", label: "Suomi" },
+  { value: "it", label: "Italiano" },
+  { value: "fr", label: "Français" },
+  { value: "ms", label: "Bahasa Melayu" },
+  { value: "th", label: "ภาษาไทย" },
+  { value: "si", label: "සිංහල" },
 ];
 
 const PERMISSION_ITEMS = [

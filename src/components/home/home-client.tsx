@@ -1,7 +1,8 @@
 "use client";
 
 import { useLanguage } from "@/contexts/language-context";
-import { enHome, esHome, hiHome, ruHome } from "@/config/text/home.text";
+import { enHome, esHome, ruHome, hiHome, jaHome, ptHome, zhHome, arHome, deHome, filHome, viHome, bnHome, knHome, trHome, idHome, taHome, mrHome, teHome, mlHome, guHome, paHome, haHome, yoHome, igHome, mkHome, sqHome, urHome, faHome, heHome, nlHome, fiHome, itHome, frHome, msHome, thHome, siHome } from '@/config/text/home.text';
+import type { Lang } from "@/config/text/languages";
 import type { HomeText } from "@/config/text/home.text";
 import type { HomeTestimonial } from "@/lib/testimonials";
 import Header from "@/components/main/header";
@@ -21,11 +22,43 @@ import FinalCta from "@/components/home/final-cta";
 import StickyCta from "@/components/home/sticky-cta";
 import EthereaChat from "@/components/home/etherea-chat";
 
-const langTextMap: Record<"en" | "es" | "ru" | "hi", HomeText> = {
+const langTextMap: Record<Lang, HomeText> = {
   en: enHome,
   es: esHome,
   ru: ruHome,
   hi: hiHome,
+  ja: jaHome,
+  pt: ptHome,
+  zh: zhHome,
+  ar: arHome,
+  de: deHome,
+  fil: filHome,
+  vi: viHome,
+  bn: bnHome,
+  kn: knHome,
+  tr: trHome,
+  id: idHome,
+  ta: taHome,
+  mr: mrHome,
+  te: teHome,
+  ml: mlHome,
+  gu: guHome,
+  pa: paHome,
+  ha: haHome,
+  yo: yoHome,
+  ig: igHome,
+  mk: mkHome,
+  sq: sqHome,
+  ur: urHome,
+  fa: faHome,
+  he: heHome,
+  nl: nlHome,
+  fi: fiHome,
+  it: itHome,
+  fr: frHome,
+  ms: msHome,
+  th: thHome,
+  si: siHome,
 };
 
 /**

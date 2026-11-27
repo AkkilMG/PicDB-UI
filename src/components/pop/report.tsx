@@ -8,9 +8,9 @@ import { Label } from "@/components/ui/label"
 import { X, Flag } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useLanguage } from "@/contexts/language-context"
-import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text"
+import { enPop, esPop, ruPop, hiPop, jaPop, ptPop, zhPop, arPop, dePop, filPop, viPop, bnPop, knPop, trPop, idPop, taPop, mrPop, tePop, mlPop, guPop, paPop, haPop, yoPop, igPop, mkPop, sqPop, urPop, faPop, hePop, nlPop, fiPop, itPop, frPop, msPop, thPop, siPop } from '@/config/text/pop.text';
 
-const langTextMap = { en: enPop.report, es: esPop.report, ru: ruPop.report, hi: hiPop.report } as const;
+const langTextMap = { en: enPop.report, es: esPop.report, ru: ruPop.report, hi: hiPop.report, ja: jaPop.report, pt: ptPop.report, zh: zhPop.report, ar: arPop.report, de: dePop.report, fil: filPop.report, vi: viPop.report, bn: bnPop.report, kn: knPop.report, tr: trPop.report, id: idPop.report, ta: taPop.report, mr: mrPop.report, te: tePop.report, ml: mlPop.report, gu: guPop.report, pa: paPop.report, ha: haPop.report, yo: yoPop.report, ig: igPop.report, mk: mkPop.report, sq: sqPop.report, ur: urPop.report, fa: faPop.report, he: hePop.report, nl: nlPop.report, fi: fiPop.report, it: itPop.report, fr: frPop.report, ms: msPop.report, th: thPop.report, si: siPop.report } as const;
 
 interface ReportData {
   contact: string

@@ -2,11 +2,11 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { enDashboard, esDashboard, hiDashboard, ruDashboard } from '@/config/text/dashboard.text';
+import { enDashboard, esDashboard, ruDashboard, hiDashboard, jaDashboard, ptDashboard, zhDashboard, arDashboard, deDashboard, filDashboard, viDashboard, bnDashboard, knDashboard, trDashboard, idDashboard, taDashboard, mrDashboard, teDashboard, mlDashboard, guDashboard, paDashboard, haDashboard, yoDashboard, igDashboard, mkDashboard, sqDashboard, urDashboard, faDashboard, heDashboard, nlDashboard, fiDashboard, itDashboard, frDashboard, msDashboard, thDashboard, siDashboard } from '@/config/text/dashboard.text';
 import ReportForm from './form';
 import { useLanguage } from '@/contexts/language-context';
 
-const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard } as const;
+const langTextMap = { en: enDashboard, es: esDashboard, ru: ruDashboard, hi: hiDashboard, ja: jaDashboard, pt: ptDashboard, zh: zhDashboard, ar: arDashboard, de: deDashboard, fil: filDashboard, vi: viDashboard, bn: bnDashboard, kn: knDashboard, tr: trDashboard, id: idDashboard, ta: taDashboard, mr: mrDashboard, te: teDashboard, ml: mlDashboard, gu: guDashboard, pa: paDashboard, ha: haDashboard, yo: yoDashboard, ig: igDashboard, mk: mkDashboard, sq: sqDashboard, ur: urDashboard, fa: faDashboard, he: heDashboard, nl: nlDashboard, fi: fiDashboard, it: itDashboard, fr: frDashboard, ms: msDashboard, th: thDashboard, si: siDashboard } as const;
 
 
 export default function MobileReport() {

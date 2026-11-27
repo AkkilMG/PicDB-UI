@@ -1,10 +1,10 @@
 "use client";
 
 import { useLanguage } from "@/contexts/language-context";
-import { enCommon, esCommon, ruCommon, hiCommon } from "@/config/text/common.text";
+import { enCommon, esCommon, ruCommon, hiCommon, jaCommon, ptCommon, zhCommon, arCommon, deCommon, filCommon, viCommon, bnCommon, knCommon, trCommon, idCommon, taCommon, mrCommon, teCommon, mlCommon, guCommon, paCommon, haCommon, yoCommon, igCommon, mkCommon, sqCommon, urCommon, faCommon, heCommon, nlCommon, fiCommon, itCommon, frCommon, msCommon, thCommon, siCommon } from '@/config/text/common.text';
 import { RotateCcw } from "lucide-react";
 
-const langTextMap = { en: enCommon, es: esCommon, ru: ruCommon, hi: hiCommon } as const;
+const langTextMap = { en: enCommon, es: esCommon, ru: ruCommon, hi: hiCommon, ja: jaCommon, pt: ptCommon, zh: zhCommon, ar: arCommon, de: deCommon, fil: filCommon, vi: viCommon, bn: bnCommon, kn: knCommon, tr: trCommon, id: idCommon, ta: taCommon, mr: mrCommon, te: teCommon, ml: mlCommon, gu: guCommon, pa: paCommon, ha: haCommon, yo: yoCommon, ig: igCommon, mk: mkCommon, sq: sqCommon, ur: urCommon, fa: faCommon, he: heCommon, nl: nlCommon, fi: fiCommon, it: itCommon, fr: frCommon, ms: msCommon, th: thCommon, si: siCommon } as const;
 
 export default function Error({
   error,

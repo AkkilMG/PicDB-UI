@@ -15,8 +15,47 @@ import {
   esSideNav,
   hiSideNav,
   ruSideNav,
+  jaSideNav,
+  ptSideNav,
+  zhSideNav,
+  arSideNav,
+  deSideNav,
+  filSideNav,
+  viSideNav,
+  bnSideNav,
+  knSideNav,
+  trSideNav,
+  idSideNav,
+  taSideNav,
+  mrSideNav,
+  teSideNav,
+  mlSideNav,
+  guSideNav,
+  paSideNav,
+  haSideNav,
+  yoSideNav,
+  igSideNav,
+  mkSideNav,
+  sqSideNav,
+  urSideNav,
+  faSideNav,
+  heSideNav,
+  nlSideNav,
+  fiSideNav,
+  itSideNav,
+  frSideNav,
+  msSideNav,
+  thSideNav,
+  siSideNav,
 } from "@/config/text/sidenav.text";
-import { enAdmin, esAdmin, hiAdmin, ruAdmin } from "@/config/text/admin.text";
+import {
+  enAdmin, esAdmin, hiAdmin, ruAdmin,
+  jaAdmin, ptAdmin, zhAdmin, arAdmin, deAdmin, filAdmin, viAdmin,
+  bnAdmin, knAdmin, trAdmin, idAdmin, taAdmin, mrAdmin, teAdmin, mlAdmin,
+  guAdmin, paAdmin, haAdmin, yoAdmin, igAdmin, mkAdmin, sqAdmin,
+  urAdmin, faAdmin, heAdmin, nlAdmin, fiAdmin, itAdmin, frAdmin,
+  msAdmin, thAdmin, siAdmin,
+} from "@/config/text/admin.text";
 import {
   adminSidebarNav,
   isNavActive,
@@ -25,9 +64,28 @@ import {
   type NavKey,
 } from "@/components/layout/nav-config";
 import { cn, formatFileSize } from "@/lib/utils";
+import type { Lang } from "@/config/text/languages";
 
-const userTextMap = { en: enSideNav, es: esSideNav, ru: ruSideNav, hi: hiSideNav } as const;
-const adminTextMap = { en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin } as const;
+const userTextMap: Record<Lang, typeof enSideNav> = {
+  en: enSideNav, es: esSideNav, ru: ruSideNav, hi: hiSideNav,
+  ja: jaSideNav, pt: ptSideNav, zh: zhSideNav, ar: arSideNav, de: deSideNav,
+  fil: filSideNav, vi: viSideNav, bn: bnSideNav, kn: knSideNav, tr: trSideNav,
+  id: idSideNav, ta: taSideNav, mr: mrSideNav, te: teSideNav, ml: mlSideNav,
+  gu: guSideNav, pa: paSideNav, ha: haSideNav, yo: yoSideNav, ig: igSideNav,
+  mk: mkSideNav, sq: sqSideNav, ur: urSideNav, fa: faSideNav, he: heSideNav,
+  nl: nlSideNav, fi: fiSideNav, it: itSideNav, fr: frSideNav,
+  ms: msSideNav, th: thSideNav, si: siSideNav,
+};
+const adminTextMap: Record<Lang, typeof enAdmin> = {
+  en: enAdmin, es: esAdmin, ru: ruAdmin, hi: hiAdmin,
+  ja: jaAdmin, pt: ptAdmin, zh: zhAdmin, ar: arAdmin, de: deAdmin,
+  fil: filAdmin, vi: viAdmin, bn: bnAdmin, kn: knAdmin, tr: trAdmin,
+  id: idAdmin, ta: taAdmin, mr: mrAdmin, te: teAdmin, ml: mlAdmin,
+  gu: guAdmin, pa: paAdmin, ha: haAdmin, yo: yoAdmin, ig: igAdmin,
+  mk: mkAdmin, sq: sqAdmin, ur: urAdmin, fa: faAdmin, he: heAdmin,
+  nl: nlAdmin, fi: fiAdmin, it: itAdmin, fr: frAdmin,
+  ms: msAdmin, th: thAdmin, si: siAdmin,
+};
 
 interface SidebarProps {
   variant: "user" | "admin";

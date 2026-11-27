@@ -6,10 +6,10 @@ import type { ReactNode } from "react";
 import PikDBLogo from "@/components/icons/pikdb-logo";
 import uploadAniData from "@/assets/upload.json";
 import { useLanguage } from "@/contexts/language-context";
-import { enAuth, esAuth, ruAuth, hiAuth } from "@/config/text/auth.text";
+import { enAuth, esAuth, ruAuth, hiAuth, jaAuth, ptAuth, zhAuth, arAuth, deAuth, filAuth, viAuth, bnAuth, knAuth, trAuth, idAuth, taAuth, mrAuth, teAuth, mlAuth, guAuth, paAuth, haAuth, yoAuth, igAuth, mkAuth, sqAuth, urAuth, faAuth, heAuth, nlAuth, fiAuth, itAuth, frAuth, msAuth, thAuth, siAuth } from '@/config/text/auth.text';
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
-const langTextMap = { en: enAuth, es: esAuth, ru: ruAuth, hi: hiAuth } as const;
+const langTextMap = { en: enAuth, es: esAuth, ru: ruAuth, hi: hiAuth, ja: jaAuth, pt: ptAuth, zh: zhAuth, ar: arAuth, de: deAuth, fil: filAuth, vi: viAuth, bn: bnAuth, kn: knAuth, tr: trAuth, id: idAuth, ta: taAuth, mr: mrAuth, te: teAuth, ml: mlAuth, gu: guAuth, pa: paAuth, ha: haAuth, yo: yoAuth, ig: igAuth, mk: mkAuth, sq: sqAuth, ur: urAuth, fa: faAuth, he: heAuth, nl: nlAuth, fi: fiAuth, it: itAuth, fr: frAuth, ms: msAuth, th: thAuth, si: siAuth } as const;
 
 interface AuthShellProps {
   title: string;

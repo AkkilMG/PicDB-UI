@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
-import { enPop, esPop, hiPop, ruPop } from "@/config/text/pop.text";
+import { enPop, esPop, ruPop, hiPop, jaPop, ptPop, zhPop, arPop, dePop, filPop, viPop, bnPop, knPop, trPop, idPop, taPop, mrPop, tePop, mlPop, guPop, paPop, haPop, yoPop, igPop, mkPop, sqPop, urPop, faPop, hePop, nlPop, fiPop, itPop, frPop, msPop, thPop, siPop } from '@/config/text/pop.text';
 
-const langTextMap = { en: enPop.message, es: esPop.message, ru: ruPop.message, hi: hiPop.message } as const;
+const langTextMap = { en: enPop.message, es: esPop.message, ru: ruPop.message, hi: hiPop.message, ja: jaPop.message, pt: ptPop.message, zh: zhPop.message, ar: arPop.message, de: dePop.message, fil: filPop.message, vi: viPop.message, bn: bnPop.message, kn: knPop.message, tr: trPop.message, id: idPop.message, ta: taPop.message, mr: mrPop.message, te: tePop.message, ml: mlPop.message, gu: guPop.message, pa: paPop.message, ha: haPop.message, yo: yoPop.message, ig: igPop.message, mk: mkPop.message, sq: sqPop.message, ur: urPop.message, fa: faPop.message, he: hePop.message, nl: nlPop.message, fi: fiPop.message, it: itPop.message, fr: frPop.message, ms: msPop.message, th: thPop.message, si: siPop.message } as const;
 
 export default function Message({ message, color }: { message: string; color: 1 | 2 | 3 }) {
     const { lang } = useLanguage();
