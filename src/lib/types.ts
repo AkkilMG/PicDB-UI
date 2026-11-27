@@ -12,6 +12,10 @@ export interface ImageEntry {
   folder: string;
   deleted: boolean;
   deletedOn?: string;
+  /** When true the file is gated by the /s password-unlock flow. */
+  secured?: boolean;
+  /** The https://d1.pikdb.com/s/:id link (present when secured). */
+  secure?: string;
 }
 
 export interface LibraryDoc {

@@ -23,14 +23,14 @@ export default function UploadPage() {
     const [result, setResult] = useState<{ id: string; link: string; title: string; view: string, createdOn: any }[]>([]);
     const isMobile = useMediaQuery(720);
     const [progress, setProgress] = useState(0);
-    const { quotaExceeded } = useLibrary();
+    const { quotaExceeded, refresh } = useLibrary();
     const [gateOpen, setGateOpen] = useState(false);
     const { lang } = useLanguage();
     const t = langTextMap[lang] ?? enUpload;
     const gate = t.gate;
 
     useEffect(() => {
-        if (!id || close) return;
+        if (!id) return;
         const found = result.find(item => item.id === id);
         if (found) {
             setLink(found.link);
@@ -38,7 +38,7 @@ export default function UploadPage() {
             setView(found.view);
             setClose(false);
         }
-    }, [id, result, close]);
+    }, [id, result]);
 
     const handleClose = useCallback(() => {
         setClose(true);
@@ -86,14 +86,11 @@ export default function UploadPage() {
                             resolve({ success: false });
                             return;
                         }
-                        // Not logged in yet (no identity / no username). Uploading is
-                        // free but needs at least a guest login — send them to sign in
-                        // rather than dead-ending on an alert.
-                        if (xhr.status === 401 || xhr.status === 409) {
-                            window.location.href = "/signin?callbackUrl=/upload";
-                            resolve({ success: false });
-                            return;
-                        }
+                        // Uploading is free and needs no sign-in: a visitor with no
+                        // identity is given an anonymous session server-side, so the
+                        // app no longer redirects to the auth platform here. A 401/409
+                        // can still occur for a resolved-but-incomplete account — show
+                        // the server message instead of dead-ending or redirecting.
                         if (response['success'] === true) {
                             const newEntry = {
                                 id: response['id'],
@@ -104,6 +101,10 @@ export default function UploadPage() {
                                 type: file.type,
                             };
                             setResult(prev => [...prev, { ...newEntry, createdOn: new Date().toISOString() }]);
+                            // Pull the freshly stored image into the shared library
+                            // so /dashboard reflects it without a reload. This is a
+                            // no-op for anonymous visitors (no identity resolved).
+                            void refresh();
                             resolve({ success: true });
                         } else {
                             alert(response['error'] || t.alerts.uploadFailed);

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getMongoClient } from "@/lib/mongoConnect";
-import { getLibraryIdentity, getLibraryDoc, computeTotalBytes } from "@/lib/libraryServer";
+import { getLibraryDoc, computeTotalBytes, resolveLibraryPrincipal } from "@/lib/libraryServer";
 import { ImageEntry, LibraryDoc, MAX_IMAGE_SIZE_BYTES } from "@/lib/types";
 import { hasUsername } from "@/lib/identityServer";
 import { enforceIdentity } from "@/lib/enforcement";
@@ -12,23 +12,26 @@ function validFolder(folder: unknown): folder is string {
 
 // POST - add image metadata to the current identity's library
 export async function POST(request: NextRequest) {
-  const identity = await getLibraryIdentity();
-  if (!identity) {
+  const principal = await resolveLibraryPrincipal();
+  if (!principal) {
     return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 401 });
   }
-  if (!hasUsername(identity.user)) {
-    return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 });
+  // Signed-in / guest identities must have a username and pass enforcement;
+  // anonymous visitors skip both (they have no account to restrict).
+  if (!principal.isAnon) {
+    if (!hasUsername(principal.user!)) {
+      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 });
+    }
+    const enforcement = await enforceIdentity(principal.user!._id, "upload");
+    if (!enforcement.allowed) {
+      return NextResponse.json(
+        { success: false, error: enforcement.message, code: enforcement.code },
+        { status: 403 }
+      );
+    }
   }
 
-  const enforcement = await enforceIdentity(identity.user._id, "upload");
-  if (!enforcement.allowed) {
-    return NextResponse.json(
-      { success: false, error: enforcement.message, code: enforcement.code },
-      { status: 403 }
-    );
-  }
-
-  const userId = identity.user._id.toString();
+  const userId = principal.key;
 
   try {
     const body = await request.json();
@@ -63,7 +66,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, duplicate: true });
     }
 
-    const limitBytes = storageLimitFor(identity.accountType);
+    const limitBytes = storageLimitFor(principal.accountType);
     if (limitBytes !== null && doc.totalStoredBytes + size > limitBytes) {
       return NextResponse.json(
         {
@@ -90,11 +93,11 @@ export async function POST(request: NextRequest) {
 
 // PATCH - update an image (favorite toggle, folder move)
 export async function PATCH(request: NextRequest) {
-  const identity = await getLibraryIdentity();
-  if (!identity) {
+  const principal = await resolveLibraryPrincipal();
+  if (!principal) {
     return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 401 });
   }
-  const userId = identity.user._id.toString();
+  const userId = principal.key;
 
   try {
     const { id, favorite, folder, title } = await request.json();
@@ -141,11 +144,11 @@ export async function PATCH(request: NextRequest) {
 
 // DELETE - soft delete (move to trash). Size still counts toward totalStoredBytes.
 export async function DELETE(request: NextRequest) {
-  const identity = await getLibraryIdentity();
-  if (!identity) {
+  const principal = await resolveLibraryPrincipal();
+  if (!principal) {
     return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 401 });
   }
-  const userId = identity.user._id.toString();
+  const userId = principal.key;
 
   try {
     const { id } = await request.json();
@@ -173,11 +176,11 @@ export async function DELETE(request: NextRequest) {
 
 // PUT - restore from trash (restore: true) or purge permanently (purge: true)
 export async function PUT(request: NextRequest) {
-  const identity = await getLibraryIdentity();
-  if (!identity) {
+  const principal = await resolveLibraryPrincipal();
+  if (!principal) {
     return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 401 });
   }
-  const userId = identity.user._id.toString();
+  const userId = principal.key;
 
   try {
     const { id, restore, purge } = await request.json();

@@ -160,6 +160,14 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
     void loadFolders();
   }, [loadFolders]);
 
+  // The library provider lives at the app root and persists across navigation,
+  // so it can hold a stale snapshot after an upload on /upload. Pull the latest
+  // from the server whenever the dashboard mounts so new uploads show up without
+  // a full reload. (No-op for anonymous visitors — they have no identity.)
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
   // Folders can exist implicitly because an image lives inside them. This also
   // gives guests a useful folder view without access to the folder API.
   const implicitFolders = useMemo(() => {
@@ -227,7 +235,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
   );
 
   useEffect(() => {
-    if (!id || close) return;
+    if (!id) return;
     const found = images.find((item) => item.id === id);
     if (found) {
       setLink(found.link);
@@ -235,7 +243,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
       setView(found.view);
       setClose(false);
     }
-  }, [id, images, close]);
+  }, [id, images]);
 
   const handleClose = useCallback(() => {
     setClose(true);
@@ -257,6 +265,43 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
       void toggleFavorite(imageId);
     },
     [toggleFavorite]
+  );
+
+  // Convert a file between secured (password-gated /s link) and normal.
+  const secureList = useCallback(
+    async (imageId: string) => {
+      const target = images.find((img) => img.id === imageId);
+      if (!target) return;
+      const makeSecure = !target.secured;
+      let password = "";
+      if (makeSecure) {
+        password = window.prompt("Set a password to secure this file:")?.trim() || "";
+        if (!password) return;
+        if (password.length < 4) {
+          toast({ title: "Password must be at least 4 characters" });
+          return;
+        }
+      } else if (!window.confirm("Remove password protection from this file?")) {
+        return;
+      }
+      try {
+        const res = await fetch("/api/library/secure", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: imageId, action: makeSecure ? "secure" : "unsecure", password }),
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.success) {
+          toast({ title: d.error || "Could not update the file" });
+          return;
+        }
+        toast({ title: makeSecure ? "File is now secured" : "Password protection removed" });
+        await refresh();
+      } catch {
+        toast({ title: "Could not reach the server" });
+      }
+    },
+    [images, refresh]
   );
 
   const openRenameImage = useCallback(
@@ -657,6 +702,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
           setId={setId}
           deleteList={deleteList}
           favoriteList={favoriteList}
+          secureList={secureList}
           moveList={(imageId: string) => setMoveTarget(imageId)}
           renameList={openRenameImage}
         />

@@ -6,6 +6,8 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   List as ListIcon,
+  Lock,
+  LockOpen,
   Pencil,
   Star,
   Trash2,
@@ -20,6 +22,7 @@ interface MainDashboardListProps {
   setId: any;
   deleteList: any;
   favoriteList: any;
+  secureList?: any;
   moveList?: any;
   renameList?: any;
   setStepIndex?: any;
@@ -32,6 +35,7 @@ export default function MainDashboardList({
   setId,
   deleteList,
   favoriteList,
+  secureList,
   moveList,
   renameList,
   setStepIndex,
@@ -128,6 +132,22 @@ export default function MainDashboardList({
                     <FolderInput className="h-4 w-4 text-ink-soft" />
                   </button>
                 )}
+                {secureList && (
+                  <button
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      secureList(file["id"]);
+                    }}
+                    className="secure rounded-full bg-surface/95 p-2 shadow-sm transition hover:bg-surface"
+                    title={file.secured ? "Remove password" : "Secure with password"}
+                  >
+                    {file.secured ? (
+                      <LockOpen className="h-4 w-4 text-ink-soft" />
+                    ) : (
+                      <Lock className="h-4 w-4 text-ink-soft" />
+                    )}
+                  </button>
+                )}
                 <button
                   onClick={(event) => {
                     event.stopPropagation();
@@ -139,11 +159,18 @@ export default function MainDashboardList({
                 </button>
               </div>
 
-              {file.favorite && (
-                <div className="absolute right-2 top-2 rounded-full bg-surface/90 p-1.5 shadow-sm">
-                  <Star className="h-3.5 w-3.5 fill-amberAccent text-amberAccent" />
-                </div>
-              )}
+              <div className="absolute right-2 top-2 flex gap-1.5">
+                {file.secured && (
+                  <div className="rounded-full bg-ink/80 p-1.5 shadow-sm" title="Password protected">
+                    <Lock className="h-3.5 w-3.5 text-white" />
+                  </div>
+                )}
+                {file.favorite && (
+                  <div className="rounded-full bg-surface/90 p-1.5 shadow-sm">
+                    <Star className="h-3.5 w-3.5 fill-amberAccent text-amberAccent" />
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="p-3.5">
@@ -220,10 +247,27 @@ export default function MainDashboardList({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-medium text-ink">
-                        {file.title.length > (isMobile ? 10 : 34)
-                          ? `${file.title.substring(0, isMobile ? 10 : 34)}...`
-                          : file.title}
+                      <div className="flex items-center gap-1.5 truncate text-sm font-medium text-ink">
+                        {file.secured && (
+                          <Lock className="h-3.5 w-3.5 shrink-0 text-ink-soft" aria-label="Password protected" />
+                        )}
+                        <span className="truncate">
+                          {file.title.length > (isMobile ? 10 : 34)
+                            ? `${file.title.substring(0, isMobile ? 10 : 34)}...`
+                            : file.title}
+                        </span>
+                        {secureList && (
+                          <button
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              secureList(file["id"]);
+                            }}
+                            className="secure ml-1 shrink-0 rounded-md p-1 text-ink-soft transition hover:bg-cream"
+                            title={file.secured ? "Remove password" : "Secure with password"}
+                          >
+                            {file.secured ? <LockOpen className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

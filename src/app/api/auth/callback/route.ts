@@ -8,6 +8,8 @@ import { normalizeEmail } from "@/lib/identity";
 import { normalizeUsername } from "@/lib/username";
 import { mergeGuestIntoAccount } from "@/lib/userServer";
 import { readGuestSession, clearGuestSession } from "@/lib/guestSession";
+import { mergeAnonymousIntoAccount } from "@/lib/anonServer";
+import { readAnonSession, clearAnonSession } from "@/lib/anonSession";
 import { getRequestMeta } from "@/lib/requestContext";
 import { recordSecurityContext } from "@/lib/securityAudit";
 import { enforceIdentity } from "@/lib/enforcement";
@@ -191,6 +193,18 @@ export async function GET(request: NextRequest) {
       } catch (err) {
         console.error("Failed to merge guest on auth callback:", err);
       }
+    }
+
+    // Connect anonymous (no-login) uploads to this account, then drop the
+    // anonymous session so the uploads now resolve through the real account.
+    try {
+      const anonId = await readAnonSession();
+      if (anonId) {
+        await mergeAnonymousIntoAccount(anonId, localUser._id);
+        await clearAnonSession();
+      }
+    } catch (err) {
+      console.error("Failed to merge anonymous uploads on auth callback:", err);
     }
 
     // Capture request metadata once, for both the security log and the session
