@@ -144,6 +144,22 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
       );
     }
+
+    // Allow the chatbot's "Start tutorial" button to launch the tour on demand.
+    const handleStart = () => {
+      setStepIndex(0);
+      setRunTutorial(true);
+    };
+    window.addEventListener("pikdb:start-tutorial", handleStart);
+    try {
+      if (sessionStorage.getItem("pikdb:autostart-tutorial")) {
+        sessionStorage.removeItem("pikdb:autostart-tutorial");
+        handleStart();
+      }
+    } catch {
+      /* ignore */
+    }
+    return () => window.removeEventListener("pikdb:start-tutorial", handleStart);
   }, []);
 
   const loadFolders = useCallback(async () => {
@@ -461,18 +477,18 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
 
       {!tutorialOpen && (
         <div
-          className="group fixed -mr-2 bottom-6 right-2 z-40 cursor-pointer sm:bottom-6 sm:right-2"
+          className="group fixed -ml-2 bottom-6 left-2 z-40 cursor-pointer sm:bottom-6 sm:left-2"
           onClick={() => setTutorialOpen(true)}
         >
-          <div className="flex h-16 w-7 items-center justify-center rounded-l-full bg-amberAccent shadow-lg transition-colors hover:bg-amberAccent/90">
-            <FaLightbulb className="h-5 w-5 pl-1 text-white group-hover:animate-pulse" />
+          <div className="flex h-16 w-7 items-center justify-center rounded-r-full bg-amberAccent shadow-lg transition-colors hover:bg-amberAccent/90">
+            <FaLightbulb className="h-5 w-5 pr-1 text-white group-hover:animate-pulse" />
           </div>
         </div>
       )}
 
       <div
         className={`fixed bottom-6 z-40 transition-all duration-500 ease-in-out ${
-          tutorialOpen ? "right-6 sm:right-10" : "-right-full"
+          tutorialOpen ? "left-6 sm:left-10" : "-left-full"
         }`}
       >
         <button

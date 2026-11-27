@@ -95,14 +95,14 @@ export function GroupDashboard({
           )}
 
           {/* Images List */}
-          <div className="flex-1">
+          <div className="flex-1 group-image-list">
             <GroupImageList data={data} messages={filteredMessages} username={username} onImageClick={setSelectedImage}
               onImageDelete={() => { {/*Refresh would happen through polling*/} }} />
           </div>
         </main>
 
         {/* Group Info Sidebar - Hidden on mobile */}
-        <aside className="hidden rounded-2xl border border-line bg-surface lg:block lg:w-80">
+        <aside className="group-members-panel hidden rounded-2xl border border-line bg-surface lg:block lg:w-80">
           <GroupInfo data={data} groupDetails={{ ...(groupDetails || {}), name: groupName }} members={members} 
             onUpdateGroupName={handleUpdateGroupName} />
         </aside>

@@ -1,6 +1,16 @@
 
 import { Step } from "react-joyride";
 
+// A shared step that spells out PikDB's access tiers so users understand which
+// features are available to them. Shown near the end of every tour.
+const accessTiersStep: Step = {
+    target: "body",
+    placement: "center",
+    content:
+        "A quick note on access levels:\n\n• Without signing in — upload up to 100 MB total; your images stay on this device.\n• Guest login — adds end-to-end encrypted group rooms and folders (still 100 MB personal / 50 MB group).\n• Full account — unlimited storage, folders, and password-protected (secured) files.\n\nSign in any time to keep your earlier uploads and unlock more.",
+    disableBeacon: true,
+};
+
 
 export const uploadSteps: Step[] = [
     {
@@ -20,9 +30,15 @@ export const uploadSteps: Step[] = [
         target: ".uploaded-file",
         content: "Click on this to get window to copy or view the image link.",
     }, {
+        target: ".secure-upload",
+        content: "Want it private? Turn on 'Secure with password' to lock an upload. This is a full-account feature — guests and visitors who aren't signed in are asked to sign in first.",
+        disableOverlay: true,
+        spotlightClicks: true,
+    }, {
         target: ".side-nav-dashboard",
         content: "You can visit your dashboard to view all your uploads anytime.",
-    }
+    },
+    accessTiersStep,
 ];
 
 
@@ -51,9 +67,15 @@ export const dashboardSteps: Step[] = [
         target: ".favorite",
         content: "Click on this to mark the image as favorite, so you can easily find it later.",
     }, {
+        target: ".secure",
+        content: "The lock protects a file with a password. It's a full-account feature — guests and not-signed-in visitors are prompted to sign in.",
+        disableOverlay: true,
+        spotlightClicks: true,
+    }, {
         target: ".delete",
         content: "Click on this to delete the image from your collection.",
-    }
+    },
+    accessTiersStep,
 ];
 
 
@@ -75,5 +97,37 @@ export const groupRoomSteps: Step[] = [
         content: "Every room you create or join appears here. Open one to share images and chat securely with members.",
         disableOverlay: true,
         spotlightClicks: true
-    }
+    }, {
+        target: "body",
+        placement: "center",
+        content: "Group rooms need at least a guest login — a full account isn't required. Not signed in yet? You'll be asked to sign in or continue as a guest when you open or create a room.",
+        disableBeacon: true,
+    },
+    accessTiersStep,
+];
+
+
+
+export const groupRoomIdSteps: Step[] = [
+    {
+        target: "body",
+        placement: "center",
+        content: "This is your group room — an end-to-end encrypted space. Only members can see the images shared here.",
+        disableBeacon: true,
+    }, {
+        target: ".group-image-list",
+        content: "Shared images appear here. Click any image to preview, copy its link, or download it.",
+        disableOverlay: true,
+        spotlightClicks: true,
+    }, {
+        target: ".group-members-panel",
+        content: "Members of this room are listed here, so you always know who can see what you share.",
+        disableOverlay: true,
+        spotlightClicks: true,
+    }, {
+        target: "body",
+        placement: "center",
+        content: "Use the upload button in the room header to share an image with everyone, and the search to find a specific one. A guest login is enough to take part — a full account isn't required for group rooms.",
+        disableBeacon: true,
+    },
 ];

@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import Joyride, { type CallBackProps, STATUS } from "react-joyride"
 import type { ImageMessage, GroupDetails, Member } from "@/lib/types"
 import { GroupDashboard } from "./group-dashboard"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
+import { groupRoomIdSteps } from "@/config/steps.tutorial"
 import { useLanguage } from "@/contexts/language-context"
 import { useIdentity } from "@/components/identity/identity-provider"
 import { GroupChatSkeleton } from "@/components/ui/shimmer"
@@ -26,6 +28,47 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const groupCode = searchParams.get("code")
   const [id, setId] = useState("")
   const { identity, loading: identityLoading } = useIdentity()
+
+  const [runTutorial, setRunTutorial] = useState(false)
+  const [stepIndex, setStepIndex] = useState(0)
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+    // Let the chatbot's "Start tutorial" button launch this tour on demand.
+    const handleStart = () => {
+      setStepIndex(0)
+      setRunTutorial(true)
+    }
+    window.addEventListener("pikdb:start-tutorial", handleStart)
+    return () => window.removeEventListener("pikdb:start-tutorial", handleStart)
+  }, [])
+
+  // First-time guided tour for the chat room (runs once the room has loaded).
+  useEffect(() => {
+    if (isLoading || !groupDetails) return
+    try {
+      const raw = localStorage.getItem("tutorial")
+      const obj = raw ? JSON.parse(raw) : {}
+      if (!obj.groupRoomId) {
+        setRunTutorial(true)
+        localStorage.setItem("tutorial", JSON.stringify({ ...obj, groupRoomId: true }))
+      }
+    } catch {
+      setRunTutorial(true)
+      localStorage.setItem("tutorial", JSON.stringify({ groupRoomId: true }))
+    }
+  }, [isLoading, groupDetails])
+
+  const handleJoyrideCallback = (data: CallBackProps) => {
+    const { status, index, type }: any = data
+    if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status)) {
+      setRunTutorial(false)
+      setStepIndex(0)
+    } else {
+      setStepIndex(index + (type === "step:after" ? 1 : 0))
+    }
+  }
 
 
   useEffect(() => {
@@ -178,7 +221,22 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   }
 
   return (
-    <GroupDashboard data={t} groupDetails={groupDetails} messages={messages} members={members} username={username}
-      groupCode={groupCode || ""} onImageUpload={handleImageUpload} onBack={() => router.push("/dashboard/group-room")} onLeaveGroup={handleLeaveGroup} />
+    <>
+      {isClient && (
+        <Joyride
+          steps={groupRoomIdSteps}
+          continuous
+          showSkipButton
+          scrollToFirstStep
+          showProgress
+          run={runTutorial}
+          stepIndex={stepIndex}
+          callback={handleJoyrideCallback}
+          styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
+        />
+      )}
+      <GroupDashboard data={t} groupDetails={groupDetails} messages={messages} members={members} username={username}
+        groupCode={groupCode || ""} onImageUpload={handleImageUpload} onBack={() => router.push("/dashboard/group-room")} onLeaveGroup={handleLeaveGroup} />
+    </>
   )
 }

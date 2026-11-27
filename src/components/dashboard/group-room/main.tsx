@@ -107,6 +107,13 @@ export default function GroupRoomPage() {
 
   useEffect(() => {
     setIsClient(true);
+    // Let the chatbot's "Start tutorial" button re-launch this tour on demand.
+    const handleStart = () => {
+      setStepIndex(0);
+      setRunTutorial(true);
+    };
+    window.addEventListener("pikdb:start-tutorial", handleStart);
+    return () => window.removeEventListener("pikdb:start-tutorial", handleStart);
   }, []);
 
   // First-time guided tour for the group room (runs once; tracked in localStorage).
