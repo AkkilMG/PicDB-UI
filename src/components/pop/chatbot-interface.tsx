@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { X, Send, RotateCw, Sparkles, GraduationCap, BookOpen } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
+import { requestTutorial } from "@/lib/tutorial"
 
 /**
  * Etherea — a scripted, human-like support assistant.
@@ -217,8 +218,6 @@ const COPY: Record<string, Pack> = {
   },
 }
 
-const TUTORIAL_PATH_PREFIXES = ["/dashboard", "/upload"]
-
 export default function ChatInterface({ onClose }: { onClose: () => void }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -276,19 +275,7 @@ export default function ChatInterface({ onClose }: { onClose: () => void }) {
   }
 
   const startTutorial = () => {
-    const onTutorialPage = TUTORIAL_PATH_PREFIXES.some(
-      (p) => pathname === p || pathname.startsWith(`${p}/`)
-    )
-    if (onTutorialPage) {
-      window.dispatchEvent(new CustomEvent("pikdb:start-tutorial"))
-    } else {
-      try {
-        sessionStorage.setItem("pikdb:autostart-tutorial", "1")
-      } catch {
-        /* ignore */
-      }
-      router.push("/dashboard")
-    }
+    requestTutorial(pathname, (href) => router.push(href))
     onClose()
   }
 

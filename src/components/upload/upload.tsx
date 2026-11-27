@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Message from "../pop/message";
 import DropUpload from "./drop_upload";
-import Joyride, { type CallBackProps, STATUS } from "react-joyride";
+import Joyride, { type CallBackProps, STATUS, type Step } from "react-joyride";
 import { enUpload, esUpload, hiUpload, ruUpload } from "@/config/text/upload.text";
 import { TutorialLauncher } from "@/components/common/tutorial-launcher";
 import { uploadSteps } from "@/config/steps.tutorial";
+import { filterExistingSteps } from "@/lib/tutorial";
 import Link from "next/link";
 import { Check, CloudUpload, Loader2, Lock, X } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
@@ -58,6 +59,15 @@ export default function Upload({
   const [runTutorial, setRunTutorial] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
+  const [tourSteps, setTourSteps] = useState<Step[]>(uploadSteps);
+
+  // Filter out steps whose target isn't on screen (so Joyride can't hang on a
+  // missing/hidden target), then run the tour from the start.
+  const beginTour = useCallback(() => {
+    setTourSteps(filterExistingSteps(uploadSteps));
+    setStepIndex(0);
+    setRunTutorial(true);
+  }, []);
 
   useEffect(() => {
     setIsClient(true);
@@ -69,14 +79,14 @@ export default function Upload({
       try {
         const tutorialObj = JSON.parse(tutorial);
         if (!tutorialObj.upload) {
-          setRunTutorial(true);
+          beginTour();
           localStorage.setItem("tutorial", JSON.stringify({ ...tutorialObj, upload: true }));
         }
       } catch (e) {
         console.log("Error parsing tutorial data:", e);
       }
     } else {
-      setRunTutorial(true);
+      beginTour();
       localStorage.setItem(
         "tutorial",
         JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
@@ -201,7 +211,7 @@ export default function Upload({
     <>
       {isClient && (
         <Joyride
-          steps={uploadSteps}
+          steps={tourSteps}
           continuous
           showSkipButton
           scrollToFirstStep
@@ -213,13 +223,7 @@ export default function Upload({
         />
       )}
 
-      <TutorialLauncher
-        pageKey="upload"
-        onStart={() => {
-          setStepIndex(0);
-          setRunTutorial(true);
-        }}
-      />
+      <TutorialLauncher pageKey="upload" onStart={beginTour} />
 
       <DropUpload uploadFile={handleFileChange} />
       {success && <Message message="Successfully uploaded the image." color={1} />}
@@ -237,7 +241,7 @@ export default function Upload({
           </div>
 
           <div
-            className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-cream/50 px-4 py-10 text-center transition-colors hover:border-leaf/50 hover:bg-cream"
+            className="upload-zone mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line bg-cream/50 px-4 py-10 text-center transition-colors hover:border-leaf/50 hover:bg-cream"
             onClick={() => document.getElementById("file")?.click()}
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface text-leaf shadow-sm">

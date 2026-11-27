@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Joyride, { type CallBackProps, STATUS } from "react-joyride";
+import Joyride, { type CallBackProps, STATUS, type Step } from "react-joyride";
 import { redirectToSignIn, redirectToGuestSignIn } from "@/lib/auth";
 import { groupRoomSteps } from "@/config/steps.tutorial";
+import { filterExistingSteps } from "@/lib/tutorial";
 import { Plus, UserPlus, Users } from "lucide-react";
 import { GroupsList } from "./groups-list";
 import { GroupCardsSkeleton } from "@/components/ui/shimmer";
@@ -47,6 +48,13 @@ export default function GroupRoomPage() {
   const [runTutorial, setRunTutorial] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [isClient, setIsClient] = useState(false);
+  const [tourSteps, setTourSteps] = useState<Step[]>(groupRoomSteps);
+
+  const beginTour = useCallback(() => {
+    setTourSteps(filterExistingSteps(groupRoomSteps));
+    setStepIndex(0);
+    setRunTutorial(true);
+  }, []);
   const { lang } = useLanguage();
   const t = langTextMap[lang] ?? enGroup;
   const router = useRouter();
@@ -117,14 +125,14 @@ export default function GroupRoomPage() {
       const raw = localStorage.getItem("tutorial");
       const obj = raw ? JSON.parse(raw) : {};
       if (!obj.groupRoom) {
-        setRunTutorial(true);
+        beginTour();
         localStorage.setItem("tutorial", JSON.stringify({ ...obj, groupRoom: true }));
       }
     } catch {
-      setRunTutorial(true);
+      beginTour();
       localStorage.setItem("tutorial", JSON.stringify({ groupRoom: true }));
     }
-  }, [isClient, username, loading]);
+  }, [isClient, username, loading, beginTour]);
 
   const handleJoyrideCallback = (data: CallBackProps) => {
     const { status, index, type }: any = data;
@@ -228,7 +236,7 @@ export default function GroupRoomPage() {
     <div className="flex flex-col gap-6">
       {isClient && (
         <Joyride
-          steps={groupRoomSteps}
+          steps={tourSteps}
           continuous
           showSkipButton
           scrollToFirstStep
@@ -240,13 +248,7 @@ export default function GroupRoomPage() {
         />
       )}
 
-      <TutorialLauncher
-        pageKey="groupRoom"
-        onStart={() => {
-          setStepIndex(0);
-          setRunTutorial(true);
-        }}
-      />
+      <TutorialLauncher pageKey="groupRoom" onStart={beginTour} />
 
       {username && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

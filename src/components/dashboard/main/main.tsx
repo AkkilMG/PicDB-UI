@@ -16,8 +16,9 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import Joyride, { CallBackProps, STATUS } from "react-joyride";
+import Joyride, { CallBackProps, STATUS, type Step } from "react-joyride";
 import { TutorialLauncher } from "@/components/common/tutorial-launcher";
+import { filterExistingSteps } from "@/lib/tutorial";
 
 import MainDashboardList from "./list";
 import StorageDrawer from "./storage-drawer";
@@ -117,6 +118,16 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
   const [runTutorial, setRunTutorial] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
+  const [tourSteps, setTourSteps] = useState<Step[]>(dashboardSteps);
+  const [wantFirstRun, setWantFirstRun] = useState(false);
+
+  // Filter out steps whose target isn't on screen (so Joyride can't hang on a
+  // missing/hidden target), then run the tour from the start.
+  const beginTour = useCallback(() => {
+    setTourSteps(filterExistingSteps(dashboardSteps));
+    setStepIndex(0);
+    setRunTutorial(true);
+  }, []);
 
   const fv = data.folderView;
   const isRoot = currentPath === ROOT_FOLDER;
@@ -130,20 +141,29 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
       try {
         const tutorialObj = JSON.parse(tutorial);
         if (!tutorialObj.dashboard) {
-          setRunTutorial(true);
+          setWantFirstRun(true);
           localStorage.setItem("tutorial", JSON.stringify({ ...tutorialObj, dashboard: true }));
         }
       } catch {
         /* ignore malformed tutorial state */
       }
     } else {
-      setRunTutorial(true);
+      setWantFirstRun(true);
       localStorage.setItem(
         "tutorial",
         JSON.stringify({ upload: false, dashboard: false, trash: false, report: false })
       );
     }
   }, []);
+
+  // Start the first-visit tour only once the library has loaded, so image/list
+  // targets exist and aren't filtered out.
+  useEffect(() => {
+    if (wantFirstRun && !loading) {
+      setWantFirstRun(false);
+      beginTour();
+    }
+  }, [wantFirstRun, loading, beginTour]);
 
   const loadFolders = useCallback(async () => {
     setFoldersLoading(true);
@@ -439,7 +459,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
     <>
       {isClient && (
         <Joyride
-          steps={dashboardSteps}
+          steps={tourSteps}
           continuous
           showSkipButton
           scrollToFirstStep
@@ -451,14 +471,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         />
       )}
 
-      <TutorialLauncher
-        pageKey="dashboard"
-        label={data.main.tutorial}
-        onStart={() => {
-          setStepIndex(0);
-          setRunTutorial(true);
-        }}
-      />
+      <TutorialLauncher pageKey="dashboard" label={data.main.tutorial} onStart={beginTour} />
 
       {id && !close && (
         isMobile ? (

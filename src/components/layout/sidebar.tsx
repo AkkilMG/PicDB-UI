@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronLeft, ChevronRight, Settings, X, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight, GraduationCap, Settings, X, Zap } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { requestTutorial } from "@/lib/tutorial";
 import { useLanguage } from "@/contexts/language-context";
 import { useLibrary } from "@/contexts/library-context";
 import { useIdentity } from "@/components/identity/identity-provider";
@@ -43,6 +45,7 @@ export default function Sidebar({
   onToggleCompact,
 }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { lang } = useLanguage();
   const { storageUsed } = useLibrary();
   const { identity } = useIdentity();
@@ -140,6 +143,7 @@ export default function Sidebar({
                 title={compact ? labels[item.key] : undefined}
                 className={cn(
                   active ? "app-sidebar-link-active" : "app-sidebar-link",
+                  `side-nav-${item.key}`,
                   compact && "lg:justify-center lg:px-0"
                 )}
               >
@@ -180,6 +184,24 @@ export default function Sidebar({
                 {userText.adminPanelDescription}
               </p>
             </div>
+          )}
+
+          {variant === "user" && (
+            <button
+              type="button"
+              onClick={() => {
+                requestTutorial(pathname, (href) => router.push(href));
+                onClose();
+              }}
+              title={userText.takeTour}
+              className={cn(
+                "app-sidebar-link w-full",
+                compact && "lg:justify-center lg:px-0"
+              )}
+            >
+              <GraduationCap className="h-[18px] w-[18px] shrink-0" />
+              <span className={cn("truncate", compact && "lg:hidden")}>{userText.takeTour}</span>
+            </button>
           )}
 
           <Link

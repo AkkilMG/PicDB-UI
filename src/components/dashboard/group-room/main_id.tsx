@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import Joyride, { type CallBackProps, STATUS } from "react-joyride"
+import Joyride, { type CallBackProps, STATUS, type Step } from "react-joyride"
 import type { ImageMessage, GroupDetails, Member } from "@/lib/types"
 import { GroupDashboard } from "./group-dashboard"
 import { enGroup, esGroup, ruGroup, hiGroup } from "@/config/text/group.text"
 import { groupRoomIdSteps } from "@/config/steps.tutorial"
+import { filterExistingSteps } from "@/lib/tutorial"
 import { TutorialLauncher } from "@/components/common/tutorial-launcher"
 import { useLanguage } from "@/contexts/language-context"
 import { useIdentity } from "@/components/identity/identity-provider"
@@ -33,6 +34,13 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const [runTutorial, setRunTutorial] = useState(false)
   const [stepIndex, setStepIndex] = useState(0)
   const [isClient, setIsClient] = useState(false)
+  const [tourSteps, setTourSteps] = useState<Step[]>(groupRoomIdSteps)
+
+  const beginTour = useCallback(() => {
+    setTourSteps(filterExistingSteps(groupRoomIdSteps))
+    setStepIndex(0)
+    setRunTutorial(true)
+  }, [])
 
   useEffect(() => {
     setIsClient(true)
@@ -45,14 +53,14 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       const raw = localStorage.getItem("tutorial")
       const obj = raw ? JSON.parse(raw) : {}
       if (!obj.groupRoomId) {
-        setRunTutorial(true)
+        beginTour()
         localStorage.setItem("tutorial", JSON.stringify({ ...obj, groupRoomId: true }))
       }
     } catch {
-      setRunTutorial(true)
+      beginTour()
       localStorage.setItem("tutorial", JSON.stringify({ groupRoomId: true }))
     }
-  }, [isLoading, groupDetails])
+  }, [isLoading, groupDetails, beginTour])
 
   const handleJoyrideCallback = (data: CallBackProps) => {
     const { status, index, type }: any = data
@@ -218,7 +226,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
     <>
       {isClient && (
         <Joyride
-          steps={groupRoomIdSteps}
+          steps={tourSteps}
           continuous
           showSkipButton
           scrollToFirstStep
@@ -229,13 +237,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
           styles={{ options: { primaryColor: "#6dbb64", zIndex: 10000 } }}
         />
       )}
-      <TutorialLauncher
-        pageKey="groupRoomId"
-        onStart={() => {
-          setStepIndex(0)
-          setRunTutorial(true)
-        }}
-      />
+      <TutorialLauncher pageKey="groupRoomId" onStart={beginTour} />
       <GroupDashboard data={t} groupDetails={groupDetails} messages={messages} members={members} username={username}
         groupCode={groupCode || ""} onImageUpload={handleImageUpload} onBack={() => router.push("/dashboard/group-room")} onLeaveGroup={handleLeaveGroup} />
     </>

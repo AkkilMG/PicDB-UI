@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaLightbulb } from "react-icons/fa6";
 import { GraduationCap } from "lucide-react";
-
-const AUTOSTART_KEY = "pikdb:autostart-tutorial";
+import { TUTORIAL_AUTOSTART_KEY, TUTORIAL_EVENT } from "@/lib/tutorial";
 
 /** Whether this page's tour has already been seen/completed (localStorage flag). */
 function hasSeen(pageKey: string): boolean {
@@ -54,17 +53,17 @@ export function TutorialLauncher({
 
   useEffect(() => {
     const handler = () => request();
-    window.addEventListener("pikdb:start-tutorial", handler);
-    // Consume a cross-page autostart request (e.g. chatbot → dashboard).
+    window.addEventListener(TUTORIAL_EVENT, handler);
+    // Consume a cross-page autostart request (e.g. chatbot/sidebar → dashboard).
     try {
-      if (sessionStorage.getItem(AUTOSTART_KEY)) {
-        sessionStorage.removeItem(AUTOSTART_KEY);
+      if (sessionStorage.getItem(TUTORIAL_AUTOSTART_KEY)) {
+        sessionStorage.removeItem(TUTORIAL_AUTOSTART_KEY);
         request();
       }
     } catch {
       /* ignore */
     }
-    return () => window.removeEventListener("pikdb:start-tutorial", handler);
+    return () => window.removeEventListener(TUTORIAL_EVENT, handler);
   }, [request]);
 
   const confirmReplay = () => {
