@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { redirectToProvider, redirectToSignIn, redirectToSignUp } from "@/lib/auth";
 import {
   Bell,
@@ -15,6 +15,7 @@ import {
   Mic,
   Monitor,
   PanelLeft,
+  Search,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -50,51 +51,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { AppLanguage, PermissionValue } from "@/lib/preferences";
+import type { PermissionValue } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 import { enSettings, esSettings, ruSettings, hiSettings, jaSettings, ptSettings, zhSettings, arSettings, deSettings, filSettings, viSettings, bnSettings, knSettings, trSettings, idSettings, taSettings, mrSettings, teSettings, mlSettings, guSettings, paSettings, haSettings, yoSettings, igSettings, mkSettings, sqSettings, urSettings, faSettings, heSettings, nlSettings, fiSettings, itSettings, frSettings, msSettings, thSettings, siSettings } from '@/config/text/settings.text';
+import { LANGUAGES as ALL_LANGUAGES, getLanguagesByRegion, type LanguageOption } from "@/config/text/languages";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import LanguageFlag from "@/components/layout/language-flag";
 import ActiveSessions from "@/components/settings/active-sessions";
 
 const langTextMap = { en: enSettings, es: esSettings, ru: ruSettings, hi: hiSettings, ja: jaSettings, pt: ptSettings, zh: zhSettings, ar: arSettings, de: deSettings, fil: filSettings, vi: viSettings, bn: bnSettings, kn: knSettings, tr: trSettings, id: idSettings, ta: taSettings, mr: mrSettings, te: teSettings, ml: mlSettings, gu: guSettings, pa: paSettings, ha: haSettings, yo: yoSettings, ig: igSettings, mk: mkSettings, sq: sqSettings, ur: urSettings, fa: faSettings, he: heSettings, nl: nlSettings, fi: fiSettings, it: itSettings, fr: frSettings, ms: msSettings, th: thSettings, si: siSettings } as const;
-
-const LANGUAGES: { value: AppLanguage; label: string }[] = [
-  { value: "en", label: "English" },
-  { value: "es", label: "Español" },
-  { value: "ru", label: "Русский" },
-  { value: "hi", label: "हिन्दी" },
-  { value: "ja", label: "日本語" },
-  { value: "pt", label: "Português" },
-  { value: "zh", label: "中文" },
-  { value: "ar", label: "العربية" },
-  { value: "de", label: "Deutsch" },
-  { value: "fil", label: "Filipino" },
-  { value: "vi", label: "Tiếng Việt" },
-  { value: "bn", label: "বাংলা" },
-  { value: "kn", label: "ಕನ್ನಡ" },
-  { value: "tr", label: "Türkçe" },
-  { value: "id", label: "Bahasa Indonesia" },
-  { value: "ta", label: "தமிழ்" },
-  { value: "mr", label: "मराठी" },
-  { value: "te", label: "తెలుగు" },
-  { value: "ml", label: "മലയാളം" },
-  { value: "gu", label: "ગુજરાતી" },
-  { value: "pa", label: "ਪੰਜਾਬੀ" },
-  { value: "ha", label: "Hausa" },
-  { value: "yo", label: "Yorùbá" },
-  { value: "ig", label: "Igbo" },
-  { value: "mk", label: "Македонски" },
-  { value: "sq", label: "Shqip" },
-  { value: "ur", label: "اردو" },
-  { value: "fa", label: "فارسی" },
-  { value: "he", label: "עברית" },
-  { value: "nl", label: "Nederlands" },
-  { value: "fi", label: "Suomi" },
-  { value: "it", label: "Italiano" },
-  { value: "fr", label: "Français" },
-  { value: "ms", label: "Bahasa Melayu" },
-  { value: "th", label: "ภาษาไทย" },
-  { value: "si", label: "සිංහල" },
-];
 
 const PERMISSION_ITEMS = [
   { key: "camera", textKey: "camera", icon: Camera },
@@ -174,6 +144,29 @@ export default function SettingsPage() {
   const [showCreateTokenDialog, setShowCreateTokenDialog] = useState(false);
   const [generatedToken, setGeneratedToken] = useState<string | null>(null);
   const [tokenCopied, setTokenCopied] = useState(false);
+
+  // Language picker state
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [langSearch, setLangSearch] = useState("");
+
+  const filteredLanguages = useMemo(() => {
+    if (!langSearch.trim()) return getLanguagesByRegion();
+    const q = langSearch.toLowerCase();
+    const result: Record<string, LanguageOption[]> = {};
+    for (const opt of ALL_LANGUAGES) {
+      if (
+        opt.label.toLowerCase().includes(q) ||
+        opt.native.toLowerCase().includes(q) ||
+        opt.code.toLowerCase().includes(q)
+      ) {
+        if (!result[opt.region]) result[opt.region] = [];
+        result[opt.region].push(opt);
+      }
+    }
+    return result;
+  }, [langSearch]);
+
+  const currentLanguage = ALL_LANGUAGES.find((l) => l.code === preferences.language);
 
   const statusLabels: Record<PermissionValue, string> = {
     granted: t.allowed,
@@ -506,22 +499,73 @@ export default function SettingsPage() {
               <div className="mt-4 space-y-4">
                 <div>
                   <p className="app-label">{t.language}</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {LANGUAGES.map((language) => (
-                      <button
-                        key={language.value}
-                        type="button"
-                        onClick={() => void updatePreferences({ language: language.value })}
-                        className={cn(
-                          "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
-                          preferences.language === language.value
-                            ? "border-leaf bg-leaf-soft text-leaf"
-                            : "border-line bg-surface text-ink-soft hover:text-ink"
-                        )}
-                      >
-                        {language.label}
-                      </button>
-                    ))}
+                  <div className="mt-2">
+                    <DropdownMenu open={langDropdownOpen} onOpenChange={(open) => { setLangDropdownOpen(open); if (!open) setLangSearch(""); }}>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:bg-cream"
+                        >
+                          {currentLanguage ? (
+                            <>
+                              <LanguageFlag flag={currentLanguage.flag} label={currentLanguage.label} size={20} />
+                              <span>{currentLanguage.native}</span>
+                            </>
+                          ) : (
+                            <span className="text-mutedInk">Select language</span>
+                          )}
+                          <svg className="h-3.5 w-3.5 text-mutedInk" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start" className="w-64 max-h-80 overflow-y-auto scrollbar p-0">
+                        {/* Search input */}
+                        <div className="sticky top-0 z-10 border-b border-line bg-cream px-2 py-1.5">
+                          <div className="relative">
+                            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mutedInk" />
+                            <input
+                              value={langSearch}
+                              onChange={(e) => setLangSearch(e.target.value)}
+                              placeholder="Search language…"
+                              className="h-7 w-full rounded-lg border border-line bg-surface pl-7 pr-2 text-xs text-ink outline-none placeholder:text-mutedInk focus:border-leaf focus:ring-1 focus:ring-leaf/20"
+                              onKeyDown={(e) => e.stopPropagation()}
+                            />
+                          </div>
+                        </div>
+                        {/* Grouped language list */}
+                        <div className="py-1">
+                          {Object.entries(filteredLanguages).map(([region, langs]) => (
+                            <div key={region}>
+                              <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-mutedInk">
+                                {region}
+                              </div>
+                              {langs.map((opt) => {
+                                const isSelected = preferences.language === opt.code;
+                                return (
+                                  <DropdownMenuItem
+                                    key={opt.code}
+                                    onClick={() => {
+                                      void updatePreferences({ language: opt.code });
+                                      setLangDropdownOpen(false);
+                                      setLangSearch("");
+                                    }}
+                                    className={cn(
+                                      "flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-xs",
+                                      isSelected && "bg-cream font-semibold text-ink"
+                                    )}
+                                  >
+                                    <LanguageFlag flag={opt.flag} label={opt.label} size={20} />
+                                    <span className="flex-1 truncate">{opt.native}</span>
+                                    {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-leaf" />}
+                                  </DropdownMenuItem>
+                                );
+                              })}
+                            </div>
+                          ))}
+                        </div>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </div>
 

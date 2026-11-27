@@ -4,18 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Check, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
-import { useLanguage } from "@/contexts/language-context";
+import { ArrowRight, Check, ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useLanguage, type Lang } from "@/contexts/language-context";
 import { useSettings } from "@/contexts/settings-context";
 import { headerTextMap, type HeaderText } from "@/config/text/header.text";
+import { LANGUAGES, getLanguagesByRegion, type LanguageOption } from "@/config/text/languages";
+import LanguageFlag from "@/components/layout/language-flag";
 import { cn } from "@/lib/utils";
-
-const LANGUAGES = [
-  { id: "en" as const, name: "English", short: "EN", icon: "/assets/images/english.webp" },
-  { id: "es" as const, name: "Español", short: "ES", icon: "/assets/images/spanish.webp" },
-  { id: "ru" as const, name: "Русский", short: "RU", icon: "/assets/images/russian.webp" },
-  { id: "hi" as const, name: "हिन्दी", short: "HI", icon: "/assets/images/hindi.webp" },
-];
 
 const TEXT_SIZE_LABEL_INDEX = { normal: 0, large: 1, xlarge: 2 } as const;
 const TEXT_SIZE_NEXT = { normal: "large", large: "xlarge", xlarge: "normal" } as const;
@@ -28,11 +23,29 @@ export default function Header() {
 
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langSearch, setLangSearch] = useState("");
   const langRef = useRef<HTMLDivElement>(null);
 
-  const current = LANGUAGES.find((item) => item.id === lang) ?? LANGUAGES[0];
+  const current = LANGUAGES.find((item) => item.code === lang) ?? LANGUAGES[0];
   const isHome = pathname === "/";
   const sectionHref = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
+
+  const filteredLanguages = useMemo(() => {
+    if (!langSearch.trim()) return getLanguagesByRegion();
+    const q = langSearch.toLowerCase();
+    const result: Record<string, LanguageOption[]> = {};
+    for (const opt of LANGUAGES) {
+      if (
+        opt.label.toLowerCase().includes(q) ||
+        opt.native.toLowerCase().includes(q) ||
+        opt.code.toLowerCase().includes(q)
+      ) {
+        if (!result[opt.region]) result[opt.region] = [];
+        result[opt.region].push(opt);
+      }
+    }
+    return result;
+  }, [langSearch]);
 
   const navItems = useMemo(
     () => [
@@ -42,7 +55,6 @@ export default function Header() {
       { label: t.nav.secure, href: sectionHref("secure") },
       { label: t.nav.reviews, href: "/testimonials" },
     ],
-    // sectionHref closes over isHome and pathname, which is enough here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [isHome, t]
   );
@@ -80,10 +92,11 @@ export default function Header() {
     void updatePreferences({ theme: isDark ? "light" : "dark" });
   };
 
-  const selectLanguage = (id: (typeof LANGUAGES)[number]["id"]) => {
-    setLanguage(id);
-    void updatePreferences({ language: id });
+  const selectLanguage = (code: Lang) => {
+    setLanguage(code);
+    void updatePreferences({ language: code });
     setLangOpen(false);
+    setLangSearch("");
   };
 
   return (
@@ -143,6 +156,7 @@ export default function Header() {
               </sup>
             </button>
 
+            {/* ── Language picker with all 36 languages ── */}
             <div className="relative" ref={langRef}>
               <button
                 type="button"
@@ -152,42 +166,52 @@ export default function Header() {
                 aria-label={t.language}
                 className="pk-btn pk-card flex items-center gap-2 rounded-full py-1.5 pl-2 pr-2.5 text-sm font-semibold text-ink sm:pr-3"
               >
-                <Image
-                  src={current.icon}
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 rounded-full"
-                />
-                <span>{current.short}</span>
+                <LanguageFlag flag={current.flag} label={current.label} size={24} />
+                <span>{current.code.toUpperCase()}</span>
                 <ChevronDown className="hidden h-3.5 w-3.5 text-ink/60 sm:block" />
               </button>
               {langOpen && (
                 <div
                   role="listbox"
                   aria-label={t.language}
-                  className="pk-card absolute right-0 mt-2 w-48 rounded-2xl p-1.5 text-sm font-medium"
+                  className="pk-card absolute right-0 mt-2 w-60 rounded-2xl p-0 text-sm font-medium shadow-xl"
                 >
-                  {LANGUAGES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="option"
-                      aria-selected={item.id === lang}
-                      onClick={() => selectLanguage(item.id)}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-ink transition hover:bg-sun/40"
-                    >
-                      <Image
-                        src={item.icon}
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="h-6 w-6 rounded-full"
+                  {/* Search */}
+                  <div className="sticky top-0 z-10 border-b border-line/40 bg-bg/95 backdrop-blur-sm px-3 py-2 rounded-t-2xl">
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-mutedInk" />
+                      <input
+                        value={langSearch}
+                        onChange={(e) => setLangSearch(e.target.value)}
+                        placeholder="Search language…"
+                        className="h-7 w-full rounded-lg border border-line bg-surface pl-7 pr-2 text-xs text-ink outline-none placeholder:text-mutedInk focus:border-leaf focus:ring-1 focus:ring-leaf/20"
                       />
-                      <span>{item.name}</span>
-                      {item.id === lang && <Check className="ml-auto h-4 w-4 text-sky" />}
-                    </button>
-                  ))}
+                    </div>
+                  </div>
+                  {/* Grouped language list */}
+                  <div className="max-h-72 overflow-y-auto scrollbar p-1.5">
+                    {Object.entries(filteredLanguages).map(([region, langs]) => (
+                      <div key={region}>
+                        <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-mutedInk">
+                          {region}
+                        </div>
+                        {langs.map((item) => (
+                          <button
+                            key={item.code}
+                            type="button"
+                            role="option"
+                            aria-selected={item.code === lang}
+                            onClick={() => selectLanguage(item.code)}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-ink transition hover:bg-sun/40"
+                          >
+                            <LanguageFlag flag={item.flag} label={item.label} size={24} />
+                            <span className="flex-1 text-sm">{item.native}</span>
+                            {item.code === lang && <Check className="h-4 w-4 shrink-0 text-sky" />}
+                          </button>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -262,7 +286,27 @@ export default function Header() {
                 {t.dashboard}
               </Link>
             </nav>
-            <div className="mt-5 grid gap-2">
+            {/* Language picker in mobile menu */}
+            <div className="mt-4 border-t border-ink/10 pt-4">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/60">{t.language}</p>
+              <div className="grid max-h-48 grid-cols-2 gap-1 overflow-y-auto">
+                {LANGUAGES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => selectLanguage(item.code)}
+                    className={cn(
+                      "flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-medium transition hover:bg-sun/40",
+                      item.code === lang && "bg-leaf-soft text-leaf font-semibold"
+                    )}
+                  >
+                    <LanguageFlag flag={item.flag} label={item.label} size={20} />
+                    <span className="truncate">{item.native}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4 grid gap-2">
               <Link
                 href="/upload"
                 onClick={() => setMobileOpen(false)}

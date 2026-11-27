@@ -271,10 +271,10 @@ export default function Upload({
                   <Lock className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-ink">Secure with password</p>
+                  <p className="text-xs font-semibold text-ink">{data.secure.title}</p>
                   <p className="text-[11px] text-mutedInk">
-                    Require a password to view this upload.
-                    {!isAccount && " Full account only."}
+                    {data.secure.description}
+                    {!isAccount && ` ${data.secure.fullAccountOnly}`}
                   </p>
                 </div>
               </div>
@@ -282,7 +282,7 @@ export default function Upload({
                 type="button"
                 role="switch"
                 aria-checked={secured && isAccount}
-                aria-label="Secure with password"
+                aria-label={data.secure.title}
                 onClick={handleToggleSecure}
                 className={cn(
                   "relative h-6 w-11 shrink-0 rounded-full transition-colors",
@@ -301,11 +301,11 @@ export default function Upload({
 
             {!isAccount && showSecureAuth && (
               <p className="mt-2.5 rounded-lg border border-amberAccent/40 bg-amberAccent/10 px-3 py-2 text-[11px] text-ink-soft">
-                Password protection is available on a full account.{" "}
+                {data.secure.fullAccountMsg}{" "}
                 <Link href="/signin" className="font-semibold text-leaf hover:underline">
-                  Sign in
+                  {data.gate.signIn}
                 </Link>{" "}
-                to use it.
+                {data.secure.signInToUse}
               </p>
             )}
 
@@ -314,7 +314,7 @@ export default function Upload({
                 type="password"
                 value={securePassword}
                 onChange={(event) => setSecurePassword(event.target.value)}
-                placeholder="Set a password (min 4 characters)"
+                placeholder={data.secure.passwordPlaceholder}
                 className="app-input mt-3"
                 autoComplete="new-password"
               />
@@ -335,7 +335,7 @@ export default function Upload({
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium text-ink">{file.name}</span>
                       <span className="shrink-0 text-[11px] font-semibold text-mutedInk">
-                        {file.progress === 100 ? "Done" : `${file.progress}%`}
+                        {file.progress === 100 ? data.queue.done : `${file.progress}%`}
                       </span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-cream">

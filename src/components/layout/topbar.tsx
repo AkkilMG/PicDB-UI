@@ -64,6 +64,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { LANGUAGES, getLanguagesByRegion, type LanguageOption } from "@/config/text/languages";
+import LanguageFlag from "@/components/layout/language-flag";
 import { useState, useMemo } from "react";
 
 const sideNavMap: Record<Lang, typeof enSideNav> = {
@@ -134,7 +135,7 @@ function LanguagePicker() {
           <Languages className="h-4 w-4" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 max-h-80 overflow-y-auto scrollbar">
+      <DropdownMenuContent align="end" className="w-60 max-h-80 overflow-y-auto scrollbar">
         {/* Search input */}
         <div className="sticky top-0 z-10 border-b border-line bg-cream px-2 py-1.5">
           <div className="relative">
@@ -158,11 +159,12 @@ function LanguagePicker() {
                 key={opt.code}
                 onClick={() => { setLanguage(opt.code); setSearch(""); }}
                 className={cn(
-                  "flex cursor-pointer items-center justify-between text-sm",
+                  "flex cursor-pointer items-center gap-2 text-sm",
                   lang === opt.code && "bg-cream font-semibold text-ink"
                 )}
               >
-                <span>{opt.native}</span>
+                <LanguageFlag flag={opt.flag} label={opt.label} />
+                <span className="flex-1">{opt.native}</span>
                 {lang === opt.code && <span className="text-leaf">✓</span>}
               </DropdownMenuItem>
             ))}

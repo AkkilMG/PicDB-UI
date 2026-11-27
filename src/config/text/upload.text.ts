@@ -54,6 +54,18 @@ export const enUpload = {
         approachingBody: "Sign in to remove the limit, sync your library across devices, and create folders.",
         used: "Used:",
         signIn: "Sign in",
+    },
+    secure: {
+        title: "Secure with password",
+        description: "Require a password to view this upload.",
+        fullAccountOnly: "Full account only.",
+        fullAccountMsg: "Password protection is available on a full account.",
+        signInToUse: "to use it.",
+        passwordPlaceholder: "Set a password (min 4 characters)",
+        passwordMin: "Password must be at least 4 characters.",
+    },
+    queue: {
+        done: "Done",
     }
 }
 
@@ -113,6 +125,18 @@ export const esUpload = {
         approachingBody: "Inicia sesión para eliminar el límite, sincronizar tu biblioteca entre dispositivos y crear carpetas.",
         used: "Usado:",
         signIn: "Iniciar sesión",
+    },
+    secure: {
+        title: "Proteger con contraseña",
+        description: "Requiere contraseña para ver esta subida.",
+        fullAccountOnly: "Solo cuenta completa.",
+        fullAccountMsg: "La protección por contraseña está disponible en una cuenta completa.",
+        signInToUse: "para usarla.",
+        passwordPlaceholder: "Establece una contraseña (mín. 4 caracteres)",
+        passwordMin: "La contraseña debe tener al menos 4 caracteres.",
+    },
+    queue: {
+        done: "Hecho",
     }
 }
 
@@ -172,6 +196,18 @@ export const ruUpload = {
         approachingBody: "Войдите, чтобы снять лимит, синхронизировать библиотеку между устройствами и создавать папки.",
         used: "Использовано:",
         signIn: "Войти",
+    },
+    secure: {
+        title: "Защитить паролем",
+        description: "Требуется пароль для просмотра этой загрузки.",
+        fullAccountOnly: "Только для полного аккаунта.",
+        fullAccountMsg: "Защита паролем доступна на полном аккаунте.",
+        signInToUse: "чтобы использовать.",
+        passwordPlaceholder: "Установите пароль (мин. 4 символа)",
+        passwordMin: "Пароль должен содержать не менее 4 символов.",
+    },
+    queue: {
+        done: "Готово",
     }
 }
 
@@ -231,6 +267,18 @@ export const hiUpload = {
         approachingBody: "सीमा हटाने, अपनी लाइब्रेरी को उपकरणों में सिंक करने और फ़ोल्डर बनाने के लिए साइन इन करें।",
         used: "उपयोग:",
         signIn: "साइन इन करें",
+    },
+    secure: {
+        title: "पासवर्ड से सुरक्षित करें",
+        description: "इस अपलोड को देखने के लिए पासवर्ड आवश्यक।",
+        fullAccountOnly: "केवल पूर्ण खाता।",
+        fullAccountMsg: "पासवर्ड सुरक्षा पूर्ण खाते पर उपलब्ध है।",
+        signInToUse: "उपयोग करने के लिए।",
+        passwordPlaceholder: "पासवर्ड सेट करें (न्यूनतम 4 अक्षर)",
+        passwordMin: "पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।",
+    },
+    queue: {
+        done: "हो गया",
     }
 }
 
@@ -290,6 +338,18 @@ export const jaUpload = {
         approachingBody: "サインインして制限を解除し、ライブラリをデバイス間で同期し、フォルダを作成しましょう。",
         used: "使用量:",
         signIn: "サインイン",
+    },
+    secure: {
+        title: "パスワードで保護",
+        description: "このアップロードの閲覧にパスワードが必要です。",
+        fullAccountOnly: "フルアカウントのみ。",
+        fullAccountMsg: "パスワード保護はフルアカウントで利用できます。",
+        signInToUse: "して使用。",
+        passwordPlaceholder: "パスワードを設定（最低4文字）",
+        passwordMin: "パスワードは4文字以上必要です。",
+    },
+    queue: {
+        done: "完了",
     }
 }
 
@@ -349,6 +409,18 @@ export const ptUpload = {
         approachingBody: "Entre para remover o limite, sincronizar sua biblioteca entre dispositivos e criar pastas.",
         used: "Usado:",
         signIn: "Entrar",
+    },
+    secure: {
+        title: "Proteger com senha",
+        description: "Exija uma senha para visualizar este upload.",
+        fullAccountOnly: "Apenas conta completa.",
+        fullAccountMsg: "A proteção por senha está disponível em uma conta completa.",
+        signInToUse: "para usá-la.",
+        passwordPlaceholder: "Defina uma senha (mín. 4 caracteres)",
+        passwordMin: "A senha deve ter pelo menos 4 caracteres.",
+    },
+    queue: {
+        done: "Concluído",
     }
 }
 
@@ -408,6 +480,18 @@ export const zhUpload = {
         approachingBody: "登录以解除限额、跨设备同步图库并创建文件夹。",
         used: "已使用：",
         signIn: "登录",
+    },
+    secure: {
+        title: "使用密码保护",
+        description: "需要密码才能查看此上传。",
+        fullAccountOnly: "仅限完整账户。",
+        fullAccountMsg: "密码保护仅在完整账户上可用。",
+        signInToUse: "以使用它。",
+        passwordPlaceholder: "设置密码（至少4个字符）",
+        passwordMin: "密码必须至少4个字符。",
+    },
+    queue: {
+        done: "完成",
     }
 }
 
@@ -467,6 +551,18 @@ export const arUpload = {
         approachingBody: "سجّل الدخول لإزالة الحد ومزامنة مكتبتك عبر الأجهزة وإنشاء مجلدات.",
         used: "المستخدم:",
         signIn: "تسجيل الدخول",
+    },
+    secure: {
+        title: "حماية بكلمة مرور",
+        description: "طلب كلمة مرور لعرض هذا الرفع.",
+        fullAccountOnly: "حساب كامل فقط.",
+        fullAccountMsg: "حماية كلمة المرور متاحة على حساب كامل.",
+        signInToUse: "لاستخدامها.",
+        passwordPlaceholder: "عيّن كلمة مرور (4 أحرف على الأقل)",
+        passwordMin: "يجب أن تكون كلمة المرور 4 أحرف على الأقل.",
+    },
+    queue: {
+        done: "تم",
     }
 }
 
@@ -526,6 +622,18 @@ export const deUpload = {
         approachingBody: "Melden Sie sich an, um das Limit aufzuheben, Ihre Bibliothek geräteübergreifend zu synchronisieren und Ordner zu erstellen.",
         used: "Verwendet:",
         signIn: "Anmelden",
+    },
+    secure: {
+        title: "Mit Passwort sichern",
+        description: "Passwort erforderlich, um diesen Upload anzuzeigen.",
+        fullAccountOnly: "Nur vollständiges Konto.",
+        fullAccountMsg: "Passwortschutz ist auf einem vollständigen Konto verfügbar.",
+        signInToUse: "um es zu nutzen.",
+        passwordPlaceholder: "Passwort festlegen (min. 4 Zeichen)",
+        passwordMin: "Das Passwort muss mindestens 4 Zeichen lang sein.",
+    },
+    queue: {
+        done: "Fertig",
     }
 }
 
@@ -585,6 +693,18 @@ export const filUpload = {
         approachingBody: "Mag-sign in para alisin ang limitasyon, i-sync ang iyong library sa iba't ibang device, at gumawa ng mga folder.",
         used: "Nagamit:",
         signIn: "Mag-sign in",
+    },
+    secure: {
+        title: "Protektahan ng password",
+        description: "Magkailangan ng password para makita ang upload na ito.",
+        fullAccountOnly: "Full account lamang.",
+        fullAccountMsg: "Available ang proteksyon sa password sa full account.",
+        signInToUse: "para magamit ito.",
+        passwordPlaceholder: "Mag-set ng password (min. 4 na character)",
+        passwordMin: "Ang password ay dapat na hindi bababa sa 4 na character.",
+    },
+    queue: {
+        done: "Tapos na",
     }
 }
 
@@ -644,6 +764,18 @@ export const viUpload = {
         approachingBody: "Đăng nhập để xóa giới hạn, đồng bộ thư viện trên các thiết bị và tạo thư mục.",
         used: "Đã dùng:",
         signIn: "Đăng nhập",
+    },
+    secure: {
+        title: "Bảo vệ bằng mật khẩu",
+        description: "Yêu cầu mật khẩu để xem tải lên này.",
+        fullAccountOnly: "Chỉ tài khoản đầy đủ.",
+        fullAccountMsg: "Bảo vệ mật khẩu có sẵn trên tài khoản đầy đủ.",
+        signInToUse: "để sử dụng.",
+        passwordPlaceholder: "Đặt mật khẩu (tối thiểu 4 ký tự)",
+        passwordMin: "Mật khẩu phải có ít nhất 4 ký tự.",
+    },
+    queue: {
+        done: "Xong",
     }
 }
 
@@ -703,6 +835,18 @@ export const bnUpload = {
         approachingBody: "সীমা সরাতে, ডিভাইস জুড়ে লাইব্রেরি সিঙ্ক করতে এবং ফোল্ডার তৈরি করতে সাইন ইন করুন।",
         used: "ব্যবহৃত:",
         signIn: "সাইন ইন",
+    },
+    secure: {
+        title: "পাসওয়ার্ড দিয়ে সুরক্ষিত করুন",
+        description: "এই আপলোড দেখতে পাসওয়ার্ড প্রয়োজন।",
+        fullAccountOnly: "শুধুমাত্র সম্পূর্ণ অ্যাকাউন্ট।",
+        fullAccountMsg: "পাসওয়ার্ড সুরক্ষা সম্পূর্ণ অ্যাকাউন্টে উপলব্ধ।",
+        signInToUse: "ব্যবহার করতে।",
+        passwordPlaceholder: "পাসওয়ার্ড সেট করুন (ন্যূনতম ৪ অক্ষর)",
+        passwordMin: "পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।",
+    },
+    queue: {
+        done: "সম্পন্ন",
     }
 }
 
@@ -762,6 +906,18 @@ export const knUpload = {
         approachingBody: "ಮಿತಿಯನ್ನು ತೆಗೆಯಲು, ಸಾಧನಗಳ ನಡುವೆ ಗ್ರಂಥಾಲಯವನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಮತ್ತು ಫೋಲ್ಡರ್‌ಗಳನ್ನು ರಚಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
         used: "ಬಳಸಿದ:",
         signIn: "ಸೈನ್ ಇನ್",
+    },
+    secure: {
+        title: "ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ರಕ್ಷಿಸಿ",
+        description: "ಈ ಅಪ್‌ಲೋಡ್ ನೋಡಲು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯ.",
+        fullAccountOnly: "ಪೂರ್ಣ ಖಾತೆ ಮಾತ್ರ.",
+        fullAccountMsg: "ಪಾಸ್‌ವರ್ಡ್ ರಕ್ಷಣೆ ಪೂರ್ಣ ಖಾತೆಯಲ್ಲಿ ಲಭ್ಯ.",
+        signInToUse: "ಬಳಸಲು.",
+        passwordPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ (ಕನಿಷ್ಠ 4 ಅಕ್ಷರ)",
+        passwordMin: "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳಿರಬೇಕು.",
+    },
+    queue: {
+        done: "ಮುಗಿದಿದೆ",
     }
 }
 
@@ -821,6 +977,18 @@ export const trUpload = {
         approachingBody: "Sınırı kaldırmak, kütüphanenizi cihazlar arasında senkronize etmek ve klasörler oluşturmak için giriş yapın.",
         used: "Kullanılan:",
         signIn: "Giriş yap",
+    },
+    secure: {
+        title: "Şifre ile koru",
+        description: "Bu yüklemeyi görmek için şifre gerektir.",
+        fullAccountOnly: "Yalnızca tam hesap.",
+        fullAccountMsg: "Şifre koruması tam hesapta kullanılabilir.",
+        signInToUse: "kullanmak için.",
+        passwordPlaceholder: "Şifre belirleyin (en az 4 karakter)",
+        passwordMin: "Şifre en az 4 karakter olmalıdır.",
+    },
+    queue: {
+        done: "Bitti",
     }
 }
 
@@ -880,6 +1048,18 @@ export const idUpload = {
         approachingBody: "Masuk untuk menghapus batas, menyinkronkan perpustakaan Anda antar perangkat, dan membuat folder.",
         used: "Terpakai:",
         signIn: "Masuk",
+    },
+    secure: {
+        title: "Lindungi dengan kata sandi",
+        description: "Memerlukan kata sandi untuk melihat unggahan ini.",
+        fullAccountOnly: "Khusus akun lengkap.",
+        fullAccountMsg: "Perlindungan kata sandi tersedia di akun lengkap.",
+        signInToUse: "untuk menggunakannya.",
+        passwordPlaceholder: "Atur kata sandi (min. 4 karakter)",
+        passwordMin: "Kata sandi harus minimal 4 karakter.",
+    },
+    queue: {
+        done: "Selesai",
     }
 }
 
@@ -939,6 +1119,18 @@ export const taUpload = {
         approachingBody: "வரம்பை நீக்க, சாதனங்களுக்கு இடையில் நூலகத்தை ஒத்திசைக்க மற்றும் கோப்புறைகளை உருவாக்க உள்நுழையவும்.",
         used: "பயன்படுத்தியது:",
         signIn: "உள்நுழை",
+    },
+    secure: {
+        title: "கடவுச்சொல்லால் பாதுகாக்கவும்",
+        description: "இந்த பதிவேற்றத்தை பார்க்க கடவுச்சொல் தேவை.",
+        fullAccountOnly: "முழு கணக்கு மட்டும்.",
+        fullAccountMsg: "கடவுச்சொல் பாதுகாப்பு முழு கணக்கில் கிடைக்கும்.",
+        signInToUse: "பயன்படுத்த.",
+        passwordPlaceholder: "கடவுச்சொல் அமைக்கவும் (குறைந்தது 4 எழுத்துகள்)",
+        passwordMin: "கடவுச்சொல் குறைந்தது 4 எழுத்துகள் இருக்க வேண்டும்.",
+    },
+    queue: {
+        done: "முடிந்தது",
     }
 }
 
@@ -998,6 +1190,18 @@ export const mrUpload = {
         approachingBody: "मर्यादा काढून टाकण्यासाठी, डिव्हाइसेसवर लायब्ररी सिंक करण्यासाठी आणि फोल्डर तयार करण्यासाठी साइन इन करा.",
         used: "वापरलेले:",
         signIn: "साइन इन करा",
+    },
+    secure: {
+        title: "पासवर्डने सुरक्षित करा",
+        description: "हे अपलोड पाहण्यासाठी पासवर्ड आवश्यक.",
+        fullAccountOnly: "फक्त पूर्ण खाते.",
+        fullAccountMsg: "पासवर्ड सुरक्षा पूर्ण खात्यावर उपलब्ध आहे.",
+        signInToUse: "वापरण्यासाठी.",
+        passwordPlaceholder: "पासवर्ड सेट करा (किमान 4 अक्षरे)",
+        passwordMin: "पासवर्ड किमान 4 अक्षरांचा असावा.",
+    },
+    queue: {
+        done: "झाले",
     }
 }
 
@@ -1057,6 +1261,18 @@ export const teUpload = {
         approachingBody: "పరిమితిని తొలగించడానికి, పరికరాల మధ్య లైబ్రరీని సింక్ చేయడానికి మరియు ఫోల్డర్‌లను సృష్టించడానికి సైన్ ఇన్ చేయండి.",
         used: "వాడినది:",
         signIn: "సైన్ ఇన్",
+    },
+    secure: {
+        title: "పాస్‌వర్డ్‌తో భద్రపరచండి",
+        description: "ఈ అప్‌లోడ్ చూడటానికి పాస్‌వర్డ్ అవసరం.",
+        fullAccountOnly: "పూర్తి ఖాతా మాత్రమే.",
+        fullAccountMsg: "పాస్‌వర్డ్ రక్షణ పూర్తి ఖాతాలో అందుబాటులో ఉంది.",
+        signInToUse: "ఉపయోగించడానికి.",
+        passwordPlaceholder: "పాస్‌వర్డ్ సెట్ చేయండి (కనీసం 4 అక్షరాలు)",
+        passwordMin: "పాస్‌వర్డ్ కనీసం 4 అక్షరాలు ఉండాలి.",
+    },
+    queue: {
+        done: "పూర్తయింది",
     }
 }
 
@@ -1116,6 +1332,18 @@ export const mlUpload = {
         approachingBody: "പരിധി നീക്കം ചെയ്യാനും ഉപകരണങ്ങൾക്കിടയിൽ ലൈബ്രറി സമന്വയിപ്പിക്കാനും ഫോൾഡറുകൾ സൃഷ്ടിക്കാനും സൈൻ ഇൻ ചെയ്യുക.",
         used: "ഉപയോഗിച്ചത്:",
         signIn: "സൈൻ ഇൻ",
+    },
+    secure: {
+        title: "പാസ്‌വേഡ് ഉപയോഗിച്ച് സുരക്ഷിതമാക്കുക",
+        description: "ഈ അപ്‌ലോഡ് കാണാൻ പാസ്‌വേഡ് ആവശ്യമാണ്.",
+        fullAccountOnly: "പൂർണ്ണ അക്കൗണ്ട് മാത്രം.",
+        fullAccountMsg: "പാസ്‌വേഡ് സംരക്ഷണം പൂർണ്ണ അക്കൗണ്ടിൽ ലഭ്യമാണ്.",
+        signInToUse: "ഉപയോഗിക്കാൻ.",
+        passwordPlaceholder: "പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക (കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ)",
+        passwordMin: "പാസ്‌വേഡ് കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ ആയിരിക്കണം.",
+    },
+    queue: {
+        done: "പൂർത്തിയായി",
     }
 }
 
@@ -1175,6 +1403,18 @@ export const guUpload = {
         approachingBody: "મર્યાદા દૂર કરવા, ઉપકરણો વચ્ચે લાઇબ્રરી સિંક કરવા અને ફોલ્ડર્સ બનાવવા સાઇન ઇન કરો.",
         used: "વાપરેલ:",
         signIn: "સાઇન ઇન",
+    },
+    secure: {
+        title: "પાસવર્ડથી સુરક્ષિત કરો",
+        description: "આ અપલોડ જોવા માટે પાસવર્ડ જરૂરી.",
+        fullAccountOnly: "ફક્ત સંપૂર્ણ ખાતું.",
+        fullAccountMsg: "પાસવર્ડ સુરક્ષા સંપૂર્ણ ખાતા પર ઉપલબ્ધ છે.",
+        signInToUse: "વાપરવા માટે.",
+        passwordPlaceholder: "પાસવર્ડ સેટ કરો (ન્યૂનતમ 4 અક્ષરો)",
+        passwordMin: "પાસવર્ડ ઓછામાં ઓછો 4 અક્ષરોનો હોવો જોઈએ.",
+    },
+    queue: {
+        done: "થઈ ગયું",
     }
 }
 
@@ -1234,6 +1474,18 @@ export const paUpload = {
         approachingBody: "ਸੀਮਾ ਹਟਾਉਣ, ਡਿਵਾਈਸਾਂ ਵਿੱਚ ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ ਕਰਨ ਅਤੇ ਫੋਲਡਰ ਬਣਾਉਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।",
         used: "ਵਰਤਿਆ:",
         signIn: "ਸਾਈਨ ਇਨ",
+    },
+    secure: {
+        title: "ਪਾਸਵਰਡ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਰੋ",
+        description: "ਇਸ ਅੱਪਲੋਡ ਨੂੰ ਵੇਖਣ ਲਈ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ।",
+        fullAccountOnly: "ਸਿਰਫ਼ ਪੂਰਾ ਖਾਤਾ।",
+        fullAccountMsg: "ਪਾਸਵਰਡ ਸੁਰੱਖਿਆ ਪੂਰੇ ਖਾਤੇ ਉੱਤੇ ਉਪਲਬਧ ਹੈ।",
+        signInToUse: "ਵਰਤਣ ਲਈ।",
+        passwordPlaceholder: "ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ (ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰ)",
+        passwordMin: "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    },
+    queue: {
+        done: "ਹੋ ਗਿਆ",
     }
 }
 
@@ -1293,6 +1545,18 @@ export const haUpload = {
         approachingBody: "Shiga don cire iyaka, daidaita ɗakin karatu tsakanin na'urori, da ƙirƙiri folda.",
         used: "Amfani:",
         signIn: "Shiga",
+    },
+    secure: {
+        title: "Kare da kalmar sirri",
+        description: "Ana buƙatar kalmar sirri don ganin wannan saukewa.",
+        fullAccountOnly: "Cikakken asusu kawai.",
+        fullAccountMsg: "Kariyar kalmar sirri tana samuwa a cikakken asusu.",
+        signInToUse: "don amfani da shi.",
+        passwordPlaceholder: "Saita kalmar sirri (mafi ƙaranci haruffa 4)",
+        passwordMin: "Dole ne kalmar sirri ta kasance aƙalla haruffa 4.",
+    },
+    queue: {
+        done: "An gama",
     }
 }
 
@@ -1352,6 +1616,18 @@ export const yoUpload = {
         approachingBody: "Wọlé láti yọ òpin kúrò, ṣe ìbáramu ilé ìwé rẹ láàárín àwọn ẹ̀rọ, àti ṣẹ̀dá fólídà.",
         used: "Tí a lò:",
         signIn: "Wọlé",
+    },
+    secure: {
+        title: "Dààbò bò pẹ̀lú ọ̀rọ̀ aṣínà",
+        description: "Nílò ọ̀rọ̀ aṣínà láti wo gbígbé sókè yìí.",
+        fullAccountOnly: "Àkántí kíkún nìkan.",
+        fullAccountMsg: "Ààbò ọ̀rọ̀ aṣínà wà lórí àkántí kíkún.",
+        signInToUse: "láti lò ó.",
+        passwordPlaceholder: "Ṣeto ọ̀rọ̀ aṣínà (ó kéré jù 4 lẹ́tà)",
+        passwordMin: "Ọ̀rọ̀ aṣínà gbọ́dọ̀ jẹ́ ó kéré jù 4 lẹ́tà.",
+    },
+    queue: {
+        done: "Ti parí",
     }
 }
 
@@ -1411,6 +1687,18 @@ export const igUpload = {
         approachingBody: "Banye iji wepụ oke, nọgide ọ́bá akwụkwọ gị n'etiti ngwaọrụ, na mepụta folda.",
         used: "Eji:",
         signIn: "Banye",
+    },
+    secure: {
+        title: "Chebe na okwuntughe",
+        description: "Chọrọ okwuntughe iji lee ibulite a.",
+        fullAccountOnly: "Akaụntụ zuru oke naanị.",
+        fullAccountMsg: "Nchebe okwuntughe dị na akaụntụ zuru oke.",
+        signInToUse: "iji jiri ya.",
+        passwordPlaceholder: "Tọọ okwuntughe (opekata mpe mkpụrụedemede 4)",
+        passwordMin: "Okwuntughe ga-abụrịrị opekata mpe mkpụrụedemede 4.",
+    },
+    queue: {
+        done: "Emechala",
     }
 }
 
@@ -1470,6 +1758,18 @@ export const mkUpload = {
         approachingBody: "Најавете се за да го отстраните лимитот, синхронизирајте ја вашата библиотека меѓу уредите и создадете папки.",
         used: "Искористено:",
         signIn: "Најави се",
+    },
+    secure: {
+        title: "Заштити со лозинка",
+        description: "Потребна е лозинка за преглед на ова прикачување.",
+        fullAccountOnly: "Само целосна сметка.",
+        fullAccountMsg: "Заштитата со лозинка е достапна на целосна сметка.",
+        signInToUse: "за да го користите.",
+        passwordPlaceholder: "Поставете лозинка (мин. 4 знаци)",
+        passwordMin: "Лозинката мора да содржи најмалку 4 знаци.",
+    },
+    queue: {
+        done: "Готово",
     }
 }
 
@@ -1529,6 +1829,18 @@ export const sqUpload = {
         approachingBody: "Hyni për të hequr limitin, sinkronizoni bibliotekën tuaj ndërmjet pajisjeve dhe krijoni dosje.",
         used: "Përdorur:",
         signIn: "Hyr",
+    },
+    secure: {
+        title: "Mbro me fjalëkalim",
+        description: "Kërkohet fjalëkalim për të parë këtë ngarkim.",
+        fullAccountOnly: "Vetëm llogari e plotë.",
+        fullAccountMsg: "Mbrojtja me fjalëkalim është e disponueshme në llogari të plotë.",
+        signInToUse: "për ta përdorur.",
+        passwordPlaceholder: "Vendosni një fjalëkalim (min. 4 karaktere)",
+        passwordMin: "Fjalëkalimi duhet të jetë të paktën 4 karaktere.",
+    },
+    queue: {
+        done: "Përfunduar",
     }
 }
 
@@ -1588,6 +1900,18 @@ export const urUpload = {
         approachingBody: "حد ختم کرنے، ڈیوائسز کے درمیان لائبریری مطابقت پذیر کرنے اور فولڈر بنانے کے لیے سائن ان کریں۔",
         used: "استعمال شدہ:",
         signIn: "سائن ان",
+    },
+    secure: {
+        title: "پاس ورڈ سے محفوظ کریں",
+        description: "اس اپ لوڈ کو دیکھنے کے لیے پاس ورڈ درکار ہے۔",
+        fullAccountOnly: "صرف مکمل اکاؤنٹ۔",
+        fullAccountMsg: "پاس ورڈ تحفظ مکمل اکاؤنٹ پر دستیاب ہے۔",
+        signInToUse: "استعمال کرنے کے لیے۔",
+        passwordPlaceholder: "پاس ورڈ سیٹ کریں (کم از کم 4 حروف)",
+        passwordMin: "پاس ورڈ کم از کم 4 حروف کا ہونا چاہیے۔",
+    },
+    queue: {
+        done: "ہو گیا",
     }
 }
 
@@ -1647,6 +1971,18 @@ export const faUpload = {
         approachingBody: "برای رفع محدودیت، همگام‌سازی کتابخانه بین دستگاه‌ها و ایجاد پوشه‌ها وارد شوید.",
         used: "استفاده شده:",
         signIn: "ورود",
+    },
+    secure: {
+        title: "امن با رمز عبور",
+        description: "برای مشاهده این بارگذاری، رمز عبور لازم است.",
+        fullAccountOnly: "فقط حساب کامل.",
+        fullAccountMsg: "محافظت با رمز عبور در حساب کامل در دسترس است.",
+        signInToUse: "برای استفاده.",
+        passwordPlaceholder: "رمز عبور تنظیم کنید (حداقل ۴ کاراکتر)",
+        passwordMin: "رمز عبور باید حداقل ۴ کاراکتر باشد.",
+    },
+    queue: {
+        done: "انجام شد",
     }
 }
 
@@ -1706,6 +2042,18 @@ export const heUpload = {
         approachingBody: "התחבר כדי להסיר את המגבלה, לסנכרן את הספרייה שלך בין מכשירים וליצור תיקיות.",
         used: "בשימוש:",
         signIn: "התחבר",
+    },
+    secure: {
+        title: "אבטח עם סיסמה",
+        description: "נדרשת סיסמה כדי לצפות בהעלאה זו.",
+        fullAccountOnly: "חשבון מלא בלבד.",
+        fullAccountMsg: "הגנה בסיסמה זמינה בחשבון מלא.",
+        signInToUse: "כדי להשתמש.",
+        passwordPlaceholder: "הגדר סיסמה (לפחות 4 תווים)",
+        passwordMin: "הסיסמה חייבת להכיל לפחות 4 תווים.",
+    },
+    queue: {
+        done: "בוצע",
     }
 }
 
@@ -1765,6 +2113,18 @@ export const nlUpload = {
         approachingBody: "Log in om de limiet te verwijderen, uw bibliotheek te synchroniseren tussen apparaten en mappen aan te maken.",
         used: "Gebruikt:",
         signIn: "Inloggen",
+    },
+    secure: {
+        title: "Beveiligen met wachtwoord",
+        description: "Wachtwoord vereist om deze upload te bekijken.",
+        fullAccountOnly: "Alleen volledig account.",
+        fullAccountMsg: "Wachtwoordbeveiliging is beschikbaar op een volledig account.",
+        signInToUse: "om het te gebruiken.",
+        passwordPlaceholder: "Stel een wachtwoord in (min. 4 tekens)",
+        passwordMin: "Het wachtwoord moet minimaal 4 tekens zijn.",
+    },
+    queue: {
+        done: "Klaar",
     }
 }
 
@@ -1824,6 +2184,18 @@ export const fiUpload = {
         approachingBody: "Kirjaudu sisään poistaaksesi raja, synkronoidaksesi kirjastosi laitteiden välillä ja luodaksesi kansioita.",
         used: "Käytetty:",
         signIn: "Kirjaudu sisään",
+    },
+    secure: {
+        title: "Suojaa salasanalla",
+        description: "Salasana vaaditaan tämän latauksen katsomiseen.",
+        fullAccountOnly: "Vain täysi tili.",
+        fullAccountMsg: "Salasanasuojaus on käytettävissä täydellä tilillä.",
+        signInToUse: "käyttääksesi sitä.",
+        passwordPlaceholder: "Aseta salasana (vähintään 4 merkkiä)",
+        passwordMin: "Salasanan on oltava vähintään 4 merkkiä.",
+    },
+    queue: {
+        done: "Valmis",
     }
 }
 
@@ -1883,6 +2255,18 @@ export const itUpload = {
         approachingBody: "Accedi per rimuovere il limite, sincronizzare la tua libreria tra i dispositivi e creare cartelle.",
         used: "Utilizzato:",
         signIn: "Accedi",
+    },
+    secure: {
+        title: "Proteggi con password",
+        description: "Richiedi una password per visualizzare questo caricamento.",
+        fullAccountOnly: "Solo account completo.",
+        fullAccountMsg: "La protezione con password è disponibile su un account completo.",
+        signInToUse: "per usarlo.",
+        passwordPlaceholder: "Imposta una password (min. 4 caratteri)",
+        passwordMin: "La password deve contenere almeno 4 caratteri.",
+    },
+    queue: {
+        done: "Fatto",
     }
 }
 
@@ -1942,6 +2326,18 @@ export const frUpload = {
         approachingBody: "Connectez-vous pour supprimer la limite, synchroniser votre bibliothèque entre les appareils et créer des dossiers.",
         used: "Utilisé :",
         signIn: "Se connecter",
+    },
+    secure: {
+        title: "Sécuriser par mot de passe",
+        description: "Un mot de passe est requis pour voir ce téléversement.",
+        fullAccountOnly: "Compte complet uniquement.",
+        fullAccountMsg: "La protection par mot de passe est disponible sur un compte complet.",
+        signInToUse: "pour l'utiliser.",
+        passwordPlaceholder: "Définir un mot de passe (min. 4 caractères)",
+        passwordMin: "Le mot de passe doit comporter au moins 4 caractères.",
+    },
+    queue: {
+        done: "Terminé",
     }
 }
 
@@ -2001,6 +2397,18 @@ export const msUpload = {
         approachingBody: "Log masuk untuk mengalih keluar had, segerakkan perpustakaan anda antara peranti dan buat folder.",
         used: "Digunakan:",
         signIn: "Log masuk",
+    },
+    secure: {
+        title: "Lindungi dengan kata laluan",
+        description: "Memerlukan kata laluan untuk melihat muat naik ini.",
+        fullAccountOnly: "Akaun penuh sahaja.",
+        fullAccountMsg: "Perlindungan kata laluan tersedia pada akaun penuh.",
+        signInToUse: "untuk menggunakannya.",
+        passwordPlaceholder: "Tetapkan kata laluan (min. 4 aksara)",
+        passwordMin: "Kata laluan mestilah sekurang-kurangnya 4 aksara.",
+    },
+    queue: {
+        done: "Selesai",
     }
 }
 
@@ -2060,6 +2468,18 @@ export const thUpload = {
         approachingBody: "เข้าสู่ระบบเพื่อยกเลิกขีดจำกัด ซิงค์ไลบรารีระหว่างอุปกรณ์ และสร้างโฟลเดอร์",
         used: "ใช้ไป:",
         signIn: "เข้าสู่ระบบ",
+    },
+    secure: {
+        title: "รักษาความปลอดภัยด้วยรหัสผ่าน",
+        description: "ต้องใช้รหัสผ่านเพื่อดูการอัพโหลดนี้",
+        fullAccountOnly: "บัญชีเต็มเท่านั้น",
+        fullAccountMsg: "การป้องกันด้วยรหัสผ่านมีให้ใช้งานบนบัญชีเต็ม",
+        signInToUse: "เพื่อใช้งาน",
+        passwordPlaceholder: "ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)",
+        passwordMin: "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร",
+    },
+    queue: {
+        done: "เสร็จสิ้น",
     }
 }
 
@@ -2119,5 +2539,17 @@ export const siUpload = {
         approachingBody: "සීමාව ඉවත් කිරීමට, උපකරණ අතර පුස්තකාලය සමමුහුර්ත කිරීමට සහ බහාලුම් සෑදීමට පිවිසෙන්න.",
         used: "භාවිතා කළ:",
         signIn: "පිවිසෙන්න",
+    },
+    secure: {
+        title: "මුරපදයෙන් ආරක්ෂා කරන්න",
+        description: "මෙම උඩුගත කිරීම බැලීමට මුරපදයක් අවශ්‍යයි.",
+        fullAccountOnly: "සම්පූර්ණ ගිණුම පමණයි.",
+        fullAccountMsg: "මුරපද ආරක්ෂාව සම්පූර්ණ ගිණුමක ලබා ගත හැක.",
+        signInToUse: "භාවිතා කිරීමට.",
+        passwordPlaceholder: "මුරපදයක් සකසන්න (අවම අක්ෂර 4)",
+        passwordMin: "මුරපදය අවම වශයෙන් අක්ෂර 4 ක් විය යුතුය.",
+    },
+    queue: {
+        done: "සම්පූර්ණයි",
     }
 }

@@ -73,7 +73,7 @@ export default function UploadPage() {
         const wantSecure = !!options?.secured;
         const securePassword = options?.password ?? "";
         if (wantSecure && securePassword.trim().length < 4) {
-            alert("Password must be at least 4 characters.");
+            alert(t.secure.passwordMin);
             return { success: false };
         }
         try {
