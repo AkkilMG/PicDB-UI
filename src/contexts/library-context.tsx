@@ -71,7 +71,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
-      const res = await fetch("/api/library", { cache: "no-store" });
+      const res = await fetch("/api/v1/library", { cache: "no-store" });
       const data = await res.json();
       if (data.success) {
         setImages((data.images || []).filter((i: ImageEntry) => !i.deleted));
@@ -105,7 +105,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
         const localTrash = readLocal("trash");
         if (links.length || localTrash.length) {
           try {
-            const res = await fetch("/api/library/migrate", {
+            const res = await fetch("/api/v1/library/migrate", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ links, trash: localTrash }),
@@ -150,7 +150,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       };
 
       try {
-        const res = await fetch("/api/library/items", {
+        const res = await fetch("/api/v1/library/items", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(full),
@@ -173,7 +173,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     async (id: string) => {
       if (!identity) return;
       const item = images.find((i) => i.id === id);
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
@@ -190,7 +190,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
   const restore = useCallback(
     async (id: string) => {
       if (!identity) return;
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, restore: true }),
@@ -203,7 +203,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
   const purge = useCallback(
     async (id: string) => {
       if (!identity) return;
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, purge: true }),
@@ -219,7 +219,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       if (!identity) return;
       const item = images.find((i) => i.id === id);
       setImages((prev) => prev.map((i) => (i.id === id ? { ...i, favorite: !i.favorite } : i)));
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, favorite: !item?.favorite }),
@@ -232,7 +232,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     async (id: string, folder: string) => {
       if (!identity) return;
       setImages((prev) => prev.map((i) => (i.id === id ? { ...i, folder } : i)));
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, folder }),
@@ -247,7 +247,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       const nextTitle = title.trim();
       if (!nextTitle) return;
       setImages((prev) => prev.map((i) => (i.id === id ? { ...i, title: nextTitle } : i)));
-      await fetch("/api/library/items", {
+      await fetch("/api/v1/library/items", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, title: nextTitle }),

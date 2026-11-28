@@ -173,7 +173,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/notification", { cache: "no-store" });
+      const res = await fetch("/api/v1/notification", { cache: "no-store" });
       if (!res.ok) {
         setNotifications([]);
         initializedRef.current = true;

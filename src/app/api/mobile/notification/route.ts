@@ -1,64 +1,101 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getMongoClient } from '@/lib/mongoConnect';
 import { ObjectId } from 'mongodb';
-import { auth } from '@/auth';
-import { isUserAdmin } from '@/lib/securityEvents';
-
-// C3 hotfix (mobile variant): admin-only broadcast/delete.
-
-async function requireAdmin(): Promise<{ userId: string } | NextResponse> {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ success: false, error: "No session found" }, { status: 401 });
-  }
-  const userId = session.user.id;
-  if (session.user.role !== "admin" && !(await isUserAdmin(userId))) {
-    return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-  }
-  return { userId };
-}
+import { verifyToken } from '@/lib/auth';
+import { cookies } from 'next/headers';
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdmin();
-  if (auth instanceof NextResponse) return auth;
+  const { title, body } = await req.json();
+  var token: any = (await cookies()).get('token');
+  if (!token) {
+    console.log("No token found")
+    return NextResponse.json({ success: false, message: "No token found" })
+  }
+  if (!token.value) {
+    return NextResponse.json({ success: false, message: "No token found" })
+  }
+  var authorization = token.value;
+  if (!authorization) {
+    return NextResponse.json(
+      { success: false, message: 'authorization is required.' },
+      { status: 400 }
+    );
+  }
 
-  const { title, body } = await req.json().catch(() => ({}));
-  if (!title || !body) {
-    return NextResponse.json({ success: false, error: "title and body are required." }, { status: 400 });
+  const verify = await verifyToken(authorization);
+  if (!verify) {
+    return NextResponse.json(
+      { success: false, message: 'Unauthorized' },
+      { status: 401 }
+    );
+  }
+
+  if ( !title || !body ) {
+    return NextResponse.json(
+      { success: false, message: 'report, contact and link are required.' },
+      { status: 400 }
+    );
   }
 
   const db = await getMongoClient();
-  await db.collection('mobile_notifications').insertOne({ title, body, deleted: false, createdAt: new Date() });
+  await db.collection('mobile_notifications').insertOne({ title, body, deleted: false });
   return NextResponse.json({ success: true });
 }
 
-export async function DELETE(req: NextRequest) {
-  const auth = await requireAdmin();
-  if (auth instanceof NextResponse) return auth;
 
-  const { _id } = await req.json().catch(() => ({}));
-  if (!_id || !ObjectId.isValid(String(_id))) {
-    return NextResponse.json({ success: false, error: "Invalid notification id" }, { status: 400 });
+export async function DELETE(req: NextRequest) {
+  const { _id } = await req.json();
+  var token: any = (await cookies()).get('token');
+  if (!token) {
+    console.log("No token found")
+    return NextResponse.json({ success: false, message: "No token found" })
+  }
+  if (!token.value) {
+    return NextResponse.json({ success: false, message: "No token found" })
+  }
+  var authorization = token.value;
+  if (!authorization) {
+    return NextResponse.json(
+      { success: false, message: 'authorization is required.' },
+      { status: 400 }
+    );
+  }
+
+  const verify = await verifyToken(authorization);
+  if (!verify) {
+    return NextResponse.json(
+      { success: false, message: 'Unauthorized' },
+      { status: 401 }
+    );
   }
 
   const db = await getMongoClient();
   const notification = await db.collection('mobile_notifications').findOne({ _id: new ObjectId(String(_id)) });
   if (!notification) {
-    return NextResponse.json({ success: false, error: "Notification not found" }, { status: 404 });
+    return NextResponse.json(
+      { success: false, message: 'Email not found.' },
+      { status: 404 }
+    );
   }
 
   await db.collection('mobile_notifications').updateOne(
     { _id: new ObjectId(String(_id)) },
     { $set: { deleted: true } }
   );
+
   return NextResponse.json({ success: true });
 }
 
-export async function GET(_req: NextRequest) {
+
+export async function GET(req: NextRequest) {
   const db = await getMongoClient();
+  
   const notifications = await db.collection('mobile_notifications').find({ deleted: false }).toArray();
   if (!notifications || notifications.length === 0) {
-    return NextResponse.json({ success: true, notifications: [] }, { status: 200 });
+    return NextResponse.json(
+      { success: false, message: 'No notidication found.' },
+      { status: 404 }
+    );
   }
   return NextResponse.json({ success: true, notifications });
 }

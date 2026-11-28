@@ -82,7 +82,7 @@ export default function AnalysisMain() {
       // In a real app, get userId from authentication
       const userId = localStorage.getItem("uid") || "user123"
 
-      const response = await fetch(`/api/analytics?userId=${userId}`)
+      const response = await fetch(`/api/v1/analytics?userId=${userId}`)
       const data = await response.json()
 
       if (data.success) {

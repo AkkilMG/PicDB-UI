@@ -206,7 +206,7 @@ export default function SettingsPage() {
     if (!identity?.hasUsername || identity?.hasGoogleAuth) return;
     setTokensLoading(true);
     try {
-      const res = await fetch("/api/identity/pair");
+      const res = await fetch("/api/v1/identity/pair");
       if (res.ok) {
         const data = await res.json();
         setTokens(Array.isArray(data.tokens) ? data.tokens : []);
@@ -305,7 +305,7 @@ export default function SettingsPage() {
     setTokenLoading(true);
     setMessage(null);
     try {
-      const res = await fetch("/api/identity/pair", {
+      const res = await fetch("/api/v1/identity/pair", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ expiresIn: tokenExpiry, name: tokenName.trim() }),
@@ -348,7 +348,7 @@ export default function SettingsPage() {
   const handleDeleteToken = async (tokenId: string) => {
     setDeletingId(tokenId);
     try {
-      const res = await fetch(`/api/identity/pair?id=${encodeURIComponent(tokenId)}`, {
+      const res = await fetch(`/api/v1/identity/pair?id=${encodeURIComponent(tokenId)}`, {
         method: "DELETE",
       });
       if (res.ok) {

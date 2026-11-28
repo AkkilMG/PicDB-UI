@@ -43,7 +43,7 @@ export default function AdminTestimonials() {
   const fetchTestimonials = async () => {
     try {
       setLoading(true)
-      const response = await fetch("/api/testimonials")
+      const response = await fetch("/api/v1/testimonials")
       const result = await response.json()
 
       if (result.success) {
@@ -74,7 +74,7 @@ export default function AdminTestimonials() {
     try {
       setUpdatingIds((prev) => new Set(prev).add(id))
 
-      const response = await fetch(`/api/testimonials`, {
+      const response = await fetch(`/api/v1/testimonials`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -121,7 +121,7 @@ export default function AdminTestimonials() {
 
     try {
       setUpdatingIds((prev) => new Set(prev).add(id))
-      const response = await fetch(`/api/testimonials`, {
+      const response = await fetch(`/api/v1/testimonials`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",

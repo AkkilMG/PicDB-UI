@@ -166,7 +166,7 @@ export default function GroupRoomPage() {
 
   const handleUsernameSet = async (newUsername: string): Promise<boolean> => {
     try {
-      const response = await fetch("/api/identity/username", {
+      const response = await fetch("/api/v1/identity/username", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username: newUsername }),

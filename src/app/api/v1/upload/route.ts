@@ -72,7 +72,7 @@ function buildEntry(file: File, fileSize: number, pikdbData: any): ImageEntry {
   };
 }
 
-// POST /api/upload — server-side upload proxy
+// POST /api/v1/upload — server-side upload proxy
 // Receives a file from the client, forwards it to the pikdb storage API,
 // then saves the resulting image metadata to the uploader's library.
 //
@@ -248,7 +248,7 @@ export async function POST(request: NextRequest) {
       identity: buildPublicIdentity(identity, usage),
     });
   } catch (error) {
-    console.error("Error in /api/upload:", error);
+    console.error("Error in /api/v1/upload:", error);
     return NextResponse.json(
       { success: false, error: "Failed to upload file" },
       { status: 500 }

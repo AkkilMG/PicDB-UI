@@ -40,7 +40,7 @@ export default function DevelopersMain() {
   const fetchDevelopers = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/admin/developers");
+      const response = await fetch("/api/v1/admin/developers");
       const data = await response.json();
 
       if (data.success) {

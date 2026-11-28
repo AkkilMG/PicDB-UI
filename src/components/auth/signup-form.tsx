@@ -9,7 +9,7 @@ import { AUTH_SERVER_URL, AUTH_CLIENT_ID } from "@/config/env.config";
 
 function buildAdminSignUpUrl(email: string, name: string): string {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
+  const redirectUri = `${origin}/api/v1/auth/callback`;
   const url = new URL("/signup", AUTH_SERVER_URL);
   url.searchParams.set("client_id", AUTH_CLIENT_ID);
   url.searchParams.set("redirect_uri", redirectUri);

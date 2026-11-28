@@ -129,7 +129,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/settings", { cache: "no-store" });
+      const res = await fetch("/api/v1/settings", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load preferences");
       const data = await res.json();
       const persisted = data?.persisted === true;
@@ -176,7 +176,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       applyPreferences(local);
 
       try {
-        const res = await fetch("/api/settings", {
+        const res = await fetch("/api/v1/settings", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(patch),

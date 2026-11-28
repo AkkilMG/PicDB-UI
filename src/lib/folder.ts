@@ -9,7 +9,7 @@ export interface FolderEntry {
 
 export async function fetchFolders(path: string = ROOT_FOLDER): Promise<{ success: boolean; folders?: FolderEntry[]; error?: string }> {
   try {
-    const response = await fetch(`/api/folders?path=${encodeURIComponent(path)}`);
+    const response = await fetch(`/api/v1/folders?path=${encodeURIComponent(path)}`);
     return await response.json();
   } catch {
     return { success: false, error: "Failed to fetch folders" };
@@ -18,7 +18,7 @@ export async function fetchFolders(path: string = ROOT_FOLDER): Promise<{ succes
 
 export async function createFolder(parent: string, name: string): Promise<{ success: boolean; folder?: FolderEntry; error?: string }> {
   try {
-    const response = await fetch("/api/folders", {
+    const response = await fetch("/api/v1/folders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ parent, name }),
@@ -31,7 +31,7 @@ export async function createFolder(parent: string, name: string): Promise<{ succ
 
 export async function renameFolder(path: string, newName: string): Promise<{ success: boolean; newPath?: string; error?: string }> {
   try {
-    const response = await fetch("/api/folders", {
+    const response = await fetch("/api/v1/folders", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path, newName }),
@@ -44,7 +44,7 @@ export async function renameFolder(path: string, newName: string): Promise<{ suc
 
 export async function deleteFolder(path: string): Promise<{ success: boolean; error?: string }> {
   try {
-    const response = await fetch(`/api/folders?path=${encodeURIComponent(path)}`, { method: "DELETE" });
+    const response = await fetch(`/api/v1/folders?path=${encodeURIComponent(path)}`, { method: "DELETE" });
     return await response.json();
   } catch {
     return { success: false, error: "Failed to delete folder" };

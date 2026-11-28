@@ -2,7 +2,7 @@
 
 export async function createGroup(groupData: any): Promise<any> {
   try {
-    const response = await fetch("/api/groups", {
+    const response = await fetch("/api/v1/groups", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -19,7 +19,7 @@ export async function createGroup(groupData: any): Promise<any> {
 
 export async function joinGroup(groupData: any): Promise<any> {
   try {
-    const response = await fetch("/api/groups", {
+    const response = await fetch("/api/v1/groups", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -36,7 +36,7 @@ export async function joinGroup(groupData: any): Promise<any> {
 
 export async function getGroupDetails(groupId: string, code: string, uid: string): Promise<any> {
   try {
-    const response = await fetch(`/api/groups?groupId=${groupId}&code=${code}&uid=${uid}`)
+    const response = await fetch(`/api/v1/groups?groupId=${groupId}&code=${code}&uid=${uid}`)
     const data = await response.json()
     return data
   } catch (error) {
@@ -47,7 +47,7 @@ export async function getGroupDetails(groupId: string, code: string, uid: string
 
 export async function getUserGroups(userId: string): Promise<any> {
   try {
-    const response = await fetch(`/api/groups/user?userId=${userId}`)
+    const response = await fetch(`/api/v1/groups/user?userId=${userId}`)
     const data = await response.json()
     return data
   } catch (error) {
@@ -58,7 +58,7 @@ export async function getUserGroups(userId: string): Promise<any> {
 
 export async function updateGroupName(groupId: any, name: any): Promise<any> {
   try {
-    const response = await fetch("/api/groups/name", {
+    const response = await fetch("/api/v1/groups/name", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -75,7 +75,7 @@ export async function updateGroupName(groupId: any, name: any): Promise<any> {
 
 export async function fetchUsername(uid: any): Promise<any> {
   try {
-    const response = await fetch(`/api/groups/name?uid=${uid}`, {
+    const response = await fetch(`/api/v1/groups/name?uid=${uid}`, {
       method: "GET",
     })
     const data = await response.json()
@@ -88,7 +88,7 @@ export async function fetchUsername(uid: any): Promise<any> {
 
 export async function fetchGroups(uid: any) {
   try {
-    const response = await fetch(`/api/groups/info?uid=${uid}`, {
+    const response = await fetch(`/api/v1/groups/info?uid=${uid}`, {
       method: "GET",
     })
     const data = await response.json()

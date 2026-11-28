@@ -1,25 +1,18 @@
-import { GroupDocument, MemberResponse, MessageResponse } from "@/lib/models"
+import { GroupDocument, GroupResponse, MemberResponse, MessageResponse } from "@/lib/models"
 import { getMongoClient } from "@/lib/mongoConnect"
 import { ObjectId } from "mongodb"
 import { type NextRequest, NextResponse } from "next/server"
-import { buildPublicIdentity, hasUsername, resolveIdentity } from "@/lib/identityServer"
-import { enforceIdentity } from "@/lib/enforcement"
-import { getIdentityUsage } from "@/lib/userServer"
-import bcrypt from "bcrypt";
-import { randomInt } from "node:crypto";
-import { requireHuman, issueTurnstileTicket } from "@/lib/turnstile";
-import { getRequestMeta } from "@/lib/requestContext";
+import { v4 as uuidv4 } from "uuid"
 
-const AUTH_REQUIRED = "Authentication required. Please sign in to use Group Room.";
 
-// Helper function to generate a 6-character group code using crypto-secure randomness.
+// Helper function to generate a 6-character group code
 function generateGroupCode(): string {
-  const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let result = "";
+  const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+  let result = ""
   for (let i = 0; i < 6; i++) {
-    result += characters.charAt(randomInt(characters.length));
+    result += characters.charAt(Math.floor(Math.random() * characters.length))
   }
-  return result;
+  return result
 }
 
 // Helper function to ensure unique group code
@@ -40,41 +33,19 @@ async function generateUniqueGroupCode(): Promise<string> {
 
 export async function POST(request: NextRequest) {
   try {
-    const identity = await resolveIdentity()
-    if (!identity || !identity.authenticated) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!hasUsername(identity.user)) {
-      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
-    }
+    const { username, uid, password, groupName } = await request.json()
 
-    const enforcement = await enforceIdentity(identity.user._id, "group")
-    if (!enforcement.allowed) {
-      return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
-    }
-
-    // Turnstile human verification.
-    const human = await requireHuman(request, "group-create")
-    if (!human.ok) {
-      return NextResponse.json({ success: false, error: human.error }, { status: 403 })
-    }
-
-    const { password, groupName } = await request.json()
-    const username = identity.user.username as string
-    const uid = identity.user._id.toString()
-
-    if (!password || typeof password !== "string") {
-      return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
+    if (!username || !password || !uid) {
+      return NextResponse.json({ success: false, error: "Username, uid and password are required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
     const groups = db.collection<GroupDocument>("groups")
     const groupCode = await generateUniqueGroupCode()
-    const hashedPassword = await bcrypt.hash(password, 10)
     const newGroup: GroupDocument = {
       name: groupName || "Image Group",
       code: groupCode,
-      password: hashedPassword,
+      password: password,
       createdAt: new Date(),
       createdBy: username,
       members: [{ id: uid, username, joinedAt: new Date() }],
@@ -82,17 +53,12 @@ export async function POST(request: NextRequest) {
     }
 
     const saved = await groups.insertOne(newGroup)
-    const usage = await getIdentityUsage(identity.user._id)
-    const res = NextResponse.json({
+    return NextResponse.json({
       success: true,
       groupId: saved.insertedId.toString(),
       groupCode,
       groupName: groupName || "Image Group",
-      identity: buildPublicIdentity(identity, usage),
     })
-    const meta = await getRequestMeta(request)
-    await issueTurnstileTicket(res, "group-create", meta.ip)
-    return res
   } catch (error) {
     console.error("Error creating group:", error)
     return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 })
@@ -102,35 +68,19 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    const identity = await resolveIdentity()
-    if (!identity || !identity.authenticated) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!hasUsername(identity.user)) {
-      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
-    }
+    const { username, uid, password, groupName } = await request.json()
 
-    const enforcement = await enforceIdentity(identity.user._id, "group")
-    if (!enforcement.allowed) {
-      return NextResponse.json({ success: false, error: enforcement.message, code: enforcement.code }, { status: 403 })
-    }
-
-    const { password, groupName } = await request.json()
-    const username = identity.user.username as string
-    const uid = identity.user._id.toString()
-
-    if (!password || typeof password !== "string") {
-      return NextResponse.json({ success: false, error: "Password is required" }, { status: 400 })
+    if (!username || !password || !uid) {
+      return NextResponse.json({ success: false, error: "Username, uid and password are required" }, { status: 400 })
     }
     
     const db = await getMongoClient();
     const groups = db.collection<GroupDocument>("groups")
     const groupCode = await generateUniqueGroupCode()
-    const hashedPassword = await bcrypt.hash(password, 10)
     const newGroup: GroupDocument = {
       name: groupName || "Image Group",
       code: groupCode,
-      password: hashedPassword,
+      password: password,
       createdAt: new Date(),
       createdBy: username,
       members: [{ id: uid, username, joinedAt: new Date() }],
@@ -138,14 +88,12 @@ export async function PUT(request: NextRequest) {
     }
 
     const saved = await groups.insertOne(newGroup)
-    const usage = await getIdentityUsage(identity.user._id)
 
     return NextResponse.json({
       success: true,
       groupId: saved.insertedId.toString(),
       groupCode,
       groupName: groupName || "Image Group",
-      identity: buildPublicIdentity(identity, usage),
     })
   } catch (error) {
     console.error("Error creating group:", error)
@@ -155,21 +103,13 @@ export async function PUT(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const identity = await resolveIdentity()
-    if (!identity || !identity.authenticated) {
-      return NextResponse.json({ success: false, error: AUTH_REQUIRED }, { status: 401 })
-    }
-    if (!hasUsername(identity.user)) {
-      return NextResponse.json({ success: false, error: "Choose a username first" }, { status: 409 })
-    }
-
     const { searchParams } = new URL(request.url)
     const groupId = searchParams.get("groupId")
     const code = searchParams.get("code")
-    const uid = identity.user._id.toString()
+    const uid = searchParams.get("uid")
 
-    if (!groupId || !code) {
-      return NextResponse.json({ success: false, error: "Group ID and code are required" }, { status: 400 })
+    if (!groupId || !code || !uid) {
+      return NextResponse.json({ success: false, error: "Group ID, UID and code are required" }, { status: 400 })
     }
 
     const db = await getMongoClient();

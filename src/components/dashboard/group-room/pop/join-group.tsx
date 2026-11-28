@@ -38,7 +38,7 @@ export function JoinGroupModal({ data, open, onOpenChange, onSuccess, username }
 
     setIsLoading(true)
     try {
-      const response = await fetch("/api/groups/join", {
+      const response = await fetch("/api/v1/groups/join", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

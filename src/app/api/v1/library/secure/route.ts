@@ -6,7 +6,7 @@ import { LibraryDoc } from "@/lib/types";
 
 const PIKDB_API = process.env.PIKDB_API_BASE || "https://api.pikdb.com";
 
-// POST /api/library/secure
+// POST /api/v1/library/secure
 //   { id, action: "secure" | "unsecure", password? }
 // Converts one of the signed-in user's own files between secured and normal.
 // The password never touches the library DB — it's forwarded to the storage API

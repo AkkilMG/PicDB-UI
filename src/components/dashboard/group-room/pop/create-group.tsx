@@ -67,7 +67,7 @@ export function CreateGroupModal({ data, open, onOpenChange, username }: CreateG
       groupName: groupName.trim() || undefined,
     }
     try {
-      const response = await fetch("/api/groups", {
+      const response = await fetch("/api/v1/groups", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -3,7 +3,7 @@ import { auth, clearSession } from "@/auth";
 import { revokeAllSessions } from "@/lib/sessions";
 
 /**
- * POST /api/auth/signout
+ * POST /api/v1/auth/signout
  *
  * Clears the local PikDB session cookie AND returns a redirect URL to the
  * Arkynox auth server's global-logout endpoint. When the client navigates the
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     process.env.AUTH_SERVER_URL || "https://auth.arkynox.com";
   const appOrigin = new URL(request.url).origin;
   const redirectBack = `${appOrigin}${callbackUrl}`;
-  const signoutUrl = `${authServerUrl}/api/auth/signout?redirect=${encodeURIComponent(redirectBack)}`;
+  const signoutUrl = `${authServerUrl}/api/v1/auth/signout?redirect=${encodeURIComponent(redirectBack)}`;
 
   return NextResponse.json({ url: callbackUrl, redirectUrl: signoutUrl });
 }

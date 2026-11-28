@@ -315,7 +315,7 @@ export default function Dashboard({ currentPath = ROOT_FOLDER }: DashboardProps)
         return;
       }
       try {
-        const res = await fetch("/api/library/secure", {
+        const res = await fetch("/api/v1/library/secure", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: imageId, action: makeSecure ? "secure" : "unsecure", password }),

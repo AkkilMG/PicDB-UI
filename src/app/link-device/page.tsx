@@ -22,7 +22,7 @@ function LinkDeviceContent() {
     setError(null);
     setMessage(null);
     try {
-      const res = await fetch("/api/auth/device-token", {
+      const res = await fetch("/api/v1/auth/device-token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),

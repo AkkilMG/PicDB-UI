@@ -51,7 +51,7 @@ export function IdentityProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/identity/me", { cache: "no-store" });
+      const res = await fetch("/api/v1/identity/me", { cache: "no-store" });
       if (!res.ok) {
         setIdentity(null);
         return;

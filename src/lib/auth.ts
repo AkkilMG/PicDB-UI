@@ -41,7 +41,7 @@ export interface EmailMethods {
  */
 export async function getEmailMethods(email: string, which: number): Promise<EmailMethods> {
   try {
-    const response = await fetch(`${AUTH_SERVER_URL}/api/auth/verify-email`, {
+    const response = await fetch(`${AUTH_SERVER_URL}/api/v1/auth/verify-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -77,7 +77,7 @@ export async function verifyEmail(email: string, which: number): Promise<boolean
  */
 export function redirectToSignIn(callbackUrl: string = "/dashboard"): void {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
+  const redirectUri = `${origin}/api/v1/auth/callback`;
   const url = new URL("/signin", AUTH_SERVER_URL);
   url.searchParams.set("client_id", AUTH_CLIENT_ID);
   url.searchParams.set("redirect_uri", redirectUri);
@@ -90,7 +90,7 @@ export function redirectToSignIn(callbackUrl: string = "/dashboard"): void {
  */
 export function redirectToSignUp(callbackUrl: string = "/dashboard"): void {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
+  const redirectUri = `${origin}/api/v1/auth/callback`;
   const url = new URL("/signup", AUTH_SERVER_URL);
   url.searchParams.set("client_id", AUTH_CLIENT_ID);
   url.searchParams.set("redirect_uri", redirectUri);
@@ -118,7 +118,7 @@ export function redirectToProvider(provider: string, callbackUrl: string = "/das
  */
 export function redirectToGuestSignIn(callbackUrl: string = "/dashboard"): void {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const redirectUri = `${origin}/api/auth/callback`;
+  const redirectUri = `${origin}/api/v1/auth/callback`;
   const url = new URL("/signin", AUTH_SERVER_URL);
   url.searchParams.set("client_id", AUTH_CLIENT_ID);
   url.searchParams.set("redirect_uri", redirectUri);

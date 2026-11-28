@@ -121,7 +121,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       if (!groupCode || !username) return
 
       try {
-        const response = await fetch(`/api/groups?groupId=${id}&code=${groupCode}`)
+        const response = await fetch(`/api/v1/groups?groupId=${id}&code=${groupCode}`)
         const data = await response.json()
         if (data.success) {
           // Check if we have a custom name in localStorage
@@ -162,7 +162,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
   const handleLeaveGroup = async () => {
     if (!id || !uid) return
     try {
-      const response = await fetch('/api/groups/leave', {
+      const response = await fetch('/api/v1/groups/leave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ groupId: id }),
@@ -186,7 +186,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       formData.append("file", file)
       formData.append("code", groupCode!)
       formData.append("groupId", id)
-      const response = await fetch(`/api/groups/messages`, {
+      const response = await fetch(`/api/v1/groups/messages`, {
         method: "POST",
         body: formData,
       })
@@ -194,7 +194,7 @@ export default function GroupRoomIdPage({ params }: { params: Promise<any> }) {
       const result = await response.json()
       if (result.success) {
         // Refresh messages
-        const refreshResponse = await fetch(`/api/groups?groupId=${id}&code=${groupCode}`)
+        const refreshResponse = await fetch(`/api/v1/groups?groupId=${id}&code=${groupCode}`)
         const refreshData = await refreshResponse.json()
         if (refreshData.success) {
           setMessages(refreshData.messages)

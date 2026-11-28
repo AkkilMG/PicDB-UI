@@ -15,7 +15,7 @@ import { recordSecurityContext } from "@/lib/securityAudit";
 import { enforceIdentity } from "@/lib/enforcement";
 
 /**
- * GET /api/auth/callback?code=...&state=...
+ * GET /api/v1/auth/callback?code=...&state=...
  *
  * Receives the authorization code from auth.arkynox.com, exchanges it for
  * user info, JIT-provisions a local user record, sets the session cookie,
@@ -38,11 +38,11 @@ export async function GET(request: NextRequest) {
 
   // Determine the redirect_uri — must match what we sent to the auth server.
   const origin = request.nextUrl.origin;
-  const redirectUri = `${origin}/api/auth/callback`;
+  const redirectUri = `${origin}/api/v1/auth/callback`;
 
   try {
     // Exchange the authorization code for tokens at the auth server.
-    const tokenResponse = await fetch(`${AUTH_SERVER_URL}/api/auth/token`, {
+    const tokenResponse = await fetch(`${AUTH_SERVER_URL}/api/v1/auth/token`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

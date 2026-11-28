@@ -76,7 +76,7 @@ export default function Insights() {
 
   const fetchAnalytics = async () => {
     try {
-      const response = await fetch(`/api/analysis`, { credentials: "include" });
+      const response = await fetch(`/api/v1/analysis`, { credentials: "include" });
       const data = await response.json();
 
       if (data.success) {

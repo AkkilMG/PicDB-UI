@@ -29,7 +29,7 @@ function RedirectToAuth() {
     const origin = window.location.origin;
     const url = new URL("/signin", AUTH_SERVER_URL);
     url.searchParams.set("client_id", AUTH_CLIENT_ID);
-    url.searchParams.set("redirect_uri", `${origin}/api/auth/callback`);
+    url.searchParams.set("redirect_uri", `${origin}/api/v1/auth/callback`);
     url.searchParams.set("response_type", "code");
     url.searchParams.set("scope", "openid profile email");
     url.searchParams.set("state", callbackUrl);

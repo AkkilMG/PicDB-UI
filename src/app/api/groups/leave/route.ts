@@ -1,24 +1,14 @@
 import { getMongoClient } from "@/lib/mongoConnect"
 import { ObjectId } from "mongodb"
 import { type NextRequest, NextResponse } from "next/server"
-import { resolveIdentity } from "@/lib/identityServer"
 
 export async function POST(request: NextRequest) {
   try {
-    const identity = await resolveIdentity()
-    if (!identity || !identity.authenticated) {
-      return NextResponse.json(
-        { success: false, error: "Authentication required. Please sign in to leave groups." },
-        { status: 401 }
-      )
-    }
+    const { groupId, uid } = await request.json()
 
-    const { groupId } = await request.json()
-    const uid = identity.user._id.toString()
-
-    if (!groupId) {
+    if (!groupId || !uid) {
       return NextResponse.json(
-        { success: false, error: "Group ID is required" },
+        { success: false, error: "Group ID and user ID are required" },
         { status: 400 }
       )
     }
@@ -26,6 +16,7 @@ export async function POST(request: NextRequest) {
     const db = await getMongoClient()
     const groups = db.collection("groups")
 
+    // Find the group
     const group = await groups.findOne({ _id: new ObjectId(groupId) })
 
     if (!group) {
@@ -35,7 +26,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const isMember = group.members?.some((m: any) => m.id === uid)
+    // Check if user is a member
+    const isMember = group.members.some((m: any) => m.id === uid)
 
     if (!isMember) {
       return NextResponse.json(
@@ -44,6 +36,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Remove user from members
     await groups.updateOne(
       { _id: new ObjectId(groupId) },
       { $pull: { members: { id: uid } } as any }

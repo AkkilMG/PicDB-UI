@@ -1,7 +1,7 @@
 
 export async function sendNotification(notifyData: any): Promise<any> {
     try {
-      const response = await fetch("/api/notification", {
+      const response = await fetch("/api/v1/notification", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -20,7 +20,7 @@ export async function sendNotification(notifyData: any): Promise<any> {
 export async function deleteNotification(id: any): Promise<any> {
     try {
 
-      const response = await fetch("/api/notification", {
+      const response = await fetch("/api/v1/notification", {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json"
@@ -37,7 +37,7 @@ export async function deleteNotification(id: any): Promise<any> {
 
 export async function getNotification(): Promise<any> {
     try {
-      const response = await fetch("/api/notification", {
+      const response = await fetch("/api/v1/notification", {
         method: "GET",
         headers: {
           "Content-Type": "application/json"

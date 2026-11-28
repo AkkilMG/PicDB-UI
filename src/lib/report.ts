@@ -1,7 +1,7 @@
 
 export async function saveReport(reportData: any): Promise<any> {
     try {
-      const response = await fetch("/api/report", {
+      const response = await fetch("/api/v1/report", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -19,7 +19,7 @@ export async function saveReport(reportData: any): Promise<any> {
 export async function closeReport(reportData: any): Promise<any> {
     try {
 
-      const response = await fetch("/api/report", {
+      const response = await fetch("/api/v1/report", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
@@ -36,7 +36,7 @@ export async function closeReport(reportData: any): Promise<any> {
 
 export async function getReport(): Promise<any> {
     try {
-      const response = await fetch("/api/report", {
+      const response = await fetch("/api/v1/report", {
         method: "GET",
         headers: {
           "Content-Type": "application/json"

@@ -24,7 +24,7 @@ function decodeJwtPayload(token: string): { userId?: string; role?: string; exp?
  */
 function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
   const origin = request.nextUrl.origin;
-  const callbackUrl = `${origin}/api/auth/callback`;
+  const callbackUrl = `${origin}/api/v1/auth/callback`;
   const params = new URLSearchParams({
     client_id: AUTH_CLIENT_ID,
     redirect_uri: callbackUrl,
@@ -35,7 +35,7 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
   // Forward the unverified legacy PikDB id hint when the app supplies one.
   const legacyId = request.nextUrl.searchParams.get("legacy_id");
   if (legacyId) params.set("legacy_id", legacyId);
-  return `${AUTH_SERVER_URL}/signin?redirect=${encodeURIComponent(`/api/auth/authorize?${params.toString()}`)}`;
+  return `${AUTH_SERVER_URL}/signin?redirect=${encodeURIComponent(`/api/v1/auth/authorize?${params.toString()}`)}`;
 }
 
 /**
@@ -44,10 +44,10 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
  * Protected routes:     /admin/*, /insights (hard redirect to auth when no session)
  * Client-gated routes:  /upload, /dashboard/* — these render for everyone and
  *                       gate in-app (AuthRequiredModal / quota gate) and server-side
- *                       (every /api/* handler re-checks identity and returns 401/403).
+ *                       (every /api/v1/* handler re-checks identity and returns 401/403).
  *                       `/upload` is free with no sign-up; group rooms and folders
  *                       prompt for at least a guest login from inside the page.
- * Public routes:        /, /signin, /signup, /api/*, /blog/*, /docs/*, /policy/*, /contact,
+ * Public routes:        /, /signin, /signup, /api/v1/*, /blog/*, /docs/*, /policy/*, /contact,
  *                       /testimonials, and SEO/meta files (/llms.txt, /sitemap.xml, /robots.txt, RSS)
  * Admin routes:         /admin/* requires role === 'admin'
  *
@@ -74,7 +74,7 @@ export function middleware(request: NextRequest) {
   const publicPrefixes = [
     "/signin",
     "/signup",
-    "/api/auth/callback",
+    "/api/v1/auth/callback",
     "/blog",
     "/docs",
     "/policy",
@@ -93,7 +93,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // All API routes are handled at the route level.
+  // All API routes are handled at the route level — never redirected at the edge.
+  // Legacy /api/* (pre-v1) is intentionally open, matching the original app's
+  // posture (which had no middleware), so older Android clients keep working.
+  // /api/v1/* re-checks identity inside every handler and returns 401/403 itself.
   if (pathname.startsWith("/api/")) {
     return NextResponse.next();
   }

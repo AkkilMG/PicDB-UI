@@ -6,7 +6,7 @@ import { createSession } from "@/lib/sessions";
 import { getRequestMeta } from "@/lib/requestContext";
 
 /**
- * POST /api/auth/device-token
+ * POST /api/v1/auth/device-token
  *
  * Redeems a device pairing token and creates a local session.
  */

@@ -27,7 +27,7 @@ export function SavingsCalculator({ text }: { text: HomeSavingText }) {
 
     (async () => {
       try {
-        const res = await fetch("/api/library", { cache: "no-store" });
+        const res = await fetch("/api/v1/library", { cache: "no-store" });
         if (!res.ok) return; // 401 when not signed in — leave defaults.
         const data = await res.json();
         const images = (Array.isArray(data.images) ? data.images : []) as {

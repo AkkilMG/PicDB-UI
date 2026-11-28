@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      const res = await fetch("/api/v1/auth/me", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data?.user) {
@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async (options?: { callbackUrl?: string }) => {
     try {
       const callbackUrl = options?.callbackUrl || "/";
-      const res = await fetch("/api/auth/signout", {
+      const res = await fetch("/api/v1/auth/signout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ callbackUrl }),

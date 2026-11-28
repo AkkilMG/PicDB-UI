@@ -74,7 +74,7 @@ export default function TestimonialForm() {
     setSubmitError(null)
 
     try {
-      const response = await fetch("/api/testimonials", {
+      const response = await fetch("/api/v1/testimonials", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

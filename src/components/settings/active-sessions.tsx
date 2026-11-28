@@ -81,7 +81,7 @@ export default function ActiveSessions() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/sessions", { cache: "no-store" });
+      const res = await fetch("/api/v1/auth/sessions", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         setSessions(Array.isArray(data.sessions) ? data.sessions : []);
@@ -101,7 +101,7 @@ export default function ActiveSessions() {
     setRevokingId(session.id);
     setNote(null);
     try {
-      const res = await fetch(`/api/auth/sessions?id=${encodeURIComponent(session.id)}`, {
+      const res = await fetch(`/api/v1/auth/sessions?id=${encodeURIComponent(session.id)}`, {
         method: "DELETE",
       });
       const data = await res.json().catch(() => ({}));
@@ -127,7 +127,7 @@ export default function ActiveSessions() {
     setBusyOthers(true);
     setNote(null);
     try {
-      const res = await fetch("/api/auth/sessions?others=1", { method: "DELETE" });
+      const res = await fetch("/api/v1/auth/sessions?others=1", { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
         setNote(data.error || "Could not sign out other devices.");

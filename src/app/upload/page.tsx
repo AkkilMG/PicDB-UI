@@ -86,7 +86,7 @@ export default function UploadPage() {
 
             return await new Promise<{ success: boolean }>((resolve) => {
                 const xhr = new XMLHttpRequest();
-                xhr.open('POST', '/api/upload');
+                xhr.open('POST', '/api/v1/upload');
                 xhr.upload.onprogress = (e) => {
                     if (e.lengthComputable) {
                         setProgress(Math.round((e.loaded / e.total) * 100));
