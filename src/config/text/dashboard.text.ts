@@ -139,7 +139,7 @@ export const esDashboard = {
         search: "Escribe para buscar tus imágenes..."
     },
     list: {
-        title: "Todas las Imágenes",
+        title: "Imágenes",
         name: "Nombre",
         type: "Tipo",
         fileSize: "Tamaño del archivo",
@@ -165,7 +165,7 @@ export const esDashboard = {
         renameFailed: "No se pudo renombrar la imagen",
     },
     statistics: {
-        title: "Almacenamiento",
+        title: "Almacén",
         details: "Detalles del almacenamiento",
         open: "Abrir detalles del almacenamiento",
         close: "Cerrar detalles del almacenamiento",
@@ -178,7 +178,7 @@ export const esDashboard = {
         empty: "Sube imágenes para ver el desglose de tu almacenamiento.",
     },
     trash: {
-        title: "Todas las Imágenes en la Papelera",
+        title: "Imágenes en Papelera",
         confirmDeleteTitle: "Confirmar Eliminación Permanente",
         confirmDeleteBody: "¿Seguro que quieres eliminar esta imagen permanentemente? Esta acción no se puede deshacer.",
         restore: "Restaurar",
@@ -248,7 +248,7 @@ export const esDashboard = {
         signIn: "Iniciar sesión",
     },
     main: {
-        loadingLibrary: "Cargando tu biblioteca...",
+        loadingLibrary: "Cargando biblioteca...",
         tutorial: "Tutorial",
     },
     account: {
@@ -379,7 +379,7 @@ export const ruDashboard = {
         signIn: "Войти",
     },
     main: {
-        loadingLibrary: "Загрузка вашей библиотеки...",
+        loadingLibrary: "Загрузка библиотеки...",
         tutorial: "Обучение",
     },
     account: {
@@ -663,7 +663,7 @@ export const ptDashboard = {
         search: "Digite para pesquisar suas imagens..."
     },
     list: {
-        title: "Todas as Imagens",
+        title: "Imagens",
         name: "Nome",
         type: "Tipo",
         fileSize: "Tamanho do arquivo",
@@ -689,7 +689,7 @@ export const ptDashboard = {
         renameFailed: "Falha ao renomear a imagem",
     },
     statistics: {
-        title: "Armazenamento",
+        title: "Armazém",
         details: "Detalhes do armazenamento",
         open: "Abrir detalhes do armazenamento",
         close: "Fechar detalhes do armazenamento",
@@ -702,7 +702,7 @@ export const ptDashboard = {
         empty: "Envie imagens para ver o detalhamento do seu armazenamento.",
     },
     trash: {
-        title: "Todas as Imagens na Lixeira",
+        title: "Imagens na Lixeira",
         confirmDeleteTitle: "Confirmar Exclusão Permanente",
         confirmDeleteBody: "Tem certeza de que deseja excluir esta imagem permanentemente? Esta ação não pode ser desfeita.",
         restore: "Restaurar",
@@ -772,7 +772,7 @@ export const ptDashboard = {
         signIn: "Entrar",
     },
     main: {
-        loadingLibrary: "Carregando sua biblioteca...",
+        loadingLibrary: "Carregando biblioteca...",
         tutorial: "Tutorial",
     },
     account: {
@@ -1165,7 +1165,7 @@ export const deDashboard = {
         signIn: "Anmelden",
     },
     main: {
-        loadingLibrary: "Ihre Bibliothek wird geladen...",
+        loadingLibrary: "Bibliothek wird geladen...",
         tutorial: "Anleitung",
     },
     account: {
@@ -1226,7 +1226,7 @@ export const filDashboard = {
         empty: "Mag-upload ng mga larawan upang makita ang breakdown ng iyong storage.",
     },
     trash: {
-        title: "Lahat ng Larawan sa Basurahan",
+        title: "Mga Larawan sa Basurahan",
         confirmDeleteTitle: "Kumpirmahin ang Permanenteng Pagtanggal",
         confirmDeleteBody: "Sigurado ka bang gusto mong permanenteng tanggalin ang larawang ito? Hindi na ito mababawi.",
         restore: "I-restore",
@@ -1296,7 +1296,7 @@ export const filDashboard = {
         signIn: "Mag-sign in",
     },
     main: {
-        loadingLibrary: "Nilo-load ang iyong library...",
+        loadingLibrary: "Nilo-load ang library...",
         tutorial: "Tutorial",
     },
     account: {
@@ -1318,7 +1318,7 @@ export const viDashboard = {
         search: "Nhập để tìm kiếm hình ảnh..."
     },
     list: {
-        title: "Tất Cả Hình Ảnh",
+        title: "Hình Ảnh",
         name: "Tên",
         type: "Loại",
         fileSize: "Kích thước tệp",
@@ -1357,7 +1357,7 @@ export const viDashboard = {
         empty: "Tải hình ảnh lên để xem chi tiết lưu trữ.",
     },
     trash: {
-        title: "Tất Cả Hình Ảnh Trong Thùng Rác",
+        title: "Hình Ảnh Trong Thùng Rác",
         confirmDeleteTitle: "Xác Nhận Xóa Vĩnh Viễn",
         confirmDeleteBody: "Bạn có chắc chắn muốn xóa vĩnh viễn hình ảnh này không? Hành động này không thể hoàn tác.",
         restore: "Khôi phục",
@@ -2798,7 +2798,7 @@ export const haDashboard = {
         empty: "Ɗora hotuna don ganin rarraba ajiyar ka.",
     },
     trash: {
-        title: "Duk Hotunan cikin Sharar Gida",
+        title: "Hotuna cikin Shara",
         confirmDeleteTitle: "Tabbatar da Sharewa ta Dindindin",
         confirmDeleteBody: "Ka tabbata kana son share wannan hoton har abada? Ba za a iya soke wannan matakin ba.",
         restore: "Maido",
@@ -2808,7 +2808,7 @@ export const haDashboard = {
         gridView: "Girgid",
     },
     folders: {
-        title: "Babban Fayiloli",
+        title: "Fayiloli",
         manage: "Sarrafa babban fayiloli",
         empty: "Tsara hotunan ka — ƙirƙiri babban fayil na farko",
         more: "ƙari",
@@ -2868,7 +2868,7 @@ export const haDashboard = {
         signIn: "Shiga",
     },
     main: {
-        loadingLibrary: "Ana ɗora ɗakin karatu naka...",
+        loadingLibrary: "Ana ɗora ɗakin karatu...",
         tutorial: "Koyarwa",
     },
     account: {
@@ -2929,7 +2929,7 @@ export const yoDashboard = {
         empty: "Gbé àwọn àwòrán sókè láti rí ìpín ìpamọ́ rẹ.",
     },
     trash: {
-        title: "Gbogbo Àwòrán nínú Ibi Ìdọ̀tí",
+        title: "Àwòrán nínú Ìdọ̀tí",
         confirmDeleteTitle: "Ṣe Ìdánimọ̀ Ìparun Pípé",
         confirmDeleteBody: "Ṣé ó dá ọ lójú pé o fẹ́ pa àwòrán yìí run pátápátá? A kò lè dá iṣẹ́ yìí padà.",
         restore: "Dà padà",
@@ -3261,7 +3261,7 @@ export const mkDashboard = {
         signIn: "Најава",
     },
     main: {
-        loadingLibrary: "Се вчитува вашата библиотека...",
+        loadingLibrary: "Се вчитува библиотека...",
         tutorial: "Упатство",
     },
     account: {
@@ -3283,7 +3283,7 @@ export const sqDashboard = {
         search: "Shkruani për të kërkuar imazhet..."
     },
     list: {
-        title: "Të Gjithë Imazhet",
+        title: "Imazhet",
         name: "Emri",
         type: "Lloji",
         fileSize: "Madhësia e skedarit",
@@ -3322,7 +3322,7 @@ export const sqDashboard = {
         empty: "Ngarkoni imazhe për të parë ndarjen e ruajtjes.",
     },
     trash: {
-        title: "Të Gjithë Imazhet në Kosh",
+        title: "Imazhet në Kosh",
         confirmDeleteTitle: "Konfirmo Fshirjen e Përhershme",
         confirmDeleteBody: "Jeni i sigurt që doni ta fshini përgjithmonë këtë imazh? Ky veprim nuk mund të kthehet.",
         restore: "Rikthe",
@@ -3392,7 +3392,7 @@ export const sqDashboard = {
         signIn: "Hyr",
     },
     main: {
-        loadingLibrary: "Po ngarkohet biblioteka juaj...",
+        loadingLibrary: "Po ngarkohet biblioteka...",
         tutorial: "Udhëzues",
     },
     account: {
@@ -3807,7 +3807,7 @@ export const nlDashboard = {
         search: "Typ om uw afbeeldingen te zoeken..."
     },
     list: {
-        title: "Alle Afbeeldingen",
+        title: "Alle beelden",
         name: "Naam",
         type: "Type",
         fileSize: "Bestandsgrootte",
@@ -3846,7 +3846,7 @@ export const nlDashboard = {
         empty: "Upload afbeeldingen om uw opslagoverzicht te zien.",
     },
     trash: {
-        title: "Alle Afbeeldingen in Prullenbak",
+        title: "In de Prullenbak",
         confirmDeleteTitle: "Definitieve verwijdering bevestigen",
         confirmDeleteBody: "Weet u zeker dat u deze afbeelding definitief wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
         restore: "Herstellen",
@@ -3916,7 +3916,7 @@ export const nlDashboard = {
         signIn: "Inloggen",
     },
     main: {
-        loadingLibrary: "Uw bibliotheek wordt geladen...",
+        loadingLibrary: "Bibliotheek wordt geladen...",
         tutorial: "Handleiding",
     },
     account: {
@@ -3964,7 +3964,7 @@ export const fiDashboard = {
         renameFailed: "Kuvan nimeäminen epäonnistui",
     },
     statistics: {
-        title: "Tallennustila",
+        title: "Tallennus",
         details: "Tallennustilan tiedot",
         open: "Avaa tallennustilan tiedot",
         close: "Sulje tallennustilan tiedot",
@@ -3977,7 +3977,7 @@ export const fiDashboard = {
         empty: "Lataa kuvia nähdäksesi tallennustilanjakelusi.",
     },
     trash: {
-        title: "Kaikki Kuvat Roskakorissa",
+        title: "Kuvat Roskakorissa",
         confirmDeleteTitle: "Vahvista lopullinen poisto",
         confirmDeleteBody: "Haluatko varmasti poistaa tämän kuvan lopullisesti? Tätä toimintoa ei voi kumota.",
         restore: "Palauta",
@@ -4069,7 +4069,7 @@ export const itDashboard = {
         search: "Digita per cercare le tue immagini..."
     },
     list: {
-        title: "Tutte le Immagini",
+        title: "Tutte immagini",
         name: "Nome",
         type: "Tipo",
         fileSize: "Dimensione file",
@@ -4095,7 +4095,7 @@ export const itDashboard = {
         renameFailed: "Impossibile rinominare l'immagine",
     },
     statistics: {
-        title: "Archiviazione",
+        title: "Spazio",
         details: "Dettagli archiviazione",
         open: "Apri dettagli archiviazione",
         close: "Chiudi dettagli archiviazione",
@@ -4108,7 +4108,7 @@ export const itDashboard = {
         empty: "Carica immagini per vedere la ripartizione dello storage.",
     },
     trash: {
-        title: "Tutte le Immagini nel Cestino",
+        title: "Immagini nel Cestino",
         confirmDeleteTitle: "Conferma Eliminazione Definitiva",
         confirmDeleteBody: "Sei sicuro di voler eliminare definitivamente questa immagine? Questa azione non può essere annullata.",
         restore: "Ripristina",
@@ -4178,7 +4178,7 @@ export const itDashboard = {
         signIn: "Accedi",
     },
     main: {
-        loadingLibrary: "Caricamento della tua libreria...",
+        loadingLibrary: "Caricamento libreria...",
         tutorial: "Tutorial",
     },
     account: {
@@ -4200,7 +4200,7 @@ export const frDashboard = {
         search: "Tapez pour rechercher vos images..."
     },
     list: {
-        title: "Toutes les Images",
+        title: "Toutes images",
         name: "Nom",
         type: "Type",
         fileSize: "Taille du fichier",
@@ -4239,7 +4239,7 @@ export const frDashboard = {
         empty: "Téléchargez des images pour voir la répartition de votre stockage.",
     },
     trash: {
-        title: "Toutes les Images dans la Corbeille",
+        title: "Images dans la Corbeille",
         confirmDeleteTitle: "Confirmer la Suppression Définitive",
         confirmDeleteBody: "Êtes-vous sûr de vouloir supprimer définitivement cette image ? Cette action est irréversible.",
         restore: "Restaurer",
@@ -4309,7 +4309,7 @@ export const frDashboard = {
         signIn: "Se connecter",
     },
     main: {
-        loadingLibrary: "Chargement de votre bibliothèque...",
+        loadingLibrary: "Chargement bibliothèque...",
         tutorial: "Tutoriel",
     },
     account: {

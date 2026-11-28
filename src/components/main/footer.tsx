@@ -72,7 +72,7 @@ export default function Footer() {
                 <Twitter className="h-5 w-5" />
               </a>
               <a
-                href="https://www.instagram.com/heimancreation/"
+                href="https://www.instagram.com/arkynoxtech/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.social.instagram}

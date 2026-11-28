@@ -346,9 +346,9 @@ const es: HomeText = {
   },
   hero: {
     intro: "Soy…",
-    headline: ["Nunca más veas ", "«Almacenamiento lleno»", "."],
+    headline: ["Nunca veas ", "«Memoria llena»", "."],
     primaryCta: "Sube gratis",
-    secondaryCta: "Pruébalo aquí",
+    secondaryCta: "Probar aquí",
     trust: ["100% gratis", "Sin registro", "Cifrado", "Sin anuncios"],
     personas: [
       { id: "student", label: "Estudiante", subline: "Apuntes, pizarras y diapositivas — seguros, compartibles y a un enlace de distancia." },
@@ -371,7 +371,7 @@ const es: HomeText = {
       replayCta: "Repetir ↺",
     },
   },
-  ribbon: ["Gratis para siempre", "Sin registro", "Enlaces directos", "Cifrado", "App Android", "36 idiomas", "Modo oscuro", "Texto grande"],
+  ribbon: ["Siempre gratis", "Sin registro", "Enlaces directos", "Cifrado", "App Android", "36 idiomas", "Modo oscuro", "Texto grande"],
   try: {
     eyebrow: "no nos creas solo a nosotros",
     title: ["Pruébalo. Tarda ", "5 segundos."],
@@ -510,16 +510,16 @@ const es: HomeText = {
 
 const ru: HomeText = {
   announcement: {
-    label: "Уже в Google Play — бесплатное приложение для Android",
+    label: "Уже в Google Play — бесплатно для Android",
     action: "Скачать",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Я…",
-    headline: ["Больше никаких ", "«Память заполнена»", "."],
-    primaryCta: "Загрузить бесплатно",
+    headline: ["Забудь про ", "«Память полна»", "."],
+    primaryCta: "Загрузить",
     secondaryCta: "Попробовать",
-    trust: ["100% бесплатно", "Без регистрации", "Зашифровано", "Без рекламы"],
+    trust: ["100% бесплатно", "Без входа", "Зашифровано", "Без рекламы"],
     personas: [
       { id: "student", label: "Студент", subline: "Конспекты и фото доски — надёжно, удобно и всегда под рукой по ссылке." },
       { id: "family", label: "Родитель", subline: "Первые шаги и школьные поездки — сохранены на годы и легко открываются." },
@@ -532,16 +532,16 @@ const ru: HomeText = {
     ],
     phone: {
       floatingName: "Etherea",
-      floatingLine: "Зачем вообще беспокоиться?",
+      floatingLine: "Зачем волноваться?",
       storageTitle: "Память почти заполнена",
       storageUsed: "Использовано 15,1 ГБ из 15,4 ГБ",
       storageFreed: "Освобождено 9,9 ГБ — всё в безопасности на PikDB",
-      moveCta: "Перенести в PikDB — бесплатно",
+      moveCta: "В PikDB — бесплатно",
       movingCta: "Переносим…",
       replayCta: "Повторить ↺",
     },
   },
-  ribbon: ["Бесплатно навсегда", "Без регистрации", "Прямые ссылки", "Шифрование", "Android", "36 языков", "Тёмная тема", "Крупный текст"],
+  ribbon: ["Бесплатно", "Без входа", "Прямые линки", "Шифрование", "Android", "36 языков", "Тёмная тема", "Крупный шрифт"],
   try: {
     eyebrow: "не верьте на слово",
     title: ["Попробуйте. Это займёт ", "5 секунд."],
@@ -584,7 +584,7 @@ const ru: HomeText = {
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
-    heading: "«Зачем вообще беспокоиться?»",
+    heading: "«Зачем волноваться?»",
     body: "Ваши фото шифруются при передаче и хранятся зашифрованными. Потяните, чтобы увидеть, что увидит чужой.",
     you: "ВЫ",
     stranger: "ЧУЖОЙ",
@@ -645,13 +645,13 @@ const ru: HomeText = {
   },
   final: {
     title: ["Ваши воспоминания заслуживают ", "безопасного дома."],
-    subtitle: "Бесплатно. Анонимно. Пять секунд. Начните сейчас.",
-    upload: "Загрузить бесплатно",
+    subtitle: "Бесплатно. Анонимно. Пять секунд. Начните.",
+    upload: "Загрузить",
     dashboard: "Открыть панель",
   },
   sticky: {
-    text: "Бесплатно · Без регистрации",
-    cta: "Загрузить бесплатно",
+    text: "Бесплатно · Без входа",
+    cta: "Загрузить",
   },
   chat: {
     title: "Etherea",
@@ -686,9 +686,9 @@ const hi: HomeText = {
   },
   hero: {
     intro: "मैं हूँ…",
-    headline: ["अब कभी न देखें ", "“स्टोरेज फुल”", "।"],
-    primaryCta: "मुफ़्त अपलोड करें",
-    secondaryCta: "यहीं आज़माएँ",
+    headline: ["न देखें ", "«स्टोरेज फुल»", "।"],
+    primaryCta: "अपलोड करें",
+    secondaryCta: "यहाँ आज़माएँ",
     trust: ["100% मुफ़्त", "साइन-अप नहीं", "एन्क्रिप्टेड", "विज्ञापन नहीं"],
     personas: [
       { id: "student", label: "छात्र", subline: "लेक्चर स्लाइड्स और व्हाइटबोर्ड — सुरक्षित, साझा करने योग्य और एक लिंक पर।" },
@@ -702,11 +702,11 @@ const hi: HomeText = {
     ],
     phone: {
       floatingName: "Etherea",
-      floatingLine: "चिंता करने की भी ज़रूरत क्यों?",
+      floatingLine: "चिंता क्यों?",
       storageTitle: "स्टोरेज लगभग भर गया",
       storageUsed: "15.4 GB में से 15.1 GB इस्तेमाल",
       storageFreed: "9.9 GB खाली — सब PikDB पर सुरक्षित",
-      moveCta: "PikDB पर ले जाएँ — मुफ़्त",
+      moveCta: "PikDB में — मुफ़्त",
       movingCta: "ले जा रहे हैं…",
       replayCta: "फिर से ↺",
     },
@@ -754,7 +754,7 @@ const hi: HomeText = {
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
-    heading: "“चिंता करने की भी ज़रूरत क्यों?”",
+    heading: "«चिंता क्यों?»",
     body: "आपकी तस्वीरें ट्रांज़िट में एन्क्रिप्ट होती हैं और एन्क्रिप्टेड स्टोर होती हैं। खींचकर देखें कि अजनबी को क्या दिखेगा।",
     you: "आप",
     stranger: "एक अजनबी",
@@ -816,12 +816,12 @@ const hi: HomeText = {
   final: {
     title: ["आपकी यादें एक ", "सुरक्षित घर की हक़दार हैं।"],
     subtitle: "मुफ़्त। अनाम। पाँच सेकंड। अभी शुरू करें।",
-    upload: "मुफ़्त अपलोड करें",
+    upload: "अपलोड करें",
     dashboard: "डैशबोर्ड खोलें",
   },
   sticky: {
     text: "मुफ़्त · साइन-अप नहीं",
-    cta: "मुफ़्त अपलोड करें",
+    cta: "अपलोड करें",
   },
   chat: {
     title: "Etherea",
@@ -857,7 +857,7 @@ const ja: HomeText = {
   hero: {
     intro: "わたしは…",
     headline: ["「ストレージ満杯」は", "もう", "見なくていい。"],
-    primaryCta: "無料でアップロード",
+    primaryCta: "無料アップロード",
     secondaryCta: "ここで試す",
     trust: ["100%無料", "登録不要", "暗号化済み", "広告なし"],
     personas: [
@@ -986,12 +986,12 @@ const ja: HomeText = {
   final: {
     title: ["あなたの思い出は", "安全な家を選ぶべき。"],
     subtitle: "無料。匿名。5秒。今すぐ始めよう。",
-    upload: "無料でアップロード",
+    upload: "無料アップロード",
     dashboard: "ダッシュボードを開く",
   },
   sticky: {
     text: "無料 · 登録不要",
-    cta: "無料でアップロード",
+    cta: "無料アップロード",
   },
   chat: {
     title: "Etherea",
@@ -1026,9 +1026,9 @@ const pt: HomeText = {
   },
   hero: {
     intro: "Eu sou…",
-    headline: ["Nunca mais veja ", "«Armazenamento cheio»", "."],
+    headline: ["Nunca veja ", "«Armazenamento cheio»", "."],
     primaryCta: "Carregar grátis",
-    secondaryCta: "Experimentar aqui",
+    secondaryCta: "Provar aqui",
     trust: ["100% grátis", "Sem registo", "Encriptado", "Sem anúncios"],
     personas: [
       { id: "student", label: "Estudante", subline: "Slides e fotos do quadro — seguros, partilháveis e a um link de distância." },
@@ -1042,16 +1042,16 @@ const pt: HomeText = {
     ],
     phone: {
       floatingName: "Etherea",
-      floatingLine: "Porque é que há de se preocupar?",
+      floatingLine: "Por que se preocupar?",
       storageTitle: "Armazenamento quase cheio",
       storageUsed: "15,1 GB de 15,4 GB utilizados",
       storageFreed: "9,9 GB libertados — tudo seguro no PikDB",
-      moveCta: "Mover para o PikDB — grátis",
+      moveCta: "Ir ao PikDB — grátis",
       movingCta: "A mover…",
       replayCta: "Repetir ↺",
     },
   },
-  ribbon: ["Grátis para sempre", "Sem registo", "Links diretos", "Encriptado", "App Android", "36 idiomas", "Modo escuro", "Texto grande"],
+  ribbon: ["Sempre grátis", "Sem registo", "Links diretos", "Encriptado", "App Android", "36 idiomas", "Modo escuro", "Texto grande"],
   try: {
     eyebrow: "não acredite só na nossa palavra",
     title: ["Experimente. Leva ", "5 segundos."],
@@ -1094,7 +1094,7 @@ const pt: HomeText = {
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
-    heading: "«Porque é que há de se preocupar?»",
+    heading: "«Por que se preocupar?»",
     body: "As suas fotos são encriptadas em trânsito e guardadas encriptadas. Arraste para ver o que um desconhecido veria.",
     you: "VOCÊ",
     stranger: "UM DESCONHECIDO",
@@ -1360,7 +1360,7 @@ const zh: HomeText = {
 
 const ar: HomeText = {
   announcement: {
-    label: "متاح الآن على Google Play — تطبيق أندرويد مجاني",
+    label: "على Google Play — تطبيق أندرويد مجاني",
     action: "احصل عليه",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
@@ -1369,7 +1369,7 @@ const ar: HomeText = {
     headline: ["لن ترى ", "«المساحة ممتلئة»", " مرة أخرى."],
     primaryCta: "ارفع مجانًا",
     secondaryCta: "جرّبه هنا",
-    trust: ["مجاني 100%", "بدون تسجيل", "مشفر", "بدون إعلانات"],
+    trust: ["مجاني 100%", "بدون تسجيل", "مشفر", "لا إعلانات"],
     personas: [
       { id: "student", label: "طالب", subline: "شرائح المحاضرات وصور السبورة — آمنة وقابلة للمشاركة وبعيد رابط واحد." },
       { id: "family", label: "والد", subline: "الخطوات الأولى ورحلات المدرسة — محفوظة لعقود ومن السهل فتحها." },
@@ -1530,16 +1530,16 @@ const ar: HomeText = {
 
 const de: HomeText = {
   announcement: {
-    label: "Jetzt bei Google Play — kostenlose Android-App",
+    label: "Jetzt bei Google Play — gratis Android-App",
     action: "Jetzt laden",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Ich bin…",
     headline: ["Nie wieder ", "\u201ESpeicher voll\u201C", "."],
-    primaryCta: "Kostenlos hochladen",
+    primaryCta: "Hochladen",
     secondaryCta: "Hier testen",
-    trust: ["100% kostenlos", "Keine Anmeldung", "Verschlüsselt", "Keine Werbung"],
+    trust: ["100% kostenlos", "Kein Login", "Verschlüsselt", "Keine Ads"],
     personas: [
       { id: "student", label: "Student", subline: "Vorlesungsfolien und Whiteboard-Fotos — sicher, teilbar und einen Link entfernt." },
       { id: "family", label: "Elternteil", subline: "Erste Schritte und Schulausflüge — jahrzehntelang sicher und leicht zu öffnen." },
@@ -1561,7 +1561,7 @@ const de: HomeText = {
       replayCta: "Wiederholen ↺",
     },
   },
-  ribbon: ["Dauerhaft kostenlos", "Keine Anmeldung", "Direktlinks", "Verschlüsselt", "Android-App", "36 Sprachen", "Dark Mode", "Großschrift"],
+  ribbon: ["Immer gratis", "Kein Login", "Direktlinks", "Verschlüsselt", "Android-App", "36 Sprachen", "Dark Mode", "Großschrift"],
   try: {
     eyebrow: "überzeugen Sie sich selbst",
     title: ["Testen Sie es. Dauert ", "5 Sekunden."],
@@ -1666,12 +1666,12 @@ const de: HomeText = {
   final: {
     title: ["Ihre Erinnerungen verdienen ", "ein sicheres Zuhause."],
     subtitle: "Kostenlos. Anonym. Fünf Sekunden. Jetzt starten.",
-    upload: "Kostenlos hochladen",
+    upload: "Hochladen",
     dashboard: "Dashboard öffnen",
   },
   sticky: {
-    text: "Kostenlos · Keine Anmeldung",
-    cta: "Kostenlos hochladen",
+    text: "Gratis · Kein Login",
+    cta: "Hochladen",
   },
   chat: {
     title: "Etherea",
@@ -1700,14 +1700,14 @@ const de: HomeText = {
 
 const fil: HomeText = {
   announcement: {
-    label: "Available na sa Google Play — libreng Android app",
+    label: "Nasa Google Play — libreng Android app",
     action: "Kunin",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Ako ay…",
-    headline: ["Hindi mo na makikita ", "“Puno na ang storage”", " ulit."],
-    primaryCta: "Mag-upload nang libre",
+    headline: ["Wala nang ", "«Storage puno»", "."],
+    primaryCta: "Upload libre",
     secondaryCta: "Subukan dito",
     trust: ["100% libre", "Walang sign-up", "Naka-encrypt", "Walang ads"],
     personas: [
@@ -1731,7 +1731,7 @@ const fil: HomeText = {
       replayCta: "Ulitin ↺",
     },
   },
-  ribbon: ["Libre magpakailanman", "Walang sign-up", "Direct links", "Naka-encrypt", "Android app", "36 na wika", "Dark mode", "Malaking text"],
+  ribbon: ["Laging libre", "Walang sign-up", "Direct links", "Naka-encrypt", "Android app", "36 na wika", "Dark mode", "Malaking text"],
   try: {
     eyebrow: "huwag lang aming salita ang paniwalaan",
     title: ["Subukan. ", "5 segundo lang."],
@@ -1836,12 +1836,12 @@ const fil: HomeText = {
   final: {
     title: ["Ang mga alaala mo ay nararapat ", "sa ligtas na tahanan."],
     subtitle: "Libre. Anonymous. Limang segundo. Magsimula ngayon.",
-    upload: "Mag-upload nang libre",
+    upload: "Upload libre",
     dashboard: "Buksan ang dashboard",
   },
   sticky: {
     text: "Libre · Walang sign-up",
-    cta: "Mag-upload nang libre",
+    cta: "Upload libre",
   },
   chat: {
     title: "Etherea",
@@ -1870,16 +1870,16 @@ const fil: HomeText = {
 
 const vi: HomeText = {
   announcement: {
-    label: "Đã có trên Google Play — ứng dụng Android miễn phí",
+    label: "Trên Google Play — app Android miễn phí",
     action: "Tải ngay",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Tôi là…",
-    headline: ["Không bao giờ thấy ", "「Bộ nhớ đầy」", " nữa."],
+    headline: ["Tạm biệt ", "「Bộ nhớ đầy」", "."],
     primaryCta: "Tải lên miễn phí",
     secondaryCta: "Thử tại đây",
-    trust: ["100% miễn phí", "Không đăng ký", "Mã hóa", "Không quảng cáo"],
+    trust: ["100% miễn phí", "Không đăng ký", "Mã hóa", "Không ads"],
     personas: [
       { id: "student", label: "Sinh viên", subline: "Slide bài giảng và ảnh bảng — an toàn, chia sẻ được, chỉ cần một liên kết." },
       { id: "family", label: "Phụ huynh", subline: "Bước đầu tiên và chuyến đi học — lưu giữ hàng chục năm, dễ mở." },
@@ -1901,7 +1901,7 @@ const vi: HomeText = {
       replayCta: "Phát lại ↺",
     },
   },
-  ribbon: ["Miễn phí mãi mãi", "Không đăng ký", "Liên kết trực tiếp", "Mã hóa", "Ứng dụng Android", "36 ngôn ngữ", "Chế độ tối", "Chữ to"],
+  ribbon: ["Miễn phí mãi mãi", "Không đăng ký", "Link trực tiếp", "Mã hóa", "Ứng dụng Android", "36 ngôn ngữ", "Chế độ tối", "Chữ to"],
   try: {
     eyebrow: "đừng chỉ tin lời chúng tôi",
     title: ["Thử đi. Chỉ mất ", "5 giây."],
@@ -1936,7 +1936,7 @@ const vi: HomeText = {
     eyebrow: "cách hoạt động",
     steps: [
       { title: "1 · Thả.", body: "Kéo hình vào hoặc nhấn Duyệt. Không tường đăng ký." },
-      { title: "2 · Chúng tôi niêm phong.", body: "Được mã hóa và lưu an toàn — không đính kèm thông tin cá nhân." },
+      { title: "2 · Niêm phong.", body: "Được mã hóa và lưu an toàn — không đính kèm thông tin cá nhân." },
       { title: "3 · Chia sẻ liên kết.", body: "Dán ở bất kỳ đâu — trò chuyện, email, trang web của bạn." },
     ],
     phoneAlt: "Màn hình tải lên PikDB",
@@ -2010,7 +2010,7 @@ const vi: HomeText = {
     dashboard: "Mở bảng điều khiển",
   },
   sticky: {
-    text: "Miễn phí · Không đăng ký",
+    text: "Miễn phí · Không DK",
     cta: "Tải lên miễn phí",
   },
   chat: {
@@ -2041,15 +2041,15 @@ const vi: HomeText = {
 const bn: HomeText = {
   announcement: {
     label: "এখন Google Play-এ — ফ্রি Android অ্যাপ",
-    action: "ডাউনলোড করুন",
+    action: "পান",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "আমি একজন…",
     headline: ["আর কখনো দেখবেন না ", "«স্টোরেজ ফুল»", "।"],
-    primaryCta: "ফ্রিতে আপলোড করুন",
-    secondaryCta: "এখানে চেষ্টা করুন",
-    trust: ["১০০% ফ্রি", "সাইন-আপ নেই", "এনক্রিপ্টেড", "বিজ্ঞাপন নেই"],
+    primaryCta: "ফ্রি আপলোড",
+    secondaryCta: "এখানে চেষ্টা",
+    trust: ["১০০% ফ্রি", "সাইন-আপ নেই", "এনক্রিপ্টেড", "অ্যাড নেই"],
     personas: [
       { id: "student", label: "ছাত্র", subline: "লেকচার স্লাইড ও হোয়াইটবোর্ডের ছবি — নিরাপদ, শেয়ারযোগ্য, এক লিংকে।" },
       { id: "family", label: "অভিভাবক", subline: "প্রথম পদক্ষেপ ও স্কুল ভ্রমণ — দশকের পর দশক নিরাপদ, খুলতে সহজ।" },
@@ -2176,12 +2176,12 @@ const bn: HomeText = {
   final: {
     title: ["আপনার স্মৃতিরা ", "একটি নিরাপদ ঘর পাওয়ার যোগ্য।"],
     subtitle: "ফ্রি। অজ্ঞাত। পাঁচ সেকেন্ড। এখনই শুরু করুন।",
-    upload: "ফ্রিতে আপলোড করুন",
+    upload: "ফ্রি আপলোড",
     dashboard: "ড্যাশবোর্ড খুলুন",
   },
   sticky: {
     text: "ফ্রি · সাইন-আপ নেই",
-    cta: "ফ্রিতে আপলোড করুন",
+    cta: "ফ্রি আপলোড",
   },
   chat: {
     title: "Etherea",
@@ -2210,16 +2210,16 @@ const bn: HomeText = {
 
 const kn: HomeText = {
   announcement: {
-    label: "ಈಗ Google Play ನಲ್ಲಿ — ಉಚಿತ Android ಅಪ್ಲಿಕೇಶನ್",
+    label: "ಈಗ Google Play ನಲ್ಲಿ — ಉಚಿತ Android ಆಪ್",
     action: "ಪಡೆಯಿರಿ",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "ನಾನು…",
-    headline: ["ಇನ್ನು ಮುಂದೆ ", "«ಸ್ಟೋರೇಜ್ ತುಂಬಿದೆ»", " ಕಾಣುವುದಿಲ್ಲ."],
-    primaryCta: "ಉಚಿತವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
-    secondaryCta: "ಇಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ",
-    trust: ["100% ಉಚಿತ", "ಸೈನ್-ಅಪ್ ಇಲ್ಲ", "ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್", "ಜಾಹೀರಾತು ಇಲ್ಲ"],
+    headline: ["ಇನ್ನು ಬೇಡ ", "«ಸ್ಟೋರೇಜ್ ಫುಲ್»", "."],
+    primaryCta: "ಉಚಿತ ಅಪ್‌ಲೋಡ್",
+    secondaryCta: "ಇಲ್ಲಿ ನೋಡಿ",
+    trust: ["100% ಉಚಿತ", "ಸೈನ್-ಅಪ್ ಇಲ್ಲ", "ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್", "ಆಡ್ ಇಲ್ಲ"],
     personas: [
       { id: "student", label: "ವಿದ್ಯಾರ್ಥಿ", subline: "ಲೆಕ್ಚರ್ ಸ್ಲೈಡ್‌ಗಳು ಮತ್ತು ವೈಟ್‌ಬೋರ್ಡ್ ಫೋಟೋಗಳು — ಸುರಕ್ಷಿತ, ಹಂಚಿಕೊಳ್ಳಬಹುದಾದ, ಒಂದು ಲಿಂಕ್‌ನಲ್ಲಿ." },
       { id: "family", label: "ಪೋಷಕ", subline: "ಮೊದಲ ಹೆಜ್ಜೆಗಳು ಮತ್ತು ಶಾಲಾ ಪ್ರವಾಸ — ದಶಕಗಳ ಕಾಲ ಸುರಕ್ಷಿತ, ತೆರೆಯಲು ಸುಲಭ." },
@@ -2241,7 +2241,7 @@ const kn: HomeText = {
       replayCta: "ಮರುಪ್ರಸಾರ ↺",
     },
   },
-  ribbon: ["ಶಾಶ್ವತ ಉಚಿತ", "ಸೈನ್-ಅಪ್ ಇಲ್ಲ", "ನೇರ ಲಿಂಕ್‌ಗಳು", "ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್", "Android ಅಪ್ಲಿಕೇಶನ್", "36 ಭಾಷೆಗಳು", "ಡಾರ್ಕ್ ಮೋಡ್", "ದೊಡ್ಡ ಪಠ್ಯ"],
+  ribbon: ["ಶಾಶ್ವತ ಉಚಿತ", "ಸೈನ್-ಅಪ್ ಇಲ್ಲ", "ನೇರ ಲಿಂಕ್‌ಗಳು", "ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್", "Android ಆಪ್", "36 ಭಾಷೆಗಳು", "ಡಾರ್ಕ್ ಮೋಡ್", "ದೊಡ್ಡ ಪಠ್ಯ"],
   try: {
     eyebrow: "ನಮ್ಮ ಮಾತನ್ನು ಮಾತ್ರ ನಂಬಬೇಡಿ",
     title: ["ಪ್ರಯತ್ನಿಸಿ. ", "5 ಸೆಕೆಂಡ್ ಸಾಕು."],
@@ -2292,7 +2292,7 @@ const kn: HomeText = {
     ethereaAlt: "Etherea",
   },
   features: {
-    title: ["ಚಿಕ್ಕ ಅಪ್ಲಿಕೇಶನ್. ", "ದೊಡ್ಡ ನೆಮ್ಮದಿ."],
+    title: ["ಚಿಕ್ಕ ಆಪ್. ", "ದೊಡ್ಡ ನೆಮ್ಮದಿ."],
     items: [
       { icon: "image-up", title: "ತತ್‌ಕ್ಷಣ ಅಪ್‌ಲೋಡ್", description: "ಎಲ್ಲಿಯಾದರೂ ಚಿತ್ರ ಹಾಕಿ. ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮುಗಿಯಿತು.", href: "/upload" },
       { icon: "layout-grid", title: "ನಿಮ್ಮ ಕ್ಲೌಡ್", description: "ಹುಡುಕಾಟ ಮತ್ತು ಸಂಗ್ರಹಣೆ ನೋಟದೊಂದಿಗೆ ಲಿಸ್ಟ್ ಅಥವಾ ಗ್ರಿಡ್ ವ್ಯೂ.", href: "/dashboard" },
@@ -2322,7 +2322,7 @@ const kn: HomeText = {
   },
   android: {
     eyebrow: "ನಿಮ್ಮ ಜೇಬಿನಲ್ಲಿಯೂ",
-    title: "Android ಅಪ್ಲಿಕೇಶನ್ ಪಡೆಯಿರಿ.",
+    title: "Android ಆಪ್ ಪಡೆಯಿರಿ.",
     body: "ಅದೇ ಕ್ಲೌಡ್, ಅದೇ ಲಿಂಕ್‌ಗಳು. ಗ್ಯಾಲರಿಯಿಂದ ನೇರವಾಗಿ ಅಪ್‌ಲೋಡ್ — ಉಚಿತ, ಜಾಹೀರಾತು ಇಲ್ಲ, Android 16 ಗೆ ಸಿದ್ಧ.",
     cta: "Google Play ನಲ್ಲಿ ಪಡೆಯಿರಿ",
     alt: "Android ನಲ್ಲಿ PikDB",
@@ -2338,7 +2338,7 @@ const kn: HomeText = {
       { question: "PikDB ನಿಜವಾಗಿಯೂ ಉಚಿತವೇ?", answer: "ಹೌದು. ಬಳಕೆ ಉಚಿತ, ಜಾಹೀರಾತು ಇಲ್ಲ, ಸೈನ್-ಅಪ್ ಇಲ್ಲ." },
       { question: "ಖಾತೆ ಬೇಕೇ?", answer: "ಬೇಡ. ಅಪ್‌ಲೋಡ್ ತೆರೆಯಿರಿ, ಫೋಟೋ ಹಾಕಿ, ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ." },
       { question: "ನನ್ನ ಚಿತ್ರಗಳು ಖಾಸಗಿಯೇ?", answer: "ಸಾಗಣೆ ಮತ್ತು ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್, ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಇಲ್ಲ. ಗೌಪ್ಯತಾ ನೀತಿ ನೋಡಿ." },
-      { question: "ನನ್ನ ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾ?", answer: "ಹೌದು — ಯಾವುದೇ ಮೊಬೈಲ್ ಬ್ರೌಸರ್‌ನಲ್ಲಿ, ಮತ್ತು Google Play ನಲ್ಲಿ ಉಚಿತ Android ಅಪ್ಲಿಕೇಶನ್." },
+      { question: "ನನ್ನ ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾ?", answer: "ಹೌದು — ಯಾವುದೇ ಮೊಬೈಲ್ ಬ್ರೌಸರ್‌ನಲ್ಲಿ, ಮತ್ತು Google Play ನಲ್ಲಿ ಉಚಿತ Android ಆಪ್." },
       { question: "ಭಾಷೆ ಅಥವಾ ಪಠ್ಯ ಗಾತ್ರ ಬದಲಾಯಿಸಬಹುದೇ?", answer: "ಹೌದು: 36 ಭಾಷೆಗಳು, ಹೆಡರ್‌ನಲ್ಲಿ ಪಠ್ಯ-ಗಾತ್ರ ಬಟನ್." },
       { question: "ಅಳಿಸಿದ ಫೋಟೋ ಮತ್ತೆ ಸಿಗುತ್ತಾ?", answer: "ಹೌದು — ಅಳಿಸಿದ ಚಿತ್ರಗಳು ಟ್ರ್ಯಾಶ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಅಲ್ಲಿಂದ ಮರುಸ್ಥಾಪಿಸಬಹುದು." },
     ],
@@ -2346,12 +2346,12 @@ const kn: HomeText = {
   final: {
     title: ["ನಿಮ್ಮ ನೆನಪುಗಳು ", "ಸುರಕ್ಷಿತ ಮನೆಯನ್ನು ಅರ್ಹವಾಗಿವೆ."],
     subtitle: "ಉಚಿತ. ಅನಾಮಧೇಯ. ಐದು ಸೆಕೆಂಡ್. ಈಗಲೇ ಪ್ರಾರಂಭಿಸಿ.",
-    upload: "ಉಚಿತವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    upload: "ಉಚಿತ ಅಪ್‌ಲೋಡ್",
     dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ",
   },
   sticky: {
     text: "ಉಚಿತ · ಸೈನ್-ಅಪ್ ಇಲ್ಲ",
-    cta: "ಉಚಿತವಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    cta: "ಉಚಿತ ಅಪ್‌ಲೋಡ್",
   },
   chat: {
     title: "Etherea",
@@ -2373,20 +2373,20 @@ const kn: HomeText = {
       { label: "PikDB ಉಚಿತವೇ?", answer: "ಹೌದು — PikDB ಉಚಿತ. ಪೇವಾಲ್ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ, ಸೈನ್-ಅಪ್ ಇಲ್ಲ.", href: "/upload" },
       { label: "ಅಪ್‌ಲೋಡ್ ಹೇಗೆ?", answer: "ಅಪ್‌ಲೋಡ್ ತೆರೆಯಿರಿ, ಪುಟದಲ್ಲಿ ಚಿತ್ರ ಹಾಕಿ ಮತ್ತು ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ.", href: "/upload" },
       { label: "ಸುರಕ್ಷಿತವೇ?", answer: "ಚಿತ್ರಗಳು ಸಾಗಣೆ ಮತ್ತು ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್, ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಇಲ್ಲ.", href: "/policy/privacy" },
-      { label: "Android ಅಪ್ಲಿಕೇಶನ್", answer: "PikDB Google Play ನಲ್ಲಿದೆ — ಉಚಿತ, ಜಾಹೀರಾತು ಇಲ್ಲ, Android 16 ಗೆ ಸಿದ್ಧ.", href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US" },
+      { label: "Android ಆಪ್", answer: "PikDB Google Play ನಲ್ಲಿದೆ — ಉಚಿತ, ಜಾಹೀರಾತು ಇಲ್ಲ, Android 16 ಗೆ ಸಿದ್ಧ.", href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US" },
     ],
   },
 };
 
 const tr: HomeText = {
   announcement: {
-    label: "Artık Google Play'de — ücretsiz Android uygulaması",
+    label: "Google Play'de — ücretsiz Android app",
     action: "İndir",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Ben…",
-    headline: ["Bir daha ", "«Depolama dolu»", " görmeyeceksin."],
+    headline: ["Elveda ", "«Depolama dolu»", "."],
     primaryCta: "Ücretsiz yükle",
     secondaryCta: "Burada dene",
     trust: ["%100 ücretsiz", "Kayıt yok", "Şifreli", "Reklamsız"],
@@ -2411,7 +2411,7 @@ const tr: HomeText = {
       replayCta: "Tekrar oynat ↺",
     },
   },
-  ribbon: ["Sonsuza dek ücretsiz", "Kayıt yok", "Doğrudan linkler", "Şifreli", "Android uygulaması", "36 dil", "Karanlık mod", "Büyük yazı"],
+  ribbon: ["Daima ücretsiz", "Kayıt yok", "Doğrudan linkler", "Şifreli", "Android app", "36 dil", "Karanlık mod", "Büyük yazı"],
   try: {
     eyebrow: "sadece sözümüze güvenmeyin",
     title: ["Deneyin. ", "5 saniye sürer."],
@@ -2550,13 +2550,13 @@ const tr: HomeText = {
 
 const id: HomeText = {
   announcement: {
-    label: "Kini tersedia di Google Play — aplikasi Android gratis",
+    label: "Di Google Play — aplikasi Android gratis",
     action: "Dapatkan",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Saya…",
-    headline: ["Tidak perlu lagi melihat ", "«Penyimpanan penuh»", "."],
+    headline: ["Lupakan ", "«Penyimpanan penuh»", "."],
     primaryCta: "Unggah gratis",
     secondaryCta: "Coba di sini",
     trust: ["100% gratis", "Tanpa daftar", "Terenkripsi", "Tanpa iklan"],
@@ -2720,38 +2720,38 @@ const id: HomeText = {
 
 const ta: HomeText = {
   announcement: {
-    label: "இப்போது Google Play இல் — இலவச Android பயன்பாடு",
+    label: "இப்போது Google Play இல் — இலவச Android ஆப்",
     action: "பெறுங்கள்",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "நான்…",
-    headline: ["இனி ", "«சேமிப்பு நிரம்பியது»", " பார்க்க வேண்டாம்."],
-    primaryCta: "இலவசமாக பதிவேற்று",
+    headline: ["இனி இல்லை ", "«சேமிப்பு நிறைந்தது»", "."],
+    primaryCta: "இலவச பதிவேற்று",
     secondaryCta: "இங்கே முயற்சி",
-    trust: ["100% இலவசம்", "பதிவு இல்லை", "குறியாக்கம்", "விளம்பரம் இல்லை"],
+    trust: ["100% இலவசம்", "பதிவு இல்லை", "குறியாக்கம்", "ஆட் இல்லை"],
     personas: [
-      { id: "student", label: "மாணவர்", subline: "விரிவுரை ஸ்லைடுகள் மற்றும் ஒயிட்போர்டு புகைப்படங்கள் — பாதுகாப்பான, பகிரக்கூடிய, ஒரு இணைப்பில்." },
+      { id: "student", label: "மாணவர்", subline: "விரிவுரை ஸ்லைடுகள், ஒயிட்போர்டு படங்கள் — பாதுகாப்பு, பகிர்வு, ஒரே இணைப்பு." },
       { id: "family", label: "பெற்றோர்", subline: "முதல் அடிகள் மற்றும் பள்ளி பயணங்கள் — தசாப்தங்களாக பாதுகாப்பான, திறக்க எளிதான." },
-      { id: "creator", label: "படைப்பாளர்", subline: "வாடிக்கையாளர்களுக்கு உடனடியாக முன்னோட்டம் அனுப்புங்கள். நேரடி இணைப்பு 20 MB இணைப்பை விட சிறந்தது." },
+      { id: "creator", label: "படைப்பாளர்", subline: "வாடிக்கையாளர்களுக்கு உடனடி முன்னோட்டம். 20 MB இணைப்பை விட நேரடி லிங்க் சிறந்தது." },
       { id: "dev", label: "டெவலப்பர்", subline: "உங்கள் தளம் அல்லது பயன்பாட்டிற்கு நிலையான பட URL — விசைகள் இல்லை, அமைப்பு இல்லை." },
       { id: "shop", label: "கடை உரிமையாளர்", subline: "தயாரிப்பு படங்கள், ரசீதுகள் மற்றும் விலைப்பட்டியல்கள் ஒரே இடத்தில், ஒட்ட தயார்." },
       { id: "travel", label: "பயணி", subline: "பயணத்தில் தொலைபேசி நிரம்பியதா? எந்த Wi-Fi இல் படங்களை மாற்றி படமாக்க தொடரவும்." },
-      { id: "senior", label: "மூத்தவர்", subline: "பெரிய எழுத்து, குறைவான பொத்தான்கள், கணக்குகள் இல்லை. படத்தை போடுங்கள், இணைப்பை பகிருங்கள்." },
+      { id: "senior", label: "மூத்தவர்", subline: "பெரிய எழுத்து, குறைந்த பொத்தான்கள், கணக்கு இல்லை. படம் போடு, லிங்க் பகிரு." },
       { id: "pro", label: "தொழில்முறை", subline: "தள படங்கள் மற்றும் குறிப்புகள் — குறியாக்கம், ஒரு இணைப்பில்." },
     ],
     phone: {
       floatingName: "Etherea",
       floatingLine: "ஏன் கவலைப்பட வேண்டும்?",
-      storageTitle: "சேமிப்பு கிட்டத்தட்ட நிரம்பியது",
-      storageUsed: "15.4 GB இல் 15.1 GB பயன்படுத்தப்பட்டது",
-      storageFreed: "9.9 GB வெற்று — அனைத்தும் PikDB இல் பாதுகாப்பான",
+      storageTitle: "சேமிப்பு நிறையப் போகிறது",
+      storageUsed: "15.4 GB இல் 15.1 GB பயன்பாடு",
+      storageFreed: "9.9 GB மிச்சம் — PikDB இல் பத்திரம்",
       moveCta: "PikDB க்கு மாற்று — இலவசம்",
-      movingCta: "மாற்றப்படுகிறது…",
+      movingCta: "மாற்றுகிறது…",
       replayCta: "மீண்டும் ↺",
     },
   },
-  ribbon: ["நிரந்தரமாக இலவசம்", "பதிவு இல்லை", "நேரடி இணைப்புகள்", "குறியாக்கம்", "Android பயன்பாடு", "36 மொழிகள்", "இருண்ட பயன்முறை", "பெரிய எழுத்து"],
+  ribbon: ["எப்போதும் இலவசம்", "பதிவு இல்லை", "நேரடி இணைப்புகள்", "குறியாக்கம்", "Android ஆப்", "36 மொழிகள்", "இருண்ட பயன்முறை", "பெரிய எழுத்து"],
   try: {
     eyebrow: "எங்கள் வார்த்தையை மட்டும் நம்பாதீர்கள்",
     title: ["முயற்சி செய்யுங்கள். ", "5 விநாடிகள் மட்டுமே."],
@@ -2783,14 +2783,14 @@ const ta: HomeText = {
     ],
   },
   how: {
-    eyebrow: "இது எப்படி வேலை செய்கிறது",
+    eyebrow: "எப்படி வேலை செய்யுது",
     steps: [
       { title: "1 · போடுங்கள்.", body: "படத்தை இழுக்கவும் அல்லது உலாவை தட்டவும். பதிவு சுவர் இல்லை." },
-      { title: "2 · நாங்கள் முத்திரையிடுகிறோம்.", body: "குறியாக்கம் செய்யப்பட்டு பாதுகாப்பாக சேமிக்கப்பட்டது — தனிப்பட்ட தகவல் இல்லை." },
+      { title: "2 · பூட்டுகிறோம்.", body: "குறியாக்கம் செய்யப்பட்டு பாதுகாப்பாக சேமிக்கப்பட்டது — தனிப்பட்ட தகவல் இல்லை." },
       { title: "3 · இணைப்பை பகிருங்கள்.", body: "எங்கும் ஒட்டவும் — அரட்டைகள், மின்னஞ்சல்கள், உங்கள் தளம்." },
     ],
     phoneAlt: "PikDB பதிவேற்று திரை",
-    sealedTitle: "முத்திரையிடப்பட்டது. இணைப்பு உங்களிடம் மட்டுமே.",
+    sealedTitle: "பூட்டப்பட்டது. லிங்க் உங்களிடம் மட்டும்.",
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
@@ -2802,7 +2802,7 @@ const ta: HomeText = {
     ethereaAlt: "Etherea",
   },
   features: {
-    title: ["சிறிய பயன்பாடு. ", "பெரிய நிம்மதி."],
+    title: ["சிறிய ஆப். ", "பெரிய நிம்மதி."],
     items: [
       { icon: "image-up", title: "உடனடி பதிவேற்றம்", description: "எங்கும் படத்தை போடுங்கள். விநாடிகளில் முடிந்தது.", href: "/upload" },
       { icon: "layout-grid", title: "உங்கள் கிளவுட்", description: "தேடல் மற்றும் சேமிப்பு கண்ணோட்டத்துடன் பட்டியல் அல்லது கட்ட காட்சி.", href: "/dashboard" },
@@ -2832,7 +2832,7 @@ const ta: HomeText = {
   },
   android: {
     eyebrow: "உங்கள் பாக்கெட்டிலும்",
-    title: "Android பயன்பாட்டை பெறுங்கள்.",
+    title: "Android ஆப் பெறுங்கள்.",
     body: "அதே கிளவுட், அதே இணைப்புகள். கேலரியில் இருந்து நேரடியாக பதிவேற்றுங்கள் — இலவசம், விளம்பரம் இல்லை, Android 16 க்கு தயார்.",
     cta: "Google Play இல் பெறுங்கள்",
     alt: "Android இல் PikDB",
@@ -2848,7 +2848,7 @@ const ta: HomeText = {
       { question: "PikDB உண்மையில் இலவசமா?", answer: "ஆம். பயன்படுத்த இலவசம், விளம்பரம் இல்லை, பதிவு இல்லை." },
       { question: "கணக்கு தேவையா?", answer: "இல்லை. பதிவேற்றத்தை திறக்கவும், படத்தை போடவும், இணைப்பை நகலெடுக்கவும்." },
       { question: "எனது படங்கள் தனிப்பட்டதா?", answer: "போக்குவரத்து மற்றும் சேமிப்பில் குறியாக்கம், தனிப்பட்ட தகவல் இல்லை. தனியுரிமை கொள்கையை பார்க்கவும்." },
-      { question: "எனது தொலைபேசியில் வேலை செய்யுமா?", answer: "ஆம் — எந்த மொபைல் உலாவியிலும், மற்றும் Google Play இல் இலவச Android பயன்பாடு." },
+      { question: "எனது தொலைபேசியில் வேலை செய்யுமா?", answer: "ஆம் — எந்த மொபைல் உலாவியிலும், மற்றும் Google Play இல் இலவச Android ஆப்." },
       { question: "மொழி அல்லது உரை அளவை மாற்ற முடியுமா?", answer: "ஆம்: 36 மொழிகள், தலைப்பில் உரை-அளவு பொத்தான்." },
       { question: "நீக்கிய பிறகு படத்தை மீண்டும் பெற முடியுமா?", answer: "ஆம் — நீக்கப்பட்ட படங்கள் குப்பைக்கு செல்கின்றன, அங்கிருந்து மீட்டெடுக்கலாம்." },
     ],
@@ -2856,12 +2856,12 @@ const ta: HomeText = {
   final: {
     title: ["உங்கள் நினைவுகள் ", "பாதுகாப்பான வீட்டிற்கு தகுதியானவை."],
     subtitle: "இலவசம். அநாமதேயம். ஐந்து விநாடிகள். இப்போதே தொடங்குங்கள்.",
-    upload: "இலவசமாக பதிவேற்று",
+    upload: "இலவச பதிவேற்று",
     dashboard: "டாஷ்போர்டை திற",
   },
   sticky: {
     text: "இலவசம் · பதிவு இல்லை",
-    cta: "இலவசமாக பதிவேற்று",
+    cta: "இலவச பதிவேற்று",
   },
   chat: {
     title: "Etherea",
@@ -2883,7 +2883,7 @@ const ta: HomeText = {
       { label: "PikDB இலவசமா?", answer: "ஆம் — PikDB இலவசம். கட்டண சுவர், விளம்பரம், பதிவு இல்லை.", href: "/upload" },
       { label: "எப்படி பதிவேற்றுவது?", answer: "பதிவேற்றத்தை திறக்கவும், பக்கத்தில் படத்தை போட்டு இணைப்பை நகலெடுக்கவும்.", href: "/upload" },
       { label: "பாதுகாப்பானதா?", answer: "படங்கள் போக்குவரத்து மற்றும் சேமிப்பில் குறியாக்கம், தனிப்பட்ட தகவல் இல்லை.", href: "/policy/privacy" },
-      { label: "Android பயன்பாடு", answer: "PikDB Google Play இல் — இலவசம், விளம்பரம் இல்லை, Android 16 க்கு தயார்.", href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US" },
+      { label: "Android ஆப்", answer: "PikDB Google Play இல் — இலவசம், விளம்பரம் இல்லை, Android 16 க்கு தயார்.", href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US" },
     ],
   },
 };
@@ -2897,9 +2897,9 @@ const mr: HomeText = {
   hero: {
     intro: "मी…",
     headline: ["आता कधीही पाहू नका ", "«स्टोरेज भरला»", "."],
-    primaryCta: "मोफत अपलोड करा",
-    secondaryCta: "येथे वापरून पहा",
-    trust: ["१००% मोफत", "साइन-अप नाही", "एन्क्रिप्टेड", "जाहिराती नाहीत"],
+    primaryCta: "मोफत अपलोड",
+    secondaryCta: "येथे पहा",
+    trust: ["१००% मोफत", "साइन-अप नाही", "एन्क्रिप्टेड", "अॅड नाही"],
     personas: [
       { id: "student", label: "विद्यार्थी", subline: "लेक्चर स्लाइड्स आणि व्हाइटबोर्ड फोटो — सुरक्षित, शेअर करण्यायोग्य, एका लिंकवर." },
       { id: "family", label: "पालक", subline: "पहिले पाऊले आणि शाळा सहली — दशकांपर्यंत सुरक्षित, उघडायला सोपे." },
@@ -3026,12 +3026,12 @@ const mr: HomeText = {
   final: {
     title: ["तुमच्या आठवणी ", "सुरक्षित घराच्या हकदार आहेत."],
     subtitle: "मोफत. अनामिक. पाच सेकंद. आता सुरू करा.",
-    upload: "मोफत अपलोड करा",
+    upload: "मोफत अपलोड",
     dashboard: "डॅशबोर्ड उघडा",
   },
   sticky: {
     text: "मोफत · साइन-अप नाही",
-    cta: "मोफत अपलोड करा",
+    cta: "मोफत अपलोड",
   },
   chat: {
     title: "Etherea",
@@ -3066,10 +3066,10 @@ const te: HomeText = {
   },
   hero: {
     intro: "నేను…",
-    headline: ["ఇకపై ", "«స్టోరేజ్ నిండింది»", " చూడక్కర్లేదు."],
-    primaryCta: "ఉచితంగా అప్‌లోడ్ చేయండి",
-    secondaryCta: "ఇక్కడ ప్రయత్నించండి",
-    trust: ["100% ఉచితం", "సైన్-అప్ లేదు", "ఎన్‌క్రిప్టెడ్", "యాడ్‌లు లేవు"],
+    headline: ["ఇకపై వద్దు ", "«స్టోరేజ్ ఫుల్»", "."],
+    primaryCta: "ఉచిత అప్‌లోడ్",
+    secondaryCta: "ఇక్కడ చూడండి",
+    trust: ["100% ఉచితం", "సైన్-అప్ లేదు", "ఎన్‌క్రిప్టెడ్", "యాడ్స్ లేవు"],
     personas: [
       { id: "student", label: "విద్యార్థి", subline: "లెక్చర్ స్లయిడ్‌లు మరియు వైట్‌బోర్డ్ ఫోటోలు — సురక్షితం, షేర్ చేయగలవు, ఒక లింక్‌లో." },
       { id: "family", label: "తల్లిదండ్రులు", subline: "మొదటి అడుగులు మరియు స్కూల్ ట్రిప్‌లు — దశాబ్దాలుగా సురక్షితం, తెరవడం సులభం." },
@@ -3130,7 +3130,7 @@ const te: HomeText = {
       { title: "3 · లింక్ షేర్ చేయండి.", body: "ఎక్కడైనా పేస్ట్ చేయండి — చాట్‌లు, ఇమెయిల్‌లు, మీ సైట్." },
     ],
     phoneAlt: "PikDB అప్‌లోడ్ స్క్రీన్",
-    sealedTitle: "ముద్రించబడింది. లింక్ మీ దగ్గర మాత్రమే ఉంది.",
+    sealedTitle: "ముద్రించబడింది. లింక్ మీ వద్ద మాత్రమే.",
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
@@ -3196,12 +3196,12 @@ const te: HomeText = {
   final: {
     title: ["మీ జ్ఞాపకాలు ", "సురక్షితమైన ఇంటికి అర్హమైనవి."],
     subtitle: "ఉచితం. అజ్ఞాతం. ఐదు సెకన్లు. ఇప్పుడే ప్రారంభించండి.",
-    upload: "ఉచితంగా అప్‌లోడ్ చేయండి",
+    upload: "ఉచిత అప్‌లోడ్",
     dashboard: "డాష్‌బోర్డ్ తెరవండి",
   },
   sticky: {
     text: "ఉచితం · సైన్-అప్ లేదు",
-    cta: "ఉచితంగా అప్‌లోడ్ చేయండి",
+    cta: "ఉచిత అప్‌లోడ్",
   },
   chat: {
     title: "Etherea",
@@ -3230,18 +3230,18 @@ const te: HomeText = {
 
 const ml: HomeText = {
   announcement: {
-    label: "ഇപ്പോൾ Google Play ൽ — സൗജന്യ Android അപ്ലിക്കേഷൻ",
+    label: "ഇപ്പോൾ Google Play ൽ — സൗജന്യ Android ആപ്പ്",
     action: "നേടുക",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "ഞാൻ…",
     headline: ["ഇനി ", "«സംഭരണം നിറഞ്ഞു»", " കാണേണ്ട."],
-    primaryCta: "സൗജന്യമായി അപ്‌ലോഡ് ചെയ്യുക",
-    secondaryCta: "ഇവിടെ പരീക്ഷിക്കുക",
-    trust: ["100% സൗജന്യം", "സൈൻ-അപ്പ് ഇല്ല", "എൻക്രിപ്റ്റഡ്", "പരസ്യങ്ങൾ ഇല്ല"],
+    primaryCta: "സൗജന്യ അപ്‌ലോഡ്",
+    secondaryCta: "ഇവിടെ നോക്കൂ",
+    trust: ["100% സൗജന്യം", "സൈൻ-അപ്പ് ഇല്ല", "എൻക്രിപ്റ്റഡ്", "ആഡ് ഇല്ല"],
     personas: [
-      { id: "student", label: "വിദ്യാർത്ഥി", subline: "ലെക്ചർ സ്ലൈഡുകളും വൈറ്റ്ബോർഡ് ഫോട്ടോകളും — സുരക്ഷിതം, പങ്കിടാവുന്നതും, ഒരു ലിങ്കിൽ." },
+      { id: "student", label: "വിദ്യാർത്ഥി", subline: "ലെക്ചർ സ്ലൈഡുകൾ, വൈറ്റ്ബോർഡ് ഫോട്ടോകൾ — സുരക്ഷിതം, പങ്കിടാം, ഒരു ലിങ്കിൽ." },
       { id: "family", label: "മാതാപിതാവ്", subline: "ആദ്യ ചുവടുകളും സ്കൂൾ യാത്രകളും — ദശാബ്ദങ്ങളായി സുരക്ഷിതം, തുറക്കാൻ എളുപ്പം." },
       { id: "creator", label: "ക്രിയേറ്റർ", subline: "ക്ലയന്റിന് ഉടൻ പ്രിവ്യൂ അയയ്ക്കുക. ഡയറക്ട് ലിങ്ക് 20 MB അറ്റാച്മെന്റിനേക്കാൾ മികച്ചത്." },
       { id: "dev", label: "ഡെവലപ്പർ", subline: "നിങ്ങളുടെ സൈറ്റിനോ ആപ്പിനോ സ്ഥിരമായ ചിത്ര URL — കീകൾ ഇല്ല, സജ്ജീകരണം ഇല്ല." },
@@ -3255,13 +3255,13 @@ const ml: HomeText = {
       floatingLine: "എന്തിന് വിഷമിക്കണം?",
       storageTitle: "സംഭരണം ഏതാണ്ട് നിറഞ്ഞു",
       storageUsed: "15.4 GB ൽ 15.1 GB ഉപയോഗിച്ചു",
-      storageFreed: "9.9 GB ഒഴിവായി — എല്ലാം PikDB ൽ സുരക്ഷിതം",
-      moveCta: "PikDB ലേക്ക് മാറ്റുക — സൗജന്യം",
+      storageFreed: "9.9 GB ഒഴിവായി — PikDB ൽ സുരക്ഷിതം",
+      moveCta: "PikDB ലേക്ക് മാറ്റുക — ഫ്രീ",
       movingCta: "മാറ്റുന്നു…",
       replayCta: "വീണ്ടും ↺",
     },
   },
-  ribbon: ["എന്നെന്നും സൗജന്യം", "സൈൻ-അപ്പ് ഇല്ല", "നേരിട്ടുള്ള ലിങ്കുകൾ", "എൻക്രിപ്റ്റഡ്", "Android ആപ്പ്", "36 ഭാഷകൾ", "ഡാർക്ക് മോഡ്", "വലിയ ടെക്സ്റ്റ്"],
+  ribbon: ["എപ്പോഴും സൗജന്യം", "സൈൻ-അപ്പ് ഇല്ല", "നേരെയുള്ള ലിങ്ക്", "എൻക്രിപ്റ്റഡ്", "Android ആപ്പ്", "36 ഭാഷകൾ", "ഡാർക്ക് മോഡ്", "വലിയ ടെക്സ്റ്റ്"],
   try: {
     eyebrow: "ഞങ്ങളുടെ വാക്ക് മാത്രം വിശ്വസിക്കരുത്",
     title: ["പരീക്ഷിക്കുക. ", "5 സെക്കൻഡ് മതി."],
@@ -3293,14 +3293,14 @@ const ml: HomeText = {
     ],
   },
   how: {
-    eyebrow: "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+    eyebrow: "എങ്ങനെ പ്രവർത്തിക്കുന്നു",
     steps: [
       { title: "1 · ഇടുക.", body: "ചിത്രം വലിക്കുക അല്ലെങ്കിൽ ബ്രൗസ് അമർത്തുക. സൈൻ-അപ്പ് ചുവര് ഇല്ല." },
-      { title: "2 · ഞങ്ങൾ സീൽ ചെയ്യുന്നു.", body: "എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സംഭരിച്ചു — സ്വകാര്യ വിവരങ്ങൾ ഒന്നുമില്ല." },
+      { title: "2 · സീൽ ചെയ്യുന്നു.", body: "എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സംഭരിച്ചു — സ്വകാര്യ വിവരങ്ങൾ ഒന്നുമില്ല." },
       { title: "3 · ലിങ്ക് പങ്കിടുക.", body: "എവിടെയും പേസ്റ്റ് ചെയ്യുക — ചാറ്റുകൾ, ഇമെയിലുകൾ, നിങ്ങളുടെ സൈറ്റ്." },
     ],
     phoneAlt: "PikDB അപ്‌ലോഡ് സ്ക്രീൻ",
-    sealedTitle: "സീൽ ചെയ്തു. ലിങ്ക് നിങ്ങളുടെ കൈവശം മാത്രം.",
+    sealedTitle: "സീൽ ചെയ്തു. ലിങ്ക് നിങ്ങൾക്ക് മാത്രം.",
     linkLabel: "api.pikdb.com/d/9xK2q",
   },
   secure: {
@@ -3366,12 +3366,12 @@ const ml: HomeText = {
   final: {
     title: ["നിങ്ങളുടെ ഓർമ്മകൾ ", "സുരക്ഷിതമായ ഒരു വീടിന് അർഹമാണ്."],
     subtitle: "സൗജന്യം. അജ്ഞാതം. അഞ്ച് സെക്കൻഡ്. ഇപ്പോൾ ആരംഭിക്കുക.",
-    upload: "സൗജന്യമായി അപ്‌ലോഡ്",
+    upload: "സൗജന്യ അപ്‌ലോഡ്",
     dashboard: "ഡാഷ്‌ബോർഡ് തുറക്കുക",
   },
   sticky: {
     text: "സൗജന്യം · സൈൻ-അപ്പ് ഇല്ല",
-    cta: "സൗജന്യമായി അപ്‌ലോഡ്",
+    cta: "സൗജന്യ അപ്‌ലോഡ്",
   },
   chat: {
     title: "Etherea",
@@ -3407,9 +3407,9 @@ const gu: HomeText = {
   hero: {
     intro: "હું…",
     headline: ["હવે ક્યારેય ન જોશો ", "«સ્ટોરેજ ભરાયું»", "."],
-    primaryCta: "મફતમાં અપલોડ કરો",
+    primaryCta: "મફત અપલોડ",
     secondaryCta: "અહીં અજમાવો",
-    trust: ["100% મફત", "સાઇન-અપ નથી", "એન્ક્રિપ્ટેડ", "જાહેરાતો નથી"],
+    trust: ["100% મફત", "સાઇન-અપ નથી", "એન્ક્રિપ્ટેડ", "એડ નથી"],
     personas: [
       { id: "student", label: "વિદ્યાર્થી", subline: "લેક્ચર સ્લાઇડ્સ અને વ્હાઇટબોર્ડ ફોટા — સુરક્ષિત, શેર કરી શકાય, એક લિંક પર." },
       { id: "family", label: "માતા-પિતા", subline: "પ્રથમ પગલાં અને શાળા ટ્રીપ — દશકો સુધી સુરક્ષિત, ખોલવું સરળ." },
@@ -3536,12 +3536,12 @@ const gu: HomeText = {
   final: {
     title: ["તમારી યાદો ", "સુરક્ષિત ઘરને લાયક છે."],
     subtitle: "મફત. અનામી. પાંચ સેકન્ડ. હમણાં શરૂ કરો.",
-    upload: "મફતમાં અપલોડ કરો",
+    upload: "મફત અપલોડ",
     dashboard: "ડેશબોર્ડ ખોલો",
   },
   sticky: {
     text: "મફત · સાઇન-અપ નથી",
-    cta: "મફતમાં અપલોડ કરો",
+    cta: "મફત અપલોડ",
   },
   chat: {
     title: "Etherea",
@@ -3571,15 +3571,15 @@ const gu: HomeText = {
 const pa: HomeText = {
   announcement: {
     label: "ਹੁਣ Google Play 'ਤੇ — ਮੁਫ਼ਤ Android ਐਪ",
-    action: "ਪ੍ਰਾਪਤ ਕਰੋ",
+    action: "ਲਵੋ",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "ਮੈਂ…",
     headline: ["ਹੁਣ ਕਦੇ ਨਹੀਂ ਦੇਖੋਗੇ ", "«ਸਟੋਰੇਜ ਭਰ ਗਿਆ»", "।"],
-    primaryCta: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ ਕਰੋ",
+    primaryCta: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ",
     secondaryCta: "ਇੱਥੇ ਅਜ਼ਮਾਓ",
-    trust: ["100% ਮੁਫ਼ਤ", "ਸਾਈਨ-ਅੱਪ ਨਹੀਂ", "ਐਨਕ੍ਰਿਪਟਡ", "ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ"],
+    trust: ["100% ਮੁਫ਼ਤ", "ਸਾਈਨ-ਅੱਪ ਨਹੀਂ", "ਐਨਕ੍ਰਿਪਟਡ", "ਐਡ ਨਹੀਂ"],
     personas: [
       { id: "student", label: "ਵਿਦਿਆਰਥੀ", subline: "ਲੈਕਚਰ ਸਲਾਈਡਾਂ ਅਤੇ ਵ੍ਹਾਈਟਬੋਰਡ ਫ਼ੋਟੋ — ਸੁਰੱਖਿਅਤ, ਸਾਂਝੇ ਕਰ ਸਕਦੇ, ਇੱਕ ਲਿੰਕ 'ਤੇ।" },
       { id: "family", label: "ਮਾਪੇ", subline: "ਪਹਿਲੇ ਕਦਮ ਅਤੇ ਸਕੂਲ ਯਾਤਰਾਵਾਂ — ਦਹਾਕਿਆਂ ਤੱਕ ਸੁਰੱਖਿਅਤ, ਖੋਲ੍ਹਣਾ ਆਸਾਨ।" },
@@ -3706,12 +3706,12 @@ const pa: HomeText = {
   final: {
     title: ["ਤੁਹਾਡੀਆਂ ਯਾਦਾਂ ", "ਇੱਕ ਸੁਰੱਖਿਅਤ ਘਰ ਦੀ ਹੱਕਦਾਰ ਹਨ।"],
     subtitle: "ਮੁਫ਼ਤ। ਅਗਿਆਤ। ਪੰਜ ਸਕਿੰਟ। ਹੁਣੇ ਸ਼ੁਰੂ ਕਰੋ।",
-    upload: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ ਕਰੋ",
+    upload: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ",
     dashboard: "ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",
   },
   sticky: {
     text: "ਮੁਫ਼ਤ · ਸਾਈਨ-ਅੱਪ ਨਹੀਂ",
-    cta: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ ਕਰੋ",
+    cta: "ਮੁਫ਼ਤ ਅੱਪਲੋਡ",
   },
   chat: {
     title: "Etherea",
@@ -3746,10 +3746,10 @@ const ha: HomeText = {
   },
   hero: {
     intro: "Ni…",
-    headline: ["Ba za ka sake ganin ", "«Cika sararin ajiya»", " ba."],
+    headline: ["Bankwana da ", "«Ma'ajiya ta cika»", "."],
     primaryCta: "Loda kyauta",
     secondaryCta: "Gwada a nan",
-    trust: ["100% kyauta", "Ba sa hannu", "An rufe da sirri", "Ba tallace-tallace"],
+    trust: ["100% kyauta", "Ba sa hannu", "An rufe da sirri", "Ba talla"],
     personas: [
       { id: "student", label: "Dalibi", subline: "Slide na lacar da hoton allo — ajiye, za a iya rabawa, hanyar hanyar sadarwa guda." },
       { id: "family", label: "Iyali", subline: "Mataki na farko da tafiye-tafiyen makaranta — an ajiye shekaru da yawa, mai sauƙin buɗewa." },
@@ -3919,7 +3919,7 @@ const yo: HomeText = {
     headline: ["Má ṣe tún ri ", "«Ìbí ìkójọpọ̀ kún»", " mọ́."],
     primaryCta: "Gbé jáde ọ̀fẹ́",
     secondaryCta: "Ṣe ìdánwò níbí",
-    trust: ["100% ọ̀fẹ́", "Kò sí ìforúkọsílẹ̀", "Ti pa mọ́", "Kò sí ìpolówó"],
+    trust: ["100% ọ̀fẹ́", "Kò sí àkọọ́lẹ̀", "Ti pa mọ́", "Kò sí ìpolo"],
     personas: [
       { id: "student", label: "Akẹ́kọ̀ọ́", subline: "Àwọn ìwé ìkọ́ni àti àwòrán pátákó — ni ààbò, lè pín, ẹ̀yà ìsopọ̀ kan." },
       { id: "family", label: "Òbí", subline: "Ìgbèsẹ̀ àkọ́kọ́ àti ìrìn-àjò ilé-ìwé — ti tọ́jú fún ọ̀pọ̀ ọdún, ó rọrùn láti ṣí." },
@@ -3941,7 +3941,7 @@ const yo: HomeText = {
       replayCta: "Tún ṣe ↺",
     },
   },
-  ribbon: ["Ọ̀fẹ́ títí láé", "Kò sí ìforúkọsílẹ̀", "Àwọn ìsopọ̀ tààrà", "Ti pa mọ́", "Ìlò Android", "Èdè 36", "Ipo òkùnkùn", "Ìkọ̀ ńlá"],
+  ribbon: ["Ọ̀fẹ́ títí láé", "Kò sí àkọọ́lẹ̀", "Àwọn ìsopọ̀ tààrà", "Ti pa mọ́", "Ìlò Android", "Èdè 36", "Ipo òkùnkùn", "Ìkọ̀ ńlá"],
   try: {
     eyebrow: "má ṣe gbà ọ̀rọ̀ wa nìkan",
     title: ["Ṣe ìdánwò. ", "Ìṣẹ́jú-àáyá 5 péré."],
@@ -4050,7 +4050,7 @@ const yo: HomeText = {
     dashboard: "Ṣí dashboard",
   },
   sticky: {
-    text: "Ọ̀fẹ́ · Kò sí ìforúkọsílẹ̀",
+    text: "Ọ̀fẹ́ · Kò sí àkọọ́lẹ̀",
     cta: "Gbé jáde ọ̀fẹ́",
   },
   chat: {
@@ -4089,7 +4089,7 @@ const ig: HomeText = {
     headline: ["Agaghị ahụ ", "«Nchekwa ejupụtala»", " ọzọ."],
     primaryCta: "Bulite n'efu",
     secondaryCta: "Nwalee ebe a",
-    trust: ["100% n'efu", "Enweghị ndebanye aha", "Echekwara", "Enweghị mgbasa ozi"],
+    trust: ["100% n'efu", "Enweghị ndebanye", "Echekwara", "Enweghị ads"],
     personas: [
       { id: "student", label: "Ụmụ akwụkwọ", subline: "Ihe ngosi na foto bọọdụ — nchekwa, nwere ike ịkekọrịta, otu njikọ." },
       { id: "family", label: "Onye nne na nna", subline: "Nzọ mbụ na njem ụlọ akwụkwọ — echekwala ọtụtụ iri afọ, mfe imeghe." },
@@ -4103,7 +4103,7 @@ const ig: HomeText = {
     phone: {
       floatingName: "Etherea",
       floatingLine: "Gịnị mere eji echegbu onwe?",
-      storageTitle: "Nchekwa fọrọ nke nta ka ejupụta",
+      storageTitle: "Nchekwa ga-ejupụ",
       storageUsed: "15.1 GB n'ime 15.4 GB eji",
       storageFreed: "9.9 GB tọhapụrụ — niile dị mma na PikDB",
       moveCta: "Bugharịa na PikDB — n'efu",
@@ -4111,7 +4111,7 @@ const ig: HomeText = {
       replayCta: "Megharịa ↺",
     },
   },
-  ribbon: ["N'efu ruo mgbe ebighị ebi", "Enweghị ndebanye aha", "Njikọ ozugbo", "Echekwara", "Ngwa Android", "Asụsụ 36", "Ụdị gbara ọchịchịrị", "Ederede ukwu"],
+  ribbon: ["N'efu mgbe niile", "Enweghị ndebanye", "Njikọ ozugbo", "Echekwara", "Ngwa Android", "Asụsụ 36", "Ọchịchịrị", "Ederede ukwu"],
   try: {
     eyebrow: "ekwela naanị okwu anyị",
     title: ["Nwalee. ", "Naewe nanị sekọnd 5."],
@@ -4220,7 +4220,7 @@ const ig: HomeText = {
     dashboard: "Mepee dashboard",
   },
   sticky: {
-    text: "N'efu · Enweghị ndebanye aha",
+    text: "N'efu · Enweghị aha",
     cta: "Bulite n'efu",
   },
   chat: {
@@ -4250,16 +4250,16 @@ const ig: HomeText = {
 
 const mk: HomeText = {
   announcement: {
-    label: "Сега на Google Play — бесплатна Android апликација",
+    label: "На Google Play — бесплатна Android апл.",
     action: "Преземи",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Јас сум…",
     headline: ["Никогаш повеќе ", "«Меморијата е полна»", "."],
-    primaryCta: "Прикачи бесплатно",
+    primaryCta: "Прикачи слободно",
     secondaryCta: "Пробај тука",
-    trust: ["100% бесплатно", "Без регистрација", "Шифрирано", "Без реклами"],
+    trust: ["100% бесплатно", "Без сметка", "Шифрирано", "Без реклами"],
     personas: [
       { id: "student", label: "Студент", subline: "Слајдови и фото од табла — безбедни, споделливи, на еден линк." },
       { id: "family", label: "Родител", subline: "Први чекори и училишни екскурзии — зачувани со децении, лесни за отворање." },
@@ -4281,7 +4281,7 @@ const mk: HomeText = {
       replayCta: "Повтори ↺",
     },
   },
-  ribbon: ["Бесплатно засекогаш", "Без регистрација", "Директни линкови", "Шифрирано", "Android апликација", "36 јазици", "Темна тема", "Голем текст"],
+  ribbon: ["Бесплатно секогаш", "Без сметка", "Директни линкови", "Шифрирано", "Android апл.", "36 јазици", "Темна тема", "Голем текст"],
   try: {
     eyebrow: "немојте само да ни верувате",
     title: ["Пробајте. ", "Трае 5 секунди."],
@@ -4385,13 +4385,13 @@ const mk: HomeText = {
   },
   final: {
     title: ["Вашите спомени заслужуваат ", "безбеден дом."],
-    subtitle: "Бесплатно. Анонимно. Пет секунди. Започнете сега.",
-    upload: "Прикачи бесплатно",
+    subtitle: "Бесплатно. Анонимно. Пет секунди. Сега.",
+    upload: "Прикачи слободно",
     dashboard: "Отвори табла",
   },
   sticky: {
-    text: "Бесплатно · Без регистрација",
-    cta: "Прикачи бесплатно",
+    text: "Бесплатно · Без сметка",
+    cta: "Прикачи слободно",
   },
   chat: {
     title: "Etherea",
@@ -4420,7 +4420,7 @@ const mk: HomeText = {
 
 const sq: HomeText = {
   announcement: {
-    label: "Tani në Google Play — aplikacion Android falas",
+    label: "Tani në Google Play — app Android falas",
     action: "Merr",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
@@ -4451,7 +4451,7 @@ const sq: HomeText = {
       replayCta: "Riluaj ↺",
     },
   },
-  ribbon: ["Falas përgjithmonë", "Pa regjistrim", "Lidhje direkte", "Enkriptuar", "Aplikacion Android", "36 gjuhë", "Modaliteti i errët", "Tekst i madh"],
+  ribbon: ["Falas përjetë", "Pa regjistrim", "Lidhje direkte", "Enkriptuar", "App Android", "36 gjuhë", "Mode errët", "Tekst i madh"],
   try: {
     eyebrow: "mos na besoni vetëm fjalëve",
     title: ["Provo. ", "Merr vetëm 5 sekonda."],
@@ -4596,10 +4596,10 @@ const ur: HomeText = {
   },
   hero: {
     intro: "میں…",
-    headline: ["مزید کبھی نہیں دیکھیں گے ", "«اسٹوریج بھر گئی»", "۔"],
+    headline: ["خدا حافظ ", "«اسٹوریج فُل»", "۔"],
     primaryCta: "مفت اپلوڈ کریں",
     secondaryCta: "یہاں آزمائیں",
-    trust: ["100% مفت", "سائن اپ نہیں", "خفیہ", "اشتہارات نہیں"],
+    trust: ["100% مفت", "سائن اپ نہیں", "خفیہ", "اشتہار نہیں"],
     personas: [
       { id: "student", label: "طالب علم", subline: "لیکچر سلائیڈز اور وائٹ بورڈ کی تصاویر — محفوظ، قابلِ اشتراک، ایک لنک پر۔" },
       { id: "family", label: "والدین", subline: "پہلے قدم اور اسکول کے دورے — دہائیوں تک محفوظ، آسانی سے کھولیں۔" },
@@ -4760,15 +4760,15 @@ const ur: HomeText = {
 
 const fa: HomeText = {
   announcement: {
-    label: "اکنون در Google Play — اپلیکیشن رایگان اندروید",
+    label: "در Google Play — اپلیکیشن رایگان اندروید",
     action: "دریافت",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "من…",
-    headline: ["دیگر هرگز ", "«حافظه پر شد»", " را نمی‌بینید."],
+    headline: ["خداحافظ ", "«حافظه پر»", "."],
     primaryCta: "آپلود رایگان",
-    secondaryCta: "اینجا امتحان کنید",
+    secondaryCta: "امتحان کنید",
     trust: ["۱۰۰٪ رایگان", "بدون ثبت‌نام", "رمزنگاری‌شده", "بدون تبلیغ"],
     personas: [
       { id: "student", label: "دانشجو", subline: "اسلایدهای درس و عکس‌های تخته — امن، قابل اشتراک، با یک لینک." },
@@ -4827,7 +4827,7 @@ const fa: HomeText = {
     steps: [
       { title: "۱ · بگذارید.", body: "تصویر را بکشید یا مرور را بزنید. بدون دیوار ثبت‌نام." },
       { title: "۲ · ما مهر می‌کنیم.", body: "رمزنگاری و ذخیره امن — بدون اطلاعات شخصی." },
-      { title: "۳ · لینک را به اشتراک بگذارید.", body: "هر جا بچسبانید — چت، ایمیل، سایت شما." },
+      { title: "۳ · لینک را بفرست.", body: "هر جا بچسبانید — چت، ایمیل، سایت شما." },
     ],
     phoneAlt: "صفحه آپلود PikDB",
     sealedTitle: "مهر شده. فقط شما لینک را دارید.",
@@ -4930,7 +4930,7 @@ const fa: HomeText = {
 
 const he: HomeText = {
   announcement: {
-    label: "עכשיו ב-Google Play — אפליקציית Android בחינם",
+    label: "ב-Google Play — אפליקציית Android בחינם",
     action: "הורד",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
@@ -5109,7 +5109,7 @@ const nl: HomeText = {
     headline: ["Nooit meer ", "«Opslag vol»", " zien."],
     primaryCta: "Gratis uploaden",
     secondaryCta: "Hier proberen",
-    trust: ["100% gratis", "Geen aanmelding", "Versleuteld", "Geen advertenties"],
+    trust: ["100% gratis", "Geen aanmelding", "Versleuteld", "Geen ads"],
     personas: [
       { id: "student", label: "Student", subline: "Collegeaantekeningen en whiteboardfoto's — veilig, deelbaar, op één link." },
       { id: "family", label: "Ouder", subline: "Eerste stapjes en schooluitjes — tientallen jaren veilig en makkelijk te openen." },
@@ -5131,7 +5131,7 @@ const nl: HomeText = {
       replayCta: "Opnieuw ↺",
     },
   },
-  ribbon: ["Voor altijd gratis", "Geen aanmelding", "Directe links", "Versleuteld", "Android-app", "36 talen", "Donkere modus", "Groot lettertype"],
+  ribbon: ["Altijd gratis", "Geen aanmelding", "Directe links", "Versleuteld", "Android-app", "36 talen", "Donkere modus", "Groot lettertype"],
   try: {
     eyebrow: "geloof niet alleen onze woorden",
     title: ["Probeer het. Het duurt ", "5 seconden."],
@@ -5240,7 +5240,7 @@ const nl: HomeText = {
     dashboard: "Dashboard openen",
   },
   sticky: {
-    text: "Gratis · Geen aanmelding",
+    text: "Gratis · Geen account",
     cta: "Gratis uploaden",
   },
   chat: {
@@ -5270,16 +5270,16 @@ const nl: HomeText = {
 
 const fi: HomeText = {
   announcement: {
-    label: "Nyt Google Playssa — ilmainen Android-sovellus",
+    label: "Nyt Google Playssa — ilmainen Android-app",
     action: "Lataa",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Olen…",
-    headline: ["Et enää koskaan näe: ", "»Tallennustila täynnä»", "."],
+    headline: ["Unohda ", "«Tallennustila täynnä»", "."],
     primaryCta: "Lataa ilmaiseksi",
     secondaryCta: "Kokeile täällä",
-    trust: ["100% ilmainen", "Ei rekisteröitymistä", "Salattu", "Ei mainoksia"],
+    trust: ["100% ilmainen", "Ilman tiliä", "Salattu", "Ei mainosta"],
     personas: [
       { id: "student", label: "Opiskelija", subline: "Luentodiat ja taulukuvat — turvassa, jaettavissa, yhden linkin päässä." },
       { id: "family", label: "Vanhempi", subline: "Ensiaskeleet ja kouluretken kuvat — tallessa vuosikymmeniä, helppo avata." },
@@ -5301,7 +5301,7 @@ const fi: HomeText = {
       replayCta: "Toista ↺",
     },
   },
-  ribbon: ["Ilmainen ikuisesti", "Ei rekisteröitymistä", "Suorat linkit", "Salattu", "Android-sovellus", "36 kieltä", "Tumma tila", "Iso teksti"],
+  ribbon: ["Aina ilmainen", "Ilman tiliä", "Suorat linkit", "Salattu", "Android-sovellus", "36 kieltä", "Tumma tila", "Iso teksti"],
   try: {
     eyebrow: "älä usko vain sanojamme",
     title: ["Kokeile. Kestää ", "5 sekuntia."],
@@ -5405,12 +5405,12 @@ const fi: HomeText = {
   },
   final: {
     title: ["Muistosi ansaitsevat ", "turvallisen kodin."],
-    subtitle: "Ilmainen. Anonyymi. Viisi sekuntia. Aloita nyt.",
+    subtitle: "Ilmainen. Anonyymi. Viisi sekuntia. Aloita.",
     upload: "Lataa ilmaiseksi",
     dashboard: "Avaa kojelauta",
   },
   sticky: {
-    text: "Ilmainen · Ei rekisteröitymistä",
+    text: "Ilmainen · Ilman tiliä",
     cta: "Lataa ilmaiseksi",
   },
   chat: {
@@ -5449,7 +5449,7 @@ const it: HomeText = {
     headline: ["Mai più ", "«Spazio esaurito»", "."],
     primaryCta: "Carica gratis",
     secondaryCta: "Provalo qui",
-    trust: ["100% gratis", "Nessuna registrazione", "Crittografato", "Nessuna pubblicità"],
+    trust: ["100% gratis", "Senza account", "Crittografato", "Senza pub"],
     personas: [
       { id: "student", label: "Studente", subline: "Slide e foto della lavagna — al sicuro, condivisibili, a un link di distanza." },
       { id: "family", label: "Genitore", subline: "Primi passi e gite scolastiche — conservati per decenni, facili da aprire." },
@@ -5471,7 +5471,7 @@ const it: HomeText = {
       replayCta: "Riproduci ↺",
     },
   },
-  ribbon: ["Gratis per sempre", "Nessuna registrazione", "Link diretti", "Crittografato", "App Android", "36 lingue", "Modalità scura", "Testo grande"],
+  ribbon: ["Gratis per sempre", "Senza account", "Link diretti", "Crittografato", "App Android", "36 lingue", "Modalità scura", "Testo grande"],
   try: {
     eyebrow: "non credere solo alle nostre parole",
     title: ["Provalo. Ci vogliono ", "5 secondi."],
@@ -5580,7 +5580,7 @@ const it: HomeText = {
     dashboard: "Apri dashboard",
   },
   sticky: {
-    text: "Gratis · Nessuna registrazione",
+    text: "Gratis · Senza account",
     cta: "Carica gratis",
   },
   chat: {
@@ -5610,16 +5610,16 @@ const it: HomeText = {
 
 const fr: HomeText = {
   announcement: {
-    label: "Maintenant sur Google Play — app Android gratuite",
+    label: "Sur Google Play — app Android gratuite",
     action: "Obtenir",
     href: "https://play.google.com/store/apps/details?id=com.arkynox.picdb&hl=en_US",
   },
   hero: {
     intro: "Je suis…",
-    headline: ["Ne plus jamais voir ", "« Stockage plein »", "."],
-    primaryCta: "Télécharger gratuitement",
+    headline: ["Fini le ", "« Stockage plein »", "."],
+    primaryCta: "Télécharger",
     secondaryCta: "Essayer ici",
-    trust: ["100 % gratuit", "Sans inscription", "Chiffré", "Sans publicité"],
+    trust: ["100 % gratuit", "Sans compte", "Chiffré", "Sans pub"],
     personas: [
       { id: "student", label: "Étudiant", subline: "Diapositives et photos du tableau — sûres, partageables, à un lien." },
       { id: "family", label: "Parent", subline: "Premiers pas et sorties scolaires — conservés pendant des décennies, faciles à ouvrir." },
@@ -5641,7 +5641,7 @@ const fr: HomeText = {
       replayCta: "Rejouer ↺",
     },
   },
-  ribbon: ["Gratuit pour toujours", "Sans inscription", "Liens directs", "Chiffré", "App Android", "36 langues", "Mode sombre", "Grand texte"],
+  ribbon: ["Gratuit à vie", "Sans compte", "Liens directs", "Chiffré", "App Android", "36 langues", "Mode sombre", "Grand texte"],
   try: {
     eyebrow: "ne croyez pas que nos paroles",
     title: ["Essayez. Ça prend ", "5 secondes."],
@@ -5745,13 +5745,13 @@ const fr: HomeText = {
   },
   final: {
     title: ["Vos souvenirs méritent ", "une maison sûre."],
-    subtitle: "Gratuit. Anonyme. Cinq secondes. Commencez maintenant.",
-    upload: "Télécharger gratuitement",
-    dashboard: "Ouvrir le tableau de bord",
+    subtitle: "Gratuit. Anonyme. Cinq secondes. Commencez.",
+    upload: "Télécharger",
+    dashboard: "Tableau de bord",
   },
   sticky: {
-    text: "Gratuit · Sans inscription",
-    cta: "Télécharger gratuitement",
+    text: "Gratuit · Sans compte",
+    cta: "Télécharger",
   },
   chat: {
     title: "Etherea",
@@ -5786,8 +5786,8 @@ const ms: HomeText = {
   },
   hero: {
     intro: "Saya…",
-    headline: ["Tidak perlu lagi melihat ", "«Storan penuh»", "."],
-    primaryCta: "Muat naik percuma",
+    headline: ["Lupakan ", "«Storan penuh»", "."],
+    primaryCta: "Muat naik",
     secondaryCta: "Cuba di sini",
     trust: ["100% percuma", "Tanpa daftar", "Disulitkan", "Tanpa iklan"],
     personas: [
@@ -5916,12 +5916,12 @@ const ms: HomeText = {
   final: {
     title: ["Kenangan anda layak ", "mendapat rumah yang selamat."],
     subtitle: "Percuma. Tanpa nama. Lima saat. Mula sekarang.",
-    upload: "Muat naik percuma",
+    upload: "Muat naik",
     dashboard: "Buka papan pemuka",
   },
   sticky: {
     text: "Percuma · Tanpa daftar",
-    cta: "Muat naik percuma",
+    cta: "Muat naik",
   },
   chat: {
     title: "Etherea",
@@ -5956,7 +5956,7 @@ const th: HomeText = {
   },
   hero: {
     intro: "ฉันคือ…",
-    headline: ["ไม่ต้องเห็น ", "«พื้นที่เต็ม」", " อีกต่อไป"],
+    headline: ["ไม่ต้องเห็น ", "«พื้นที่เต็ม»", " อีกต่อไป"],
     primaryCta: "อัปโหลดฟรี",
     secondaryCta: "ลองที่นี่",
     trust: ["ฟรี 100%", "ไม่ต้องสมัคร", "เข้ารหัส", "ไม่มีโฆษณา"],
@@ -6127,9 +6127,9 @@ const si: HomeText = {
   hero: {
     intro: "මම…",
     headline: ["තවදුරටත් ", "«ගබඩාව පිරී ඇත»", " දකින්න එපා."],
-    primaryCta: "නොමිලේ උඩුගත කරන්න",
-    secondaryCta: "මෙතන පරීක්ෂා කරන්න",
-    trust: ["100% නොමිලේ", "ලියාපදිංචියක් නැත", "සංකේතාංකනය කළ", "දැන්වීම් නැත"],
+    primaryCta: "නොමිලේ උඩුගත",
+    secondaryCta: "මෙතන පරීක්ෂා",
+    trust: ["100% නොමිලේ", "ලියාපදිංචිය නැත", "සංකේතාංකනය කළ", "දැන්වීම නැත"],
     personas: [
       { id: "student", label: "ශිෂ්‍යයා", subline: "දේශන ස්ලයිඩ සහ සුදු පුවරු ඡායාරූප — ආරක්ෂිත, බෙදාගත හැකි, සබැඳියකින්." },
       { id: "family", label: "දෙමාපියා", subline: "පළමු පියවර සහ පාසල් ගමන් — දශක ගණනාවක් ආරක්ෂිතව, විවෘත කිරීමට පහසුයි." },
@@ -6151,7 +6151,7 @@ const si: HomeText = {
       replayCta: "නැවත ↺",
     },
   },
-  ribbon: ["සදාකාලිකව නොමිලේ", "ලියාපදිංචියක් නැත", "සෘජු සබැඳි", "සංකේතාංකනය කළ", "Android යෙදුම", "භාෂා 36", "අඳුරු ප්‍රකාරය", "විශාල පෙළ"],
+  ribbon: ["සදාකාලිකව නොමිලේ", "ලියාපදිංචිය නැත", "සෘජු සබැඳි", "සංකේතාංකනය කළ", "Android යෙදුම", "භාෂා 36", "අඳුරු ප්‍රකාරය", "විශාල පෙළ"],
   try: {
     eyebrow: "අපේ වචන විතරක් විශ්වාස කරන්න එපා",
     title: ["පරීක්ෂා කරන්න. ", "තත්පර 5ක් විතරයි."],
@@ -6256,12 +6256,12 @@ const si: HomeText = {
   final: {
     title: ["ඔබේ මතකයන් ", "ආරක්ෂිත නිවසකට සුදුසුයි."],
     subtitle: "නොමිලේ. නිර්නාමික. තත්පර පහ. දැන් ආරම්භ කරන්න.",
-    upload: "නොමිලේ උඩුගත කරන්න",
+    upload: "නොමිලේ උඩුගත",
     dashboard: "උපකරණ පුවරුව විවෘත කරන්න",
   },
   sticky: {
-    text: "නොමිලේ · ලියාපදිංචියක් නැත",
-    cta: "නොමිලේ උඩුගත කරන්න",
+    text: "නොමිලේ · ලියාපදි නැත",
+    cta: "නොමිලේ උඩුගත",
   },
   chat: {
     title: "Etherea",

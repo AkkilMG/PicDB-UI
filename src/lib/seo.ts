@@ -37,7 +37,7 @@ export const ORGANIZATION_LD = {
     "https://github.com/Arkynox",
     "https://x.com/ArkynoxTech",
     "https://www.linkedin.com/company/Arkynox/",
-    "https://www.instagram.com/heimancreation/",
+    "https://www.instagram.com/arkynoxtech/",
   ],
 } as const;
 

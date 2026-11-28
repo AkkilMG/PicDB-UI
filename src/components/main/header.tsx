@@ -136,7 +136,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-ink transition hover:bg-sun/40"
+                className="whitespace-nowrap rounded-full px-3.5 py-2 text-ink transition hover:bg-sun/40"
               >
                 {item.label}
               </Link>
@@ -144,7 +144,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
+            {/* <button
               type="button"
               onClick={cycleTextSize}
               title={t.textSize}
@@ -154,7 +154,7 @@ export default function Header() {
               A<sup className="ml-0.5 text-[9px]">
                 {preferences.textSize === "normal" ? "+" : preferences.textSize === "large" ? "++" : "••"}
               </sup>
-            </button>
+            </button> */}
 
             {/* ── Language picker with all 36 languages ── */}
             <div className="relative" ref={langRef}>

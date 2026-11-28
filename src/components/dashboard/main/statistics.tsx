@@ -45,11 +45,11 @@ export default function Statistics({ text }: { text: any }) {
     <div className="space-y-4">
       <div className="app-card p-5">
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <p className="app-label">{text.statistics.breakdown ?? "File types"}</p>
             <h2 className="mt-1 text-base font-semibold text-ink">{text.statistics.title}</h2>
           </div>
-          <span className="app-badge-accent">{text.statistics.live ?? "Live"}</span>
+          <span className="app-badge-accent shrink-0">{text.statistics.live ?? "Live"}</span>
         </div>
 
         {chartData.length > 0 ? (
@@ -105,9 +105,9 @@ export default function Statistics({ text }: { text: any }) {
 
       {limit !== null && (
         <div className="app-card p-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-ink-soft">{text.statistics.used}</span>
-            <span className="font-semibold text-ink">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="i18n-ellipsis font-medium text-ink-soft">{text.statistics.used}</span>
+            <span className="shrink-0 whitespace-nowrap font-semibold text-ink">
               {formatFileSize(storageUsed)} {text.statistics.of ?? "of"} {formatFileSize(limit)}
             </span>
           </div>

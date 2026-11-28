@@ -215,11 +215,11 @@ export default function Sidebar({
         <div className="mt-4 space-y-3">
           {variant === "user" ? (
             <div className={cn("rounded-2xl bg-surface p-3 shadow-sm", compact && "lg:hidden")}>
-              <div className="flex items-center justify-between">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedInk">
+              <div className="flex items-center justify-between gap-2">
+                <p className="i18n-ellipsis text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedInk">
                   {userText.storage}
                 </p>
-                <span className="text-[11px] font-semibold text-ink">{percent}%</span>
+                <span className="shrink-0 text-[11px] font-semibold text-ink">{percent}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
                 <div

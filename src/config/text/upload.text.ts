@@ -105,7 +105,7 @@ export const esUpload = {
         uploadErrorShort: "Error al subir el archivo",
     },
     gate: {
-        title: "Inicia sesión para seguir almacenando",
+        title: "Inicia sesión para continuar",
         limit: "100MB",
         bodyPrefix: "Has alcanzado el límite anónimo gratuito de",
         bodySuffix: "No podrás almacenar más de 100MB hasta que completes el inicio de sesión.",
@@ -176,7 +176,7 @@ export const ruUpload = {
         uploadErrorShort: "Ошибка загрузки файла",
     },
     gate: {
-        title: "Войдите, чтобы продолжить хранить",
+        title: "Войдите для продолжения",
         limit: "100МБ",
         bodyPrefix: "Вы достигли бесплатного анонимного лимита в",
         bodySuffix: "Вы не сможете хранить более 100МБ, пока не завершите вход.",
@@ -389,7 +389,7 @@ export const ptUpload = {
         uploadErrorShort: "Erro ao enviar arquivo",
     },
     gate: {
-        title: "Entre para continuar armazenando",
+        title: "Entre para continuar",
         limit: "100MB",
         bodyPrefix: "Você atingiu o limite anônimo gratuito de",
         bodySuffix: "Você não poderá armazenar mais de 100MB até concluir o login.",
@@ -602,7 +602,7 @@ export const deUpload = {
         uploadErrorShort: "Fehler beim Hochladen",
     },
     gate: {
-        title: "Anmelden, um weiterhin zu speichern",
+        title: "Anmelden zum Speichern",
         limit: "100MB",
         bodyPrefix: "Sie haben das kostenlose anonyme Limit von erreicht",
         bodySuffix: "Sie können nicht mehr als 100MB speichern, bis die Anmeldung abgeschlossen ist.",
@@ -673,7 +673,7 @@ export const filUpload = {
         uploadErrorShort: "Error sa pag-upload",
     },
     gate: {
-        title: "Mag-sign in para magpatuloy sa pag-iimbak",
+        title: "Mag-sign in para magpatuloy",
         limit: "100MB",
         bodyPrefix: "Naabot mo na ang libreng anonymous limitasyon na",
         bodySuffix: "Hindi ka makakaimbak ng higit sa 100MB hangga't hindi nakukumpleto ang pag-sign in.",
@@ -744,7 +744,7 @@ export const viUpload = {
         uploadErrorShort: "Lỗi tải lên tệp",
     },
     gate: {
-        title: "Đăng nhập để tiếp tục lưu trữ",
+        title: "Đăng nhập để tiếp tục lưu",
         limit: "100MB",
         bodyPrefix: "Bạn đã đạt đến giới hạn ẩn danh miễn phí là",
         bodySuffix: "Bạn sẽ không thể lưu trữ nhiều hơn 100MB cho đến khi hoàn tất đăng nhập.",
@@ -815,7 +815,7 @@ export const bnUpload = {
         uploadErrorShort: "ফাইল আপলোড ত্রুটি",
     },
     gate: {
-        title: "সংরক্ষণ চালিয়ে যেতে সাইন ইন করুন",
+        title: "সংরক্ষণ চালিয়ে যেতে সাইন ইন",
         limit: "100MB",
         bodyPrefix: "আপনি বিনামূল্যের বেনামী সীমায় পৌঁছে গেছেন",
         bodySuffix: "সাইন ইন সম্পূর্ণ না হওয়া পর্যন্ত আপনি 100MB এর বেশি সংরক্ষণ করতে পারবেন না।",
@@ -1525,7 +1525,7 @@ export const haUpload = {
         uploadErrorShort: "Kuskuren sauke fayil",
     },
     gate: {
-        title: "Shiga don ci gaba da ajiyewa",
+        title: "Shiga don ci gaba da ajiya",
         limit: "100MB",
         bodyPrefix: "Ka kai iyakar kyauta mara suna ta",
         bodySuffix: "Ba za ka iya ajiye fiye da 100MB ba har sai an kammala shiga.",
@@ -1596,7 +1596,7 @@ export const yoUpload = {
         uploadErrorShort: "Àṣìṣe gbígbé sókè",
     },
     gate: {
-        title: "Wọlé láti tẹ̀síwájú nínú ìpamọ́",
+        title: "Wọlé láti tẹ̀síwájú ìpamọ́",
         limit: "100MB",
         bodyPrefix: "O ti dé òpin ọ̀fẹ́ aláìlórúkọ ti",
         bodySuffix: "O kò ní lè pamọ́ ju 100MB lọ títí tí ìwọlé yóò fi parí.",
@@ -2115,7 +2115,7 @@ export const nlUpload = {
         signIn: "Inloggen",
     },
     secure: {
-        title: "Beveiligen met wachtwoord",
+        title: "Beveilig met wachtwoord",
         description: "Wachtwoord vereist om deze upload te bekijken.",
         fullAccountOnly: "Alleen volledig account.",
         fullAccountMsg: "Wachtwoordbeveiliging is beschikbaar op een volledig account.",
@@ -2164,7 +2164,7 @@ export const fiUpload = {
         uploadErrorShort: "Virhe latauksessa",
     },
     gate: {
-        title: "Kirjaudu sisään jatkaaksesi tallentamista",
+        title: "Kirjaudu sisään tallentaaksesi",
         limit: "100MB",
         bodyPrefix: "Olet saavuttanut ilmaisen nimettömän rajan",
         bodySuffix: "Et voi tallentaa yli 100MB ennen kuin kirjautuminen on valmis.",
@@ -2328,7 +2328,7 @@ export const frUpload = {
         signIn: "Se connecter",
     },
     secure: {
-        title: "Sécuriser par mot de passe",
+        title: "Protéger par mot de passe",
         description: "Un mot de passe est requis pour voir ce téléversement.",
         fullAccountOnly: "Compte complet uniquement.",
         fullAccountMsg: "La protection par mot de passe est disponible sur un compte complet.",
@@ -2399,7 +2399,7 @@ export const msUpload = {
         signIn: "Log masuk",
     },
     secure: {
-        title: "Lindungi dengan kata laluan",
+        title: "Lindungi kata laluan",
         description: "Memerlukan kata laluan untuk melihat muat naik ini.",
         fullAccountOnly: "Akaun penuh sahaja.",
         fullAccountMsg: "Perlindungan kata laluan tersedia pada akaun penuh.",

@@ -158,7 +158,7 @@ export const enAdmin = {
 
 export const esAdmin = {
     sidenav: {
-        adminPanel: "Panel de administración",
+        adminPanel: "Admin",
         analysis: "Análisis",
         reports: "Informes",
         testimonials: "Testimonios",
@@ -786,7 +786,7 @@ export const jaAdmin = {
 
 export const ptAdmin = {
     sidenav: {
-        adminPanel: "Painel de administração",
+        adminPanel: "Admin",
         analysis: "Análise",
         reports: "Relatórios",
         testimonials: "Depoimentos",
@@ -1262,7 +1262,7 @@ export const deAdmin = {
         reports: "Berichte",
         testimonials: "Kundenbewertungen",
         developers: "Entwickler",
-        sendNotification: "Benachrichtigung senden",
+        sendNotification: "Nachricht senden",
         notifications: "Benachrichtigungen",
         registerAdmin: "Administrator registrieren",
     },
@@ -3298,10 +3298,10 @@ export const paAdmin = {
 
 export const haAdmin = {
     sidenav: {
-        adminPanel: "Fadadin Gudanarwa",
+        adminPanel: "Admin",
         analysis: "Bincike",
         reports: "Rahotanni",
-        testimonials: "Shaidar Abokan Ciniki",
+        testimonials: "Shaidar Ciniki",
         developers: "Masu Haɓakawa",
         sendNotification: "Aika Sanarwa",
         notifications: "Sanarwanni",
@@ -3398,7 +3398,7 @@ export const haAdmin = {
         hidden: "Ɓoye",
         approved: "An Amince",
         loading: "Ana loda shaidar abokan ciniki...",
-        title: "Gudanar da Shaidar Abokan Ciniki",
+        title: "Gudanar da Shaidar Ciniki",
         subtitle: "Sarrafa da tantance shaidar abokan ciniki",
         refresh: "Sabunta",
         searchPlaceholder: "Nemi shaidar abokan ciniki...",
@@ -3926,7 +3926,7 @@ export const mkAdmin = {
 
 export const sqAdmin = {
     sidenav: {
-        adminPanel: "Paneli i Administrimit",
+        adminPanel: "Admin",
         analysis: "Analiza",
         reports: "Raportet",
         testimonials: "Dëshmitë",
@@ -4868,7 +4868,7 @@ export const fiAdmin = {
 
 export const itAdmin = {
     sidenav: {
-        adminPanel: "Pannello di amministrazione",
+        adminPanel: "Admin",
         analysis: "Analisi",
         reports: "Segnalazioni",
         testimonials: "Testimonianze",
@@ -5025,17 +5025,17 @@ export const itAdmin = {
 
 export const frAdmin = {
     sidenav: {
-        adminPanel: "Panneau d'administration",
+        adminPanel: "Admin",
         analysis: "Analyse",
         reports: "Signalements",
         testimonials: "Témoignages",
         developers: "Développeurs",
-        sendNotification: "Envoyer une notification",
+        sendNotification: "Envoyer notification",
         notifications: "Notifications",
         registerAdmin: "Inscrire un administrateur",
     },
     analysisKey: {
-        analysisDashboard: "Tableau de bord d'analyse",
+        analysisDashboard: "Tableau d'analyse",
         filter: "Filtrer",
         last30Days: "30 derniers jours",
         last7Days: "7 derniers jours",
@@ -5059,7 +5059,7 @@ export const frAdmin = {
         documents: "Documents",
         videos: "Vidéos",
         others: "Autres",
-        analyticsDashboard: "Tableau de bord d'analyses",
+        analyticsDashboard: "Tableau d'analyses",
         overviewDesc: "Aperçu complet de votre utilisation de PikDB",
         refreshData: "Actualiser les données",
         totalGroups: "Total des groupes",
@@ -5182,7 +5182,7 @@ export const frAdmin = {
 
 export const msAdmin = {
     sidenav: {
-        adminPanel: "Panel Pentadbiran",
+        adminPanel: "Panel Admin",
         analysis: "Analisis",
         reports: "Laporan",
         testimonials: "Testimoni",

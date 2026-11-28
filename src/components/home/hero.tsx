@@ -14,13 +14,15 @@ import {
 } from "lucide-react";
 import type { HomeText } from "@/config/text/home.text";
 import { cn } from "@/lib/utils";
-import { Art, PERSONA_ICON } from "@/components/home/home-utils";
+import { Art } from "@/components/home/home-utils";
 
 const TRUST_ICONS = [BadgeCheck, UserX, Lock, Ban];
 
 export default function Hero({ text }: { text: HomeText }) {
   const personas = text.hero.personas;
   const [active, setActive] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
   const [rescued, setRescued] = useState(false);
   const [moving, setMoving] = useState(false);
   const [used, setUsed] = useState(15.1);
@@ -77,36 +79,56 @@ export default function Hero({ text }: { text: HomeText }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // "I'm a __" — type the persona label, hold while its subline shows,
+  // pause ~5s, erase, then advance to the next persona.
+  const introBase = text.hero.intro.replace(/[….:：\s]+$/u, "");
+  const current = personas[active]?.label ?? "";
+
+  // restart the cycle cleanly when the language (and thus labels) changes
+  useEffect(() => {
+    setActive(0);
+    setTyped("");
+    setPhase("typing");
+  }, [text.hero.intro]);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    if (phase === "typing") {
+      if (typed.length < current.length) {
+        timer = setTimeout(() => setTyped(current.slice(0, typed.length + 1)), 70);
+      } else {
+        timer = setTimeout(() => setPhase("holding"), 450);
+      }
+    } else if (phase === "holding") {
+      // subline is shown; hold an extra 5s before changing personas
+      timer = setTimeout(() => setPhase("deleting"), 5000);
+    } else {
+      if (typed.length > 0) {
+        timer = setTimeout(() => setTyped(current.slice(0, typed.length - 1)), 32);
+      } else {
+        setActive((index) => (index + 1) % Math.max(1, personas.length));
+        setPhase("typing");
+      }
+    }
+    return () => clearTimeout(timer);
+  }, [typed, phase, current, personas.length]);
+
   const words = [text.hero.headline[0], text.hero.headline[1], text.hero.headline[2]];
 
   return (
-    <section className="pk-mesh relative overflow-hidden px-5 pb-24 pt-12">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+    <section className="pk-mesh relative overflow-hidden px-5 pb-24 pt-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="pk-hand mb-3 text-2xl text-mut">{text.hero.intro}</p>
-
-          <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={text.hero.intro}>
-            {personas.map((persona, index) => (
-              <button
-                key={persona.id}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-pressed={index === active}
-                className={cn(
-                  "pk-persona pk-btn pk-card flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-ink transition",
-                  index === active && "on"
-                )}
-              >
-                <span aria-hidden>
-                  {(() => {
-                    const Icon = PERSONA_ICON[persona.id];
-                    return Icon ? <Icon className="h-4 w-4" /> : null;
-                  })()}
-                </span>
-                {persona.label}
-              </button>
-            ))}
-          </div>
+          <p
+            className="pk-hand mb-3 flex min-h-[2rem] flex-wrap items-baseline text-3xl text-mut"
+            aria-label={`${introBase} ${current}`}
+          >
+            <span aria-hidden>{introBase}&nbsp;</span>
+            <span aria-hidden className="font-semibold text-ink">
+              {typed}
+            </span>
+            <span aria-hidden className="pk-caret" />
+          </p>
 
           <h1
             key={words.join("|")}
@@ -123,7 +145,11 @@ export default function Hero({ text }: { text: HomeText }) {
             </span>
           </h1>
 
-          <p className="mt-5 min-h-[3.5rem] max-w-xl text-lg text-mut transition-opacity">
+          <p
+            key={active}
+            className="mt-5 min-h-[3.5rem] max-w-xl text-lg text-mut"
+            style={{ animation: "fadeIn .45s ease" }}
+          >
             {personas[active]?.subline}
           </p>
 

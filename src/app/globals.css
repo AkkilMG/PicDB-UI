@@ -131,6 +131,26 @@
   }
 }
 
+/* typewriter caret for the rotating "I'm a __" persona line */
+.pk-caret {
+  display: inline-block;
+  width: 0.08em;
+  margin-left: 0.06em;
+  align-self: stretch;
+  background: currentColor;
+  animation: pk-blink 1s steps(1) infinite;
+}
+@keyframes pk-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-caret {
+    animation: none;
+  }
+}
+
 @keyframes pk-bob {
   50% {
     transform: translateY(-9px);
@@ -494,11 +514,11 @@ details[open] .pk-plus {
   }
 
   .app-badge {
-    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-soft;
+    @apply inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-soft;
   }
 
   .app-badge-accent {
-    @apply inline-flex items-center gap-1 rounded-full bg-limeAccent/80 px-2.5 py-1 text-[11px] font-semibold text-[#141414];
+    @apply inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full bg-limeAccent/80 px-2.5 py-1 text-[11px] font-semibold text-[#141414];
   }
 
   .app-sidebar-link {
@@ -517,6 +537,16 @@ details[open] .pk-plus {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* i18n safety net: a flex child that must truncate instead of pushing/overflowing
+     its row when a translation is longer than the English source. Pair with a
+     `shrink-0 whitespace-nowrap` sibling for the value it sits next to. */
+  .i18n-ellipsis {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

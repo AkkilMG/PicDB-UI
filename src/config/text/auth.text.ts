@@ -86,15 +86,15 @@ export const esAuth = {
         visualSubtitle: "Sube, marca favoritos y comparte en un solo lugar.",
     },
     signin: {
-        badge: "Bienvenido de nuevo",
-        title: "Bienvenido de nuevo",
+        badge: "Bienvenido",
+        title: "Bienvenido",
         subtitle: "Inicia sesión para mantener tu biblioteca sincronizada y eliminar los límites de almacenamiento.",
         email: "Correo electrónico",
         emailPlaceholder: "tu@ejemplo.com",
         password: "Contraseña",
         passwordPlaceholder: "Tu contraseña",
         submitting: "Iniciando sesión",
-        submit: "Iniciar sesión",
+        submit: "Entra",
         noAccount: "¿No tienes una cuenta?",
         signUp: "Regístrate",
         errors: {
@@ -675,9 +675,9 @@ export const deAuth = {
 
 export const filAuth = {
     social: {
-        google: "Magpatuloy gamit ang Google",
-        github: "Magpatuloy gamit ang GitHub",
-        zoho: "Magpatuloy gamit ang Zoho",
+        google: "Ituloy gamit ang Google",
+        github: "Ituloy gamit ang GitHub",
+        zoho: "Ituloy gamit ang Zoho",
     },
     or: "O",
     shell: {
@@ -686,8 +686,8 @@ export const filAuth = {
         visualSubtitle: "Mag-upload, mag-paborito, at magbahagi sa isang lugar.",
     },
     signin: {
-        badge: "Maligayang pagbabalik",
-        title: "Maligayang pagbabalik",
+        badge: "Maligayang pagbalik",
+        title: "Maligayang pagbalik",
         subtitle: "Mag-sign in upang panatilihing naka-sync ang iyong library at alisin ang mga limitasyon sa storage.",
         email: "Email",
         emailPlaceholder: "ikaw@halimbawa.com",
@@ -1144,7 +1144,7 @@ export const taAuth = {
         password: "கடவுச்சொல்",
         passwordPlaceholder: "உங்கள் கடவுச்சொல்",
         submitting: "உள்நுழைகிறது",
-        submit: "உள்நுழை",
+        submit: "நுழை",
         noAccount: "கணக்கு இல்லையா?",
         signUp: "பதிவு செய்யவும்",
         errors: {
@@ -2269,7 +2269,7 @@ export const fiAuth = {
         password: "Salasana",
         passwordPlaceholder: "Salasanasi",
         submitting: "Kirjaudutaan",
-        submit: "Kirjaudu sisään",
+        submit: "Kirjaudu",
         noAccount: "Eikö sinulla ole tiliä?",
         signUp: "Rekisteröidy",
         errors: {
