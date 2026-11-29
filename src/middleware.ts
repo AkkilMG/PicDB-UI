@@ -3,6 +3,8 @@ import { JWT_SECRET } from "@/config/env.config";
 
 const AUTH_SERVER_URL = process.env.AUTH_SERVER_URL || "https://auth.arkynox.com";
 const AUTH_CLIENT_ID = process.env.AUTH_CLIENT_ID || "pikdb";
+// Admin management is centralized in Arkynox Control; admins are bounced there.
+const ADMIN_CONSOLE_URL = process.env.ADMIN_CONSOLE_URL || "http://localhost:3004";
 
 /**
  * Minimal JWT payload decode for the Edge runtime.
@@ -129,11 +131,13 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  // Admin routes require the admin role.
+  // Admin routes: non-admins go back to their dashboard; admins are redirected
+  // to Arkynox Control, where all product administration now lives.
   if (pathname.startsWith("/admin")) {
     if (payload.role !== "admin") {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
+    return NextResponse.redirect(ADMIN_CONSOLE_URL);
   }
 
   return NextResponse.next();

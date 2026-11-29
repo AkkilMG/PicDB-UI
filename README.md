@@ -17,8 +17,8 @@ Welcome to **PicDB**! Your anonymous, reliable, and completely free image storag
 
 ## 🌐 Check it out now
 
-➡️ Visit: [picdb.vercel.app](https://picdb.vercel.app)
-
+➡️ Visit: [pikdb.com](https://pikdb.com)
+ 
 ---
 
 ## 🛠 Getting Started
