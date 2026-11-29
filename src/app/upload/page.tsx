@@ -8,6 +8,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { useCallback, useEffect, useState } from "react";
 import { useLibrary } from "@/contexts/library-context";
 import { useLanguage } from "@/contexts/language-context";
+import { useIdentity } from "@/components/identity/identity-provider";
 import { enUpload, esUpload, ruUpload, hiUpload, jaUpload, ptUpload, zhUpload, arUpload, deUpload, filUpload, viUpload, bnUpload, knUpload, trUpload, idUpload, taUpload, mrUpload, teUpload, mlUpload, guUpload, paUpload, haUpload, yoUpload, igUpload, mkUpload, sqUpload, urUpload, faUpload, heUpload, nlUpload, fiUpload, itUpload, frUpload, msUpload, thUpload, siUpload } from '@/config/text/upload.text';
 import Link from "next/link";
 import { LogIn, X } from "lucide-react";
@@ -24,6 +25,7 @@ export default function UploadPage() {
     const isMobile = useMediaQuery(720);
     const [progress, setProgress] = useState(0);
     const { quotaExceeded, refresh } = useLibrary();
+    const { refresh: refreshIdentity } = useIdentity();
     const [gateOpen, setGateOpen] = useState(false);
     const { lang } = useLanguage();
     const t = langTextMap[lang] ?? enUpload;
@@ -115,9 +117,15 @@ export default function UploadPage() {
                                 type: file.type,
                             };
                             setResult(prev => [...prev, { ...newEntry, createdOn: new Date().toISOString() }]);
-                            // Pull the freshly stored image into the shared library
-                            // so /dashboard reflects it without a reload. This is a
-                            // no-op for anonymous visitors (no identity resolved).
+                            // Refresh identity first: a first-time anonymous upload
+                            // creates the anon session (cookies set on this very
+                            // response), so re-fetching /identity/me lets the client
+                            // pick up the new anon identity. The library provider
+                            // reloads automatically whenever identity changes, which
+                            // makes anonymous uploads show up on /dashboard without a
+                            // full reload. We also refresh the library directly so a
+                            // signed-in user's new image appears immediately.
+                            void refreshIdentity();
                             void refresh();
                             resolve({ success: true });
                         } else {
