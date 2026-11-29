@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
 const AUTH_SERVER_URL =
-  process.env.NEXT_PUBLIC_AUTH_SERVER_URL || "https://auth.arkynox.com";
+  process.env.NEXT_PUBLIC_AUTH_SERVER_URL || "http://localhost:3000";
 const AUTH_CLIENT_ID = process.env.NEXT_PUBLIC_AUTH_CLIENT_ID || "pikdb";
 
 /**

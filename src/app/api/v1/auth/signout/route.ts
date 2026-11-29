@@ -40,10 +40,10 @@ export async function POST(request: NextRequest) {
 
   // Build the auth server's global-logout URL.
   const authServerUrl =
-    process.env.AUTH_SERVER_URL || "https://auth.arkynox.com";
+    process.env.AUTH_SERVER_URL || "http://localhost:3000";
   const appOrigin = new URL(request.url).origin;
   const redirectBack = `${appOrigin}${callbackUrl}`;
-  const signoutUrl = `${authServerUrl}/api/v1/auth/signout?redirect=${encodeURIComponent(redirectBack)}`;
+  const signoutUrl = `${authServerUrl}/api/auth/signout?redirect=${encodeURIComponent(redirectBack)}`;
 
   return NextResponse.json({ url: callbackUrl, redirectUrl: signoutUrl });
 }

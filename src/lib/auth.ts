@@ -41,7 +41,7 @@ export interface EmailMethods {
  */
 export async function getEmailMethods(email: string, which: number): Promise<EmailMethods> {
   try {
-    const response = await fetch(`${AUTH_SERVER_URL}/api/v1/auth/verify-email`, {
+    const response = await fetch(`${AUTH_SERVER_URL}/api/auth/verify-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { buildPublicIdentity, resolveIdentity } from "@/lib/identityServer";
 import { getIdentityUsage } from "@/lib/userServer";
 import { getLibraryDoc } from "@/lib/libraryServer";
-import { readAnonSession } from "@/lib/anonSession";
+import { readAnonSession, clearAnonSession } from "@/lib/anonSession";
+import { mergeAnonymousIntoAccount } from "@/lib/anonServer";
 import { storageLimitFor, groupStorageLimitFor } from "@/lib/quotas";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,24 @@ export async function GET() {
   try {
     const identity = await resolveIdentity();
     if (identity) {
+      // Safety net for anonymous (no-login) uploads: if this now-authenticated
+      // visitor (full account OR guest) still carries an anonymous session,
+      // claim those uploads into their library and drop the anon session so the
+      // images are preserved under the real account. The canonical merge runs in
+      // the auth callback; this guarantees the transfer even if the callback
+      // missed it (e.g. the anon cookies weren't present at that exact redirect).
+      // Idempotent: the merge dedupes by image id and deletes the anon row, so
+      // once claimed this is a cheap no-op. Runs BEFORE usage is computed so the
+      // returned quota reflects the merged images.
+      try {
+        const anonId = await readAnonSession();
+        if (anonId) {
+          await mergeAnonymousIntoAccount(anonId, identity.user._id);
+          await clearAnonSession();
+        }
+      } catch (err) {
+        console.error("Anonymous upload claim on identity/me failed:", err);
+      }
       const usage = await getIdentityUsage(identity.user._id);
       return NextResponse.json({ identity: buildPublicIdentity(identity, usage) });
     }

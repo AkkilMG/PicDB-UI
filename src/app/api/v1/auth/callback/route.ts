@@ -42,7 +42,9 @@ export async function GET(request: NextRequest) {
 
   try {
     // Exchange the authorization code for tokens at the auth server.
-    const tokenResponse = await fetch(`${AUTH_SERVER_URL}/api/v1/auth/token`, {
+    // NOTE: the auth server exposes this endpoint at `/api/auth/token`
+    // (no `/v1/` segment). Only PicDB's own routes live under `/api/v1/`.
+    const tokenResponse = await fetch(`${AUTH_SERVER_URL}/api/auth/token`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

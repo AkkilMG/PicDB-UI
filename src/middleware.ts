@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { JWT_SECRET } from "@/config/env.config";
 
-const AUTH_SERVER_URL = process.env.AUTH_SERVER_URL || "https://auth.arkynox.com";
+const AUTH_SERVER_URL = process.env.AUTH_SERVER_URL || "http://localhost:3000";
 const AUTH_CLIENT_ID = process.env.AUTH_CLIENT_ID || "pikdb";
 // Admin management is centralized in Arkynox Control; admins are bounced there.
 const ADMIN_CONSOLE_URL = process.env.ADMIN_CONSOLE_URL || "http://localhost:3004";
@@ -37,7 +37,7 @@ function buildAuthSignInUrl(request: NextRequest, returnTo: string): string {
   // Forward the unverified legacy PikDB id hint when the app supplies one.
   const legacyId = request.nextUrl.searchParams.get("legacy_id");
   if (legacyId) params.set("legacy_id", legacyId);
-  return `${AUTH_SERVER_URL}/signin?redirect=${encodeURIComponent(`/api/v1/auth/authorize?${params.toString()}`)}`;
+  return `${AUTH_SERVER_URL}/signin?redirect=${encodeURIComponent(`/api/auth/authorize?${params.toString()}`)}`;
 }
 
 /**
